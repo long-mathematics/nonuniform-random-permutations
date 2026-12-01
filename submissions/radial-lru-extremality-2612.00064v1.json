@@ -1,0 +1,26 @@
+{
+  "title": "Radial Extremality for LRU Caching and the Fill–Holst Conjecture",
+  "service": "Hexagon",
+  "identifier": "2612.00064v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 05:10:27",
+  "submitted_repository_commit": "ba275573278b756a8011526d1625a8168b38131c",
+  "source_files": [
+    "papers/06-radial-lru-extremality/radial-lru-extremality.tex"
+  ],
+  "source_zip_sha256": "03751693dd8712f731814f0c6b948825fbf96eb68bdae107f7e22d89f6cd4481",
+  "review_bundle_sha256": "768edfcedeba717da3733ce768279b80956131738a5d1464d78ceefd1a260dc1",
+  "server_source_tree_sha256": "5a265ba692d9072c4a2e7679a8bddb719c7bf46d57ec742d11ae5b756e64819e",
+  "license": "CC BY 4.0",
+  "arxiv_id": "2605.26107",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00064v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 15
+  },
+  "note": "The receipt confirms submission, not publication. Update after checking the public record.",
+  "status_checked_at_utc": "2026-12-01T05:11:46Z"
+}

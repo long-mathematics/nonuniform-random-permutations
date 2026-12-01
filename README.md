@@ -18,6 +18,17 @@ Within this repository, current manuscripts, preserved Luce snapshots, working b
 
 The [30 November review and reconciliation](notes/submission-review-2026-11-30.md) covers the four additional active papers and the one-shuffle quantitative working branch. The preserved Luce sources exactly match the canonical repository's archive; no later source fix was found only here. The residual-mass paper now includes a joint increasing-convex order across all cache capacities. Submission readiness and existing arXiv/Hexagon records are tracked separately from historical audit status.
 
+## Hexagon submissions
+
+The revised caching papers were submitted on 1 December 2026 UTC from commit `ba275573278b756a8011526d1625a8168b38131c`, after PR #15 merged and both server previews were reviewed. These are submission receipts; public release is not yet confirmed.
+
+| Paper | Identifier | Status | Receipt |
+| --- | --- | --- | --- |
+| VI, radial and power-family LRU extremality | `2612.00064v1` | Under review | [Record](submissions/radial-lru-extremality-2612.00064v1.json) |
+| VII, residual-mass transform order | `2612.00065v1` | Under review | [Record](submissions/residual-mass-transform-order-2612.00065v1.json) |
+
+The LRU deposit links its existing [arXiv record](https://arxiv.org/abs/2605.26107); its December extensions are distinguished from the May version. Both deposits use CC BY 4.0 and the contributor's approved authorship/AI declarations. No earlier matching Hexagon deposit was found in the authenticated account or supplementary public checks. The six submitted Luce cycle papers are tracked in the canonical repository.
+
 ## Read the papers
 
 Rows I--IV below are preserved local snapshots whose canonical editing versions now live in the dedicated Luce/Tsetlin repository. Rows V--VIII remain current manuscripts in this repository.
