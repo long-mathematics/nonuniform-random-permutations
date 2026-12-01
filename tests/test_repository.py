@@ -1,5 +1,7 @@
 import importlib.util
+import os
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
@@ -8,6 +10,31 @@ spec=importlib.util.spec_from_file_location("build",ROOT/"scripts/build.py")
 build=importlib.util.module_from_spec(spec); spec.loader.exec_module(build)
 
 class RepositoryTests(unittest.TestCase):
+    @unittest.skipUnless(all(shutil.which(x) for x in ("latexmk", "pdflatex", "pdfinfo")),
+                         "requires the PDF build toolchain")
+    def test_pdf_bytes_do_not_depend_on_checkout_directory(self):
+        env = dict(os.environ, SOURCE_DATE_EPOCH="1791504000", FORCE_SOURCE_DATE="1", TZ="UTC")
+        with tempfile.TemporaryDirectory() as d:
+            old = build.BUILD
+            try:
+                for explicit_id in (False, True):
+                    snapshots = []
+                    for folder in ("checkout-a", "checkout-b"):
+                        root = Path(d) / folder
+                        root.mkdir(exist_ok=True)
+                        source = root / "probe.tex"
+                        source.write_text(
+                            (r"\pdftrailerid{source-owned-id}" if explicit_id else "")
+                            + r"\documentclass{article}\begin{document}Reproducibility probe.\end{document}",
+                            encoding="utf-8",
+                        )
+                        build.BUILD = root / ".build"
+                        pdf, _, _ = build.build_one(source, "probe.pdf", env)
+                        snapshots.append(pdf.read_bytes())
+                    self.assertEqual(*snapshots)
+            finally:
+                build.BUILD = old
+
     def test_document_paths_unique(self):
         s=[x for x,_ in build.DOCUMENTS]; p=[x for _,x in build.DOCUMENTS]
         self.assertEqual(len(s),len(set(s))); self.assertEqual(len(p),len(set(p)))
