@@ -153,7 +153,7 @@ The consequences include a truncated functional Erdős--Turán Gaussian law, ind
 
 Paper VIII answers a question implicit in Stark's short-cycle paper. For a primitive word of length $k$, the prefix of length $2k-2$ of its periodic repetition has least period $k$. For every $k$ at least three the assertion can fail at length $2k-3$. This application of the Fine–Wilf theorem is separate from the Golomb–Welch–Goldstein cycle comparison, for which the paper proves a mesoscopic count law and a one-sided bound on the full count.
 
-The full one-shuffle Erdős--Turán conjecture, the exponent endpoint two thirds, and a full initial-vector Poisson approximation above the birthday range remain open. Paper VIII is an authored single-permutation cycle-statistics paper; the external OpenAI paper below studies mixing after multiple independent physical shuffles. [Scope, finite checks, and validation](papers/08-thorp-cycle-universality/README.md).
+The post-v1 repository revision proves the full scalar Erdős–Turán law for the order and the scalar central limit theorem for the total cycle count. Section 12 combines the two-path editing theorem with oriented feedback switches. Unconditional uniform cycle moments at the two-thirds endpoint and a full initial-vector Poisson approximation above the birthday range remain open. [Full-order proof audit](notes/thorp-full-order-audit.md). Paper VIII is an authored single-permutation cycle-statistics paper; the external OpenAI paper below studies mixing after multiple independent physical shuffles. [Scope, finite checks, and validation](papers/08-thorp-cycle-universality/README.md).
 
 ## Working branches
 
