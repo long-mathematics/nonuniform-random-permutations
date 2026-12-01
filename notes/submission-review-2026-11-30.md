@@ -12,8 +12,8 @@ The extra active subjects are not duplicate Luce extraction targets:
 | --- | --- | --- |
 | Paper V, one-shuffle universality | Inventory and theorem scope inspected; full proof and current-literature review pending | Hold |
 | One-shuffle Edgeworth working branch | Separate strengthening; not silently substituted for Paper V | Hold |
-| Paper VI, radial LRU extremality | Both original proofs read; ordered-growth identity, power-family/Zipf theorem, and sharp quadratic bound added and checked; references updated | arXiv:2605.26107v1 contains the original radial results; December revision submitted as Hexagon 2612.00064v1 (under review) |
-| Paper VII, residual-mass transform order | Full proof reviewed; scaling proof repaired and joint vector theorem added; references checked and companion scope reconciled | Submitted as Hexagon 2612.00065v1 (under review) |
+| Paper VI, radial LRU extremality | Both original proofs read; ordered-growth identity, power-family/Zipf theorem, and sharp quadratic bound added and checked; references updated | arXiv:2605.26107v1 contains the original radial results; December revision submitted as [2612.00064v1](https://hexagonmath.org/abs/2612.00064v1) (published) |
+| Paper VII, residual-mass transform order | Full proof reviewed; scaling proof repaired and joint vector theorem added; references checked and companion scope reconciled | Submitted as [2612.00065v1](https://hexagonmath.org/abs/2612.00065v1) (published) |
 | Paper VIII, single-Thorp cycle universality | Scope and provenance inspected; full proof review pending | Hold |
 
 The pinned third-party OpenAI Thorp mixing manuscript is not a Long-authored submission candidate and is not an input to the single-shuffle theorem. The one-physical-shuffle, independently repeated mixing, and register-feedback models must remain distinguished.
@@ -68,4 +68,9 @@ For the subsequent LRU extension, the fourteen tests and eleven deterministic PD
 
 ## Caching-paper submission receipts, 1 December
 
-After explicit private-upload and separate final approvals, the revised radial LRU and residual-mass manuscripts were submitted as `2612.00064v1` at 05:10:27 UTC and `2612.00065v1` at 05:10:37 UTC. The exact source commit is `ba275573278b756a8011526d1625a8168b38131c`. Public-safe receipts in `submissions/` record the source files, ZIP/bundle/tree hashes, and license. Both prechecks were warning-free, source and metadata were reconciled, and all 31 server-preview pages were visually inspected. The LRU PDF's sole text-extraction difference was superscript ordering in one page-4 formula; enlarged local/server renders agree. The source files were unchanged after review. Submission is confirmed; publication remains pending.
+After explicit private-upload and separate final approvals, the revised radial LRU and residual-mass manuscripts were submitted as `2612.00064v1` at 05:10:27 UTC and `2612.00065v1` at 05:10:37 UTC. The exact source commit is `ba275573278b756a8011526d1625a8168b38131c`. Public-safe receipts in `submissions/` record the source files, ZIP/bundle/tree hashes, and license. Both prechecks were warning-free, source and metadata were reconciled, and all 31 server-preview pages were visually inspected. The LRU PDF's sole text-extraction difference was superscript ordering in one page-4 formula; enlarged local/server renders agree. The source files were unchanged after review. The source-bound submissions have since appeared on Hexagon.
+
+## Public release on 1 December 2026
+
+- Radial Extremality for LRU Caching and the Fill–Holst Conjecture appeared at 2026-12-01 06:16:00 UTC. [2612.00064v1](https://hexagonmath.org/abs/2612.00064v1)
+- Residual-Mass Transform Order for LRU Caching and the Coupon Collector appeared at 2026-12-01 06:16:27 UTC. [2612.00065v1](https://hexagonmath.org/abs/2612.00065v1)
