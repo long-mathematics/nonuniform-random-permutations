@@ -1,8 +1,10 @@
 # Repository status and theorem dependency map
 
-Last reconciled: 30 November 2026.
+Last reconciled 1 December 2026.
 
-The [current review](submission-review-2026-11-30.md) verifies the unchanged Luce snapshots, records existing publication checks, and audits the additional active manuscripts. Its new residual-mass vector theorem is a substantive strengthening, distinct from the historical import checks below.
+The [30 November review](submission-review-2026-11-30.md) verifies the Luce snapshots, records publication checks, and audits the additional active manuscripts, including the residual-mass vector theorem.
+
+The 1 December review recommends nine of the eleven remaining manuscripts for standalone submission. Seven are maintained in the Luce repository. The two maintained here are *Erdős–Turán Universality after One Shuffle* and *Cycle Universality for a Single Thorp Shuffle*. The one-shuffle Edgeworth working draft is incorporated in Paper V. The direct Sukhatme fixed-point paper in the Luce repository is retained as a specialization of its endpoint-regular paper. The cross-repository index gives the precise answers to the Diaconis questions and identifies overlapping prior results. [Eleven manuscript decisions](https://github.com/long-mathematics/luce-tsetlin-permutations/blob/57c120383214dc6a738130e4080669fa2d5f8635/audits/remaining-manuscripts-2026-12-01.md) · [Shuffle proof audit](shuffle-audit-2026-12-01.md) · [Deposit receipts](../submissions/).
 
 This note records repository organization and internal review status. It is not an independent referee report, a novelty certification, or a formal proof verification.
 
