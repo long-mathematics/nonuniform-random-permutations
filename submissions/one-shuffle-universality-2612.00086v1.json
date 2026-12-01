@@ -1,0 +1,23 @@
+{
+  "title": "Erdős–Turán Universality after One Shuffle",
+  "service": "Hexagon",
+  "identifier": "2612.00086v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 08:24:08",
+  "submitted_repository_commit": "2e1db4d7accdc7f061d1e2d0315820b1fd6cf9ed",
+  "source_files": [
+    "papers/05-one-shuffle-universality/one-shuffle-universality.tex"
+  ],
+  "source_zip_sha256": "69046070f9b3c49418f5b3f68ffa2d8dab241f960ab73c2973f7e8f93cc0e07d",
+  "review_bundle_sha256": "7225275439d92bdfe7c6d591a1be4f50b27a2c5e3e0fc76c147efe270a679add",
+  "server_source_tree_sha256": "b87e2c9523fd9e96f04f532f0eb0c4cb69748492558625eafc4b478619842cdf",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00086v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 25
+  }
+}
