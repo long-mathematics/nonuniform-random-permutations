@@ -12,11 +12,19 @@ The extra active subjects are not duplicate Luce extraction targets:
 | --- | --- | --- |
 | Paper V, one-shuffle universality | Inventory and theorem scope inspected; full proof and current-literature review pending | Hold |
 | One-shuffle Edgeworth working branch | Separate strengthening; not silently substituted for Paper V | Hold |
-| Paper VI, radial LRU extremality | Existing arXiv record verified; fresh proof review pending | arXiv:2605.26107v1; no matching Hexagon deposit found |
+| Paper VI, radial LRU extremality | Both original proofs read; ordered-growth identity, power-family/Zipf theorem, and sharp quadratic bound added and checked; references updated | arXiv:2605.26107v1 contains the original radial results; revised source is a Hexagon candidate |
 | Paper VII, residual-mass transform order | Full source read; scaling proof repaired and joint vector theorem added; bibliography and final checks pending | Candidate after remaining checks |
 | Paper VIII, single-Thorp cycle universality | Scope and provenance inspected; full proof review pending | Hold |
 
 The pinned third-party OpenAI Thorp mixing manuscript is not a Long-authored submission candidate and is not an input to the single-shuffle theorem. The one-physical-shuffle, independently repeated mixing, and register-feedback models must remain distinguished.
+
+## LRU proof review and December extensions
+
+The entire radial LRU manuscript, including the positive pair-kernel and occupancy-Jacobian proofs, was checked against its May arXiv version. Both proofs were present in that public version. The residue coefficients, integral positivity, occupancy sensitivities, occupancy ordering, strictness, and search-cost-tail consequences were checked. The new path identity expresses the derivative as a sum of pairwise logarithmic-growth differences multiplied by ordered occupancy differences and a positive sensitivity kernel. It proves strict hit-rate improvement for every nonconstant normalized power family with nonnegative exponent. The corresponding Zipf specialization proves the conjecture stated in Makowski and Vanichpun's 2005 author manuscript, Section 13.2, Conjecture 1.20; their Theorem 1.19 supplies a large-exponent asymptotic. The separate output-popularity conjecture in Section 14.2 is not resolved here. The paper also gives a sufficient comparison between nonuniform starting points and a sharp quadratic lower bound on the hit-rate gap. It does not restore full Schur-concavity.
+
+The author manuscript is available from [the University of Maryland repository](https://api.drum.lib.umd.edu/server/api/core/bitstreams/64badcb5-ca04-4423-9542-8efb75dadb52/content), and the [publisher record](https://doi.org/10.1007/0-387-25551-6_13) confirms the 2005 chapter, pages 333–365. The December extensions are explicitly dated separately from the 25 May arXiv posting. Searches did not identify a prior proof of that Zipf conjecture; this is not an exhaustive priority certification. No novelty claim is made for the quadratic bound alone.
+
+The 2026 paper [Stochastic Caching via Subset Entropy](https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2026.2) is cited and compared: its entropy-dependent competitive bounds against offline optimal caching concern a different question from exact finite-catalogue stationary monotonicity. The older caching, move-to-front, majorization, and exact-formula references were checked against primary publisher or author records; King's contribution appeared in the 1972 proceedings volume of the 1971 congress. The exact finite program checks 64 derivative identities and quadratic bounds over six profiles of sizes two through six, including ties, uniform weights, and unordered directions. These computations are supplementary to the general proof.
 
 ## Residual-mass transform-order proof review
 

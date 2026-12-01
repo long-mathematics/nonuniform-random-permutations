@@ -33,7 +33,7 @@
 \author{Christopher D. Long\\
 Headlamp Software\\
 \texttt{galizur@gmail.com}}
-\date{}
+\date{Revised 1 December 2026}
 
 \begin{document}
 \maketitle
@@ -57,6 +57,12 @@ decrease strictly along such rays.  The result is radial
 rather than Schur-convex: full majorization monotonicity for LRU is known
 to fail, and the proof identifies the special positivity that survives on
 rays from the uniform vector.
+An occupancy-Jacobian identity also proves monotonicity whenever the
+logarithmic growth rates are ordered with the popularities.  In
+particular, every nonconstant normalized power family has strictly
+decreasing search-cost tails as its positive exponent increases.  This
+proves the Zipf-family monotonicity conjecture of Makowski and Vanichpun
+for every nonempty, nonfull cache.
 \end{abstract}
 
 \section{Introduction}
@@ -83,6 +89,12 @@ Jelenkovi\'c studied asymptotic MTF/LRU fault probabilities for broad
 popularity classes \cite{Jelenkovic1999}, and Berthet discusses the
 identity of the King and Flajolet--Gardy--Thimonier formulae for exact
 LRU miss-rate computation \cite{Berthet2016}.
+Recent work of Kumar, Levin, Naor and Panigrahi
+\cite{KumarLevinNaorPanigrahi2026} gives competitive-ratio bounds for
+stochastic caching in terms of subset entropy, including LRU under
+unknown independent request distributions.  Those comparisons with an
+offline optimum concern a different quantity from the exact stationary
+hit-rate comparisons studied here.
 
 A natural monotonicity question asks whether making the popularity vector
 more uneven must improve the LRU hit rate.  In the language of
@@ -136,6 +148,25 @@ compatible with failure of Schur-convexity: the asymmetric occupancy
 Jacobian is not positive in every tangent direction, but its
 sign-indefinite minor collapses to a positive square along rays from the
 uniform vector.
+
+The same Jacobian gives a larger class of monotone directions: the
+relative growth rates $\dot p_i/p_i$ may be any quantities ordered with
+the $p_i$.  Section~\ref{sec:power-families} proves the resulting
+directional identity and applies it to normalized power families.  For
+$p_i(\alpha)\propto i^{-\alpha}$, this settles the Zipf-family miss-rate
+conjecture in Makowski and Vanichpun \cite[Section 13.2; Conjecture 1.20
+in the author manuscript]{MakowskiVanichpun2005}.  Their preceding
+large-exponent asymptotics do not give monotonicity at every exponent.
+Our conclusion holds for all $\alpha\ge0$ and every $1\le C<N$; the
+empty and full caches have constant miss rates.
+
+\paragraph{Version history.}
+The radial theorem and its two proofs appeared in
+\href{https://arxiv.org/abs/2605.26107v1}{arXiv:2605.26107v1}, posted
+25 May 2026.  The ordered-growth identity, normalized-power and Zipf
+consequences, and the explicit quadratic bound below were added in the
+1 December 2026 revision.  These additions are not attributed to the
+May public version.
 
 \section{Setup and main results}
 
@@ -563,6 +594,39 @@ is not a meaningful statement.  The theorem therefore covers exactly the
 nontrivial range $1\le C<N$.
 \end{remark}
 
+\begin{corollary}[A sharp quadratic lower bound]\label{cor:quadratic-gap}
+For $N\ge2$, $1\le C<N$, and $p\in\Delta_N^\circ$,
+\[
+ H_C(p)-\frac CN
+ \ge \frac{N-C}{N-1}\sum_{i=1}^N\left(p_i-\frac1N\right)^2.
+\]
+The coefficient $(N-C)/(N-1)$ is the largest one valid for all interior
+$p$.  Equality holds for $C=1$ and for $p=u$; if $C>1$ and $p\ne u$,
+the inequality is strict.
+\end{corollary}
+
+\begin{proof}
+In the notation of this section, $J_{ab}^{(C)}=\Phi_r$ and $r=N-C-1$.
+For every $W\subseteq T$ of size $r$, $s+p_W\le1$ and
+$1-y e^{-p_jt}\ge1-y$.  The positive integral representation gives
+\[
+ J_{ab}^{(C)}(p)
+ \ge\binom{N-2}{r}\int_0^\infty e^{-t}\dd t
+       \int_0^1y^{r+1}(1-y)^{C-1}\dd y
+ =\frac{N-C}{N(N-1)}.
+\]
+If $C>1$, at least one product factor is strictly larger than $1-y$
+for $t>0$ and $0<y<1$, so this kernel bound is strict.  Now use
+\eqref{eq:pair-square-H} and
+$\sum_{a<b}(p_a-p_b)^2=N\sum_i(p_i-1/N)^2$.
+For $C=1$, $H_1(p)=\sum_i p_i^2$, giving equality.  Finally, as an
+interior vector tends to a simplex vertex, $H_1(p)\le H_C(p)\le1$
+forces $H_C(p)\to1$, while $\sum_i(p_i-1/N)^2\to(N-1)/N$.
+The ratio of the two sides' unscaled quantities therefore tends to
+$(N-C)/(N-1)$, proving sharpness.  Thus the pair-kernel representation
+also gives an explicit global gap from the uniform hit rate.
+\end{proof}
+
 \section{Move-to-front search costs and miss-probability consequences}\label{sec:stack-depth}
 
 The radial theorem has a useful distributional interpretation.  Under
@@ -688,6 +752,98 @@ so the sign-indefinite term collapses to the positive square
 This is the local reason radial monotonicity survives even though full
 Schur-convexity fails.
 
+\section{Ordered logarithmic growth and power families}\label{sec:power-families}
+
+Write $\pi_i(p)=\Pp(i\in S_C)$, and let $G_{ik}(p)>0$ be the symmetric
+occupancy-sensitivity kernel of Lemma~\ref{lem:app-sens}.  The following
+identity applies to every differentiable path in the interior simplex.
+
+\begin{theorem}[Ordered logarithmic growth]\label{thm:log-growth}
+Let $N\ge2$, $1\le C<N$, and let $p=p(t)\in\Delta_N^\circ$ be
+differentiable.  Put $g_i=\dot p_i/p_i$.  Then
+\begin{equation}\label{eq:log-growth}
+ \frac{\dd}{\dd t}H_C(p(t))
+ =\sum_{i<k}p_i p_k(g_i-g_k)
+    \bigl[\pi_i(p)-\pi_k(p)+(p_i-p_k)G_{ik}(p)\bigr].
+\end{equation}
+If $(p_i-p_k)(g_i-g_k)\ge0$ for every pair, this derivative is
+nonnegative.  It is strictly positive if the product is positive for at
+least one pair.
+\end{theorem}
+
+\begin{proof}
+The chain rule, Lemma~\ref{lem:app-sens}, and
+\eqref{eq:app-diagonal} give
+\[
+ \frac{\dd}{\dd t}H_C(p(t))
+ =\sum_i\dot p_i\pi_i
+   +\sum_{i<k}G_{ik}(p)(p_i-p_k)(p_k\dot p_i-p_i\dot p_k).
+\]
+Since $\sum_i p_i g_i=\sum_i\dot p_i=0$ and $\sum_i p_i=1$, the
+first sum is the covariance identity
+\[
+ \sum_i p_i g_i\pi_i
+ =\sum_{i<k}p_i p_k(g_i-g_k)(\pi_i-\pi_k).
+\]
+Substitution of $\dot p_i=p_i g_i$ proves \eqref{eq:log-growth}.
+Lemma~\ref{lem:app-mono} orders $\pi_i$ with $p_i$.  If $p_i=p_k$,
+symmetry gives $\pi_i=\pi_k$.  Thus each summand is nonnegative under
+the stated hypothesis.  A strictly positive product makes its kernel
+term strictly positive because $p_i p_k G_{ik}>0$.
+\end{proof}
+
+The radial direction is a special case:
+$g_i=(1-1/(Np_i))/\theta$ when $p=u+\theta(q-u)$ and $\theta>0$.
+Another useful case changes all popularity ratios by the same power.
+
+\begin{corollary}[Normalized power families and the Zipf conjecture]\label{cor:power-family}
+Let $a_1,\ldots,a_N>0$ be not all equal, and define
+\[
+ p_i(\alpha)=\frac{a_i^\alpha}{\sum_j a_j^\alpha},\qquad \alpha\ge0.
+\]
+For every $1\le C<N$, $H_C(p(\alpha))$ is strictly increasing on
+$[0,\infty)$, with strictly positive derivative for $\alpha>0$.
+Consequently the stationary move-to-front search cost decreases in
+usual stochastic order, strictly at every nontrivial tail, as
+$\alpha$ increases.  Every nonconstant nondecreasing function of the
+search cost has strictly decreasing expectation.  In particular, with
+$a_i=1/i$, the LRU miss probability for a finite Zipf catalogue is
+strictly decreasing throughout $[0,\infty)$.
+\end{corollary}
+
+\begin{proof}
+Here
+\[
+ g_i=\log a_i-\sum_jp_j(\alpha)\log a_j,
+ \qquad g_i-g_k=\log a_i-\log a_k.
+\]
+For $\alpha>0$, $p_i(\alpha)-p_k(\alpha)$ has the same sign as
+$\log a_i-\log a_k$.  At least one pair has a strict sign, so
+Theorem~\ref{thm:log-growth} gives a strictly positive derivative.
+Continuity at $\alpha=0$, together with strict increase on $(0,\infty)$,
+gives strict increase on $[0,\infty)$.  Apply
+\eqref{eq:stack-depth-cdf} and \eqref{eq:g-tail-decomp} for the
+distributional assertions.
+\end{proof}
+
+There is also a comparison between distinct, nonuniform starting points.
+If $p,q\in\Delta_N^\circ$, $p_1\ge\cdots\ge p_N$, and $q_i/p_i$
+is nonincreasing in $i$,
+then $H_C(q)\ge H_C(p)$ for $1\le C<N$, strictly unless $p=q$.
+Indeed, use the path
+\[
+ r_i(t)=\frac{p_i^{1-t}q_i^t}{\sum_jp_j^{1-t}q_j^t},\qquad 0\le t\le1.
+\]
+The ratios $r_i/r_k$ and the logarithmic growth differences
+$\log(q_i/p_i)-\log(q_k/p_k)$ have compatible signs.  If $p\ne q$,
+some ratio $q_i/p_i$ differs from another, and for $t>0$ the
+corresponding $r_i/r_k$ is strictly ordered.  Theorem~\ref{thm:log-growth}
+therefore gives strict increase for $t>0$.  This sufficient comparison
+does not cover arbitrary majorization transfers and does not contradict
+Hildebrand's counterexample.  It also concerns input popularity and
+search-cost tails, not the separate output-popularity conjecture in
+\cite[Section 14.2]{MakowskiVanichpun2005}.
+
 \section{Further directions}\label{sec:further-directions}
 
 The distinction between global Schur-concavity and radial monotonicity
@@ -696,7 +852,7 @@ replacement and FIFO, stronger Schur-concavity results are already known
 under the IRM, so radial monotonicity follows immediately
 \cite{VanichpunMakowski2004,MakowskiVanichpun2005}.  LRU/MTF is different:
 full Schur-concavity fails, but the present paper proves strict radial
-monotonicity.  This raises the corresponding radial question for other
+and normalized-power monotonicity.  This raises the corresponding questions for other
 self-organizing policies for which full Schur-concavity fails or remains
 unknown.  Identifying the finite-state structure that controls radial
 monotonicity for such policies is left for future work.
@@ -1013,12 +1169,20 @@ Analysis of demand paging algorithms,
 in \emph{Information Processing 71: Proceedings of IFIP Congress 71},
 Ljubljana, Yugoslavia, North-Holland, Amsterdam, 1972, pp.~485--490.
 
+\bibitem{KumarLevinNaorPanigrahi2026}
+R. Kumar, R. Levin, J. Naor and D. Panigrahi,
+Stochastic caching via subset entropy,
+in \emph{APPROX/RANDOM 2026}, LIPIcs, vol.~392, article~2, 2026.
+\doi{10.4230/LIPIcs.APPROX/RANDOM.2026.2}
+\href{https://arxiv.org/abs/2607.03947}{arXiv:2607.03947}.
+
 \bibitem{MakowskiVanichpun2005}
 A. M. Makowski and S. Vanichpun,
 Comparing locality of reference---some folk theorems for the miss rate and the output of caches,
 in \emph{Performance Evaluation and Planning Methods for the Next Generation Internet},
 A. Girard, B. Sans\`o and F. J. V\'azquez-Abad (eds.), Springer, Boston, MA, 2005, pp.~333--365.
 \doi{10.1007/0-387-25551-6_13}
+\href{https://api.drum.lib.umd.edu/server/api/core/bitstreams/64badcb5-ca04-4423-9542-8efb75dadb52/content}{Author manuscript (CSHCN TR 2004-6)}.
 
 \bibitem{MarshallOlkinArnold2011}
 A. W. Marshall, I. Olkin and B. C. Arnold,

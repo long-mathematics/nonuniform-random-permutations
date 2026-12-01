@@ -38,10 +38,10 @@
     },
     {
       "source": "papers/06-radial-lru-extremality/radial-lru-extremality.tex",
-      "source_sha256": "c1ffb0da2089c72c6eddb4e5c59a65d446cbd38311408f150076410b29c27b76",
+      "source_sha256": "7bcedebccaa0318245148c9bedbf63463c3628cc9e416514bc5a656e833ecf18",
       "pdf": "output/pdf/radial-lru-extremality.pdf",
-      "pdf_sha256": "9dff04a6d1a2c2b6ea565aa43b0eb9d0402958f40406b1c1fcdb1f3fc1c26a9c",
-      "pages": 13
+      "pdf_sha256": "910aec33d9e0fec146e8b373f99dff60a19ce3b7bf78abe06cc7b83902152def",
+      "pages": 15
     },
     {
       "source": "papers/07-residual-mass-transform-order/residual-mass-transform-order.tex",
