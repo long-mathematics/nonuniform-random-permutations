@@ -134,11 +134,11 @@ A later Edgeworth/optimality strengthening is retained as a working branch below
 
 [arXiv:2605.26107](https://arxiv.org/abs/2605.26107) proves that, for every nontrivial cache capacity, uniform popularity is the unique global minimizer of the exact stationary LRU hit rate. More sharply, every nonconstant straight-line ray away from the uniform popularity vector strictly increases the hit rate. In move-to-front language, the entire stationary search-cost distribution improves strictly in the usual stochastic order along such rays.
 
-The proof uses the exponential-age representation of the stationary LRU stack and gives an explicit positive pair-square formula for the radial derivative. The conclusion is deliberately radial: the full Fill--Holst Schur-concavity/majorization principle is false, while this raywise positivity survives.
+The May arXiv version gives both a positive pair-square formula for the radial derivative and an occupancy-Jacobian proof. The revision of 1 December 2026 adds a sharp quadratic lower bound and an identity for ordered logarithmic growth along general paths. In particular, the hit rate strictly increases as fixed, unequal positive weights are raised to a common nonnegative power and renormalized. All nontrivial move-to-front search-cost tails strictly decrease along these families. Taking $a_i=1/i$ proves the finite-catalogue Zipf miss-rate monotonicity conjecture in Makowski and Vanichpun (2005), Section 13.2, Conjecture 1.20 in the author manuscript. These extensions were added in December; they are not attributed to the May posting. Full Schur-concavity under arbitrary majorization remains false.
 
 ### VII. Residual-mass transform order
 
-For the size-biased prefix $S_C(p)$, put $Q_C(p)=1-p(S_C(p))$. This sequel strengthens Paper VI from the mean hit rate to a transform order for the full residual miss mass, and connects that same random variable to coupon-collector discovery time:
+For the size-biased prefix $S_C(p)$, put $Q_C(p)=1-p(S_C(p))$. This sequel strengthens the radial conclusion of Paper VI from the mean hit rate to a transform order for the full residual miss mass, and connects that same random variable to coupon-collector discovery time:
 
 $$
 \mathrm{MR}_{\mathrm{LRU}}(C;p)=\mathbb{E}Q_C(p),
@@ -214,7 +214,7 @@ From the repository root:
 make pdf     # compile the eight papers, two working notes, and the pinned external Thorp paper
 make check   # verify hashes, rebuild PDFs byte-for-byte, and check README links/math syntax
 make test    # repository unit tests
-make verify  # run exact finite Thorp and Paper VIII reproducibility checks
+make verify  # run exact LRU, residual-mass, Thorp, and Paper VIII checks
 ```
 
 All canonical LaTeX sources are standalone except the pinned Thorp source, which includes its companion file. PDFs are committed under `output/pdf/`; intermediates stay in `.build/`. The [manifest](output/pdf/manifest.json) records source hashes, PDF hashes, and page counts.
@@ -226,6 +226,8 @@ The README intentionally uses GitHub's dollar-delimited inline math and double-d
 | Script | Purpose |
 | --- | --- |
 | [Build and snapshot checker](scripts/build.py) | Compile manuscripts, refresh the PDF manifest, verify deterministic PDF bytes and hashes, and lint README links and math syntax |
+| [LRU growth identity](scripts/check_lru_growth_order.py) | Exact rational checks of the path-derivative identity and quadratic bound over six finite profiles |
+| [Residual-mass order](scripts/check_residual_mass_order.py) | Exact finite checks of the scalar and joint order conclusions and boundary counterexamples |
 | [Thorp exact finite audit](scripts/thorp_moment_audit.cpp) | Exact integer check of 156 rooted cyclic-word factorial-moment identities in dimensions $d=2,3,4,5$ |
 | [Paper VIII reproducibility](scripts/thorp-cycle-universality/reproduce.py) | Re-run preserved multiscale finite checks and the additions audit; optionally rebuild Paper VIII and compare deterministic snapshots |
 
