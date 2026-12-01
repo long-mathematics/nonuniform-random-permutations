@@ -1,0 +1,23 @@
+{
+  "title": "Cycle Universality for a Single Thorp Shuffle",
+  "service": "Hexagon",
+  "identifier": "2612.00084v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 08:21:14",
+  "submitted_repository_commit": "984efcd9d329ca9f311cfb5a92d71959fef6083c",
+  "source_files": [
+    "papers/08-thorp-cycle-universality/thorp-cycle-universality.tex"
+  ],
+  "source_zip_sha256": "eb8dc1f7e705d3e48c8a4d4dbd4c1553f806b6186e9b94322bead0ab556d833f",
+  "review_bundle_sha256": "0c1040957dfea1623a9c89947e2bd22ed4743ffaceb1e9cc3aae344576cffd55",
+  "server_source_tree_sha256": "c78ba8d6d357da81425d76e1630469391dde545f68788a51ea5e4af97e4703d4",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00084v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 22
+  }
+}
