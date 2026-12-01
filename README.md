@@ -16,18 +16,20 @@ The Luce/Tsetlin sources and PDFs in this repository are preserved historical sn
 
 Within this repository, current manuscripts, preserved Luce snapshots, working branches, historical audit material, and third-party material remain separated. Compilation and finite computations are checks of the written arguments; they are not independent peer review or formal verification.
 
-The [1 December shuffle audit](notes/shuffle-audit-2026-12-01.md) recommends Papers V and VIII for submission and incorporates the quantitative working paper into Paper V. The [30 November review and reconciliation](notes/submission-review-2026-11-30.md) covers the four additional active papers and the one-shuffle quantitative working branch. The preserved Luce sources exactly match the canonical repository's archive; no later source fix was found only here. The residual-mass paper now includes a joint increasing-convex order across all cache capacities. Submission readiness and existing arXiv/Hexagon records are tracked separately from historical audit status.
+The [1 December shuffle audit](notes/shuffle-audit-2026-12-01.md) covers Papers V and VIII and incorporates the quantitative working paper into Paper V. The [30 November review and reconciliation](notes/submission-review-2026-11-30.md) covers the four additional active papers and the one-shuffle quantitative working branch. The preserved Luce sources exactly match the canonical repository's archive; no later source fix was found only here. The residual-mass paper now includes a joint increasing-convex order across all cache capacities. Submission readiness and existing arXiv/Hexagon records are tracked separately from historical audit status.
 
 ## Hexagon submissions
 
-The revised caching papers were submitted on 1 December 2026 UTC from commit `ba275573278b756a8011526d1625a8168b38131c`, after PR #15 merged and both server previews were reviewed. Both manuscripts are publicly available on Hexagon.
+The table tracks the caching and shuffle papers maintained here. Each receipt identifies the submitted source commit and archive. Published versions link directly to their public Hexagon records.
 
 | Paper | Identifier | Status | Receipt |
 | --- | --- | --- | --- |
 | VI, radial and power-family LRU extremality | [2612.00064v1](https://hexagonmath.org/abs/2612.00064v1) | Published | [Record](submissions/radial-lru-extremality-2612.00064v1.json) |
 | VII, residual-mass transform order | [2612.00065v1](https://hexagonmath.org/abs/2612.00065v1) | Published | [Record](submissions/residual-mass-transform-order-2612.00065v1.json) |
+| Cycle Universality for a Single Thorp Shuffle | `2612.00084v1` | Under review | [Receipt](submissions/thorp-cycle-universality-2612.00084v1.json) |
+| Erdős–Turán Universality after One Shuffle | `2612.00086v1` | Under review | [Receipt](submissions/one-shuffle-universality-2612.00086v1.json) |
 
-The LRU deposit links its existing [arXiv record](https://arxiv.org/abs/2605.26107); its December extensions are distinguished from the May version. Both deposits use CC BY 4.0 and the contributor's approved authorship/AI declarations. No earlier matching Hexagon deposit was found in the authenticated account or supplementary public checks. The six submitted Luce cycle papers are tracked in the canonical repository.
+Papers VI and VII were submitted from the [revised caching sources](https://github.com/long-mathematics/nonuniform-random-permutations/commit/ba275573278b756a8011526d1625a8168b38131c) on 1 December 2026 UTC. The Paper VI deposit also links its [May arXiv version](https://arxiv.org/abs/2605.26107). The canonical Luce/Tsetlin repository maintains its own [manuscript catalog](https://github.com/long-mathematics/luce-tsetlin-permutations/blob/main/papers.json) and [version-specific submission receipts](https://github.com/long-mathematics/luce-tsetlin-permutations/tree/main/submissions).
 
 ## Read the papers
 
