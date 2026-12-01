@@ -1,5 +1,7 @@
 # Shuffle manuscripts reviewed 1 December 2026
 
+These three drafts are part of the [cross-repository review of eleven manuscripts](https://github.com/long-mathematics/luce-tsetlin-permutations/blob/57c120383214dc6a738130e4080669fa2d5f8635/audits/remaining-manuscripts-2026-12-01.md). Paper V compares riffle and shelf orders with uniform-permutation order. Zacharovas already gives the endpoint correction and mean in the ordinary prime-power case. Paper VIII addresses Stark's period observation and the mesoscopic part of the Golomb–Welch–Goldstein cycle comparison. The Luce order and subsequence questions of Diaconis and coauthors are addressed by the separate Luce manuscripts indexed there. [Zacharovas, Theorems 3–6](https://arxiv.org/abs/0901.1733) · [Stark, p. 419](https://ajc.maths.uq.edu.au/pdf/86/ajc_v86_p414.pdf).
+
 | Manuscript | Disposition | Principal reason |
 | --- | --- | --- |
 | [Paper V](../papers/05-one-shuffle-universality/one-shuffle-universality.tex) | Recommend submission of the integrated manuscript | It compares the exact integer order path to its uniform analogue across biased riffles, standardized words, major-index models and shelf shuffles. The repaired functional theorem and quantitative endpoint results use the same cycle index. |
