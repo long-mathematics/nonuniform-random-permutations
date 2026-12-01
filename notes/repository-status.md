@@ -22,7 +22,7 @@ Items 1--4 below describe the preserved local Luce snapshots. Their active focus
 2. `papers/02-mesoscopic-luce-cycles/` is the preserved free-depth switching proof of the mesoscopic cycle process. Its dependency audit states that the proof is self-contained under rate comparability and does not import the macroscopic Poisson--Dirichlet theorem. The dedicated repository contains the current focused copy and an explicit truncation-uniform one-/two-root interface.
 3. `papers/03-luce-erdos-turan/` is the preserved scalar paper importing the marked switching and finite-endpoint interfaces from item 2 and proving the qualitative Erdős--Turán theorem for arbitrary comparable-rate triangular arrays. Its active copy is maintained in the dedicated repository.
 4. `papers/04-luce-edgeworth/` is the preserved quantitative logarithmic-order supplement. It uses the free-depth endpoint theorem and states the sharp Berry--Esseen rate and first Edgeworth term with exact-mean centering. Its active copy and current scope notes are maintained in the dedicated repository.
-5. `papers/05-one-shuffle-universality/` is the stable functional theorem for riffle/shelf/major-index models. The later Edgeworth/optimality branch is kept separately under `notes/working/` and remains active in this repository.
+5. `papers/05-one-shuffle-universality/` integrates the functional and Edgeworth/optimality manuscripts and proves a total-variation comparison of the integer order path. The earlier quantitative argument is preserved as a superseded working text.
 6. `papers/06-radial-lru-extremality/` is the arXiv v1 paper on radial LRU extremality and move-to-front search-cost tails. It uses the same exponential-race/size-biased ordering mechanism as the Luce/Tsetlin work.
 7. `papers/07-residual-mass-transform-order/` is the sequel that strengthens the radial first-moment theorem to a transform-order statement for residual miss mass and connects it to coupon collecting.
 8. `papers/08-thorp-cycle-universality/` is the authored one-physical-shuffle cycle-universality manuscript, distinct from the externally authored independent-round mixing theorem. It proves fixed-order joint cycle moment asymptotics below every exponent two thirds, truncated functional Erdős--Turán laws, bounded-harmonic-mass Poisson approximations, and Dickman/truncated-max corollaries. The full one-shuffle order law and the two-thirds endpoint are not proved. See its local scope note and provenance records.
@@ -36,9 +36,9 @@ That verdict concerns the historical candidate only. A later functional manuscri
 ## Working branches
 
 - `notes/working/functional-luce-erdos-turan.tex` is a preserved historical working snapshot. The current focused manuscript is `papers/functional-erdos-turan/functional-luce-erdos-turan.tex` in the dedicated Luce/Tsetlin repository.
-- `notes/working/one-shuffle-edgeworth-optimality.tex` remains the active quantitative Edgeworth/optimality strengthening after one shuffle in this repository.
+- `notes/working/one-shuffle-edgeworth-optimality.tex` preserves the earlier endpoint transfer, with its functional proof corrected. Paper V incorporates its results.
 
-The local functional Luce file compiles and remains preserved for provenance; it is not the canonical editing copy. The one-shuffle branch remains a research branch rather than a silently promoted replacement.
+The local functional Luce file compiles and remains preserved for provenance; it is not the canonical editing copy. The [shuffle audit](shuffle-audit-2026-12-01.md) documents the integration into Paper V and the separate Paper VIII disposition.
 
 ## Third-party Thorp material
 
@@ -46,7 +46,7 @@ The local functional Luce file compiles and remains preserved for provenance; it
 
 ## Recovery audit
 
-The repository sources were reconciled against the recovered Library copies used for this import.
+The following statements describe the historical import at `9a39d84`. They compare that commit with the recovered Library copies.
 
 - Papers I, V, and VII match the recovered canonical source bytes exactly.
 - Papers II, III, and IV match the recovered canonical source after the single editorial change `\\author{} -> \\author{Christopher D. Long}`.

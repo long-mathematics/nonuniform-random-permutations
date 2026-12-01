@@ -16,7 +16,7 @@ The Luce/Tsetlin sources and PDFs in this repository are preserved historical sn
 
 Within this repository, current manuscripts, preserved Luce snapshots, working branches, historical audit material, and third-party material remain separated. Compilation and finite computations are checks of the written arguments; they are not independent peer review or formal verification.
 
-The [30 November review and reconciliation](notes/submission-review-2026-11-30.md) covers the four additional active papers and the one-shuffle quantitative working branch. The preserved Luce sources exactly match the canonical repository's archive; no later source fix was found only here. The residual-mass paper now includes a joint increasing-convex order across all cache capacities. Submission readiness and existing arXiv/Hexagon records are tracked separately from historical audit status.
+The [1 December shuffle audit](notes/shuffle-audit-2026-12-01.md) recommends Papers V and VIII for submission and incorporates the quantitative working paper into Paper V. The [30 November review and reconciliation](notes/submission-review-2026-11-30.md) covers the four additional active papers and the one-shuffle quantitative working branch. The preserved Luce sources exactly match the canonical repository's archive; no later source fix was found only here. The residual-mass paper now includes a joint increasing-convex order across all cache capacities. Submission readiness and existing arXiv/Hexagon records are tracked separately from historical audit status.
 
 ## Hexagon submissions
 
@@ -121,25 +121,9 @@ Thus the $L^{-1/2}$ Kolmogorov order is optimal. The theorem uses the exact mean
 
 ### V. One-shuffle universality: riffle and shelf shuffles
 
-Paper V proves a functional Erdős--Turán universality theorem for several nonexchangeable models after a single shuffle. In particular, if $\rho_n$ is obtained from the identity by one ordinary Gilbert--Shannon--Reeds $2$-riffle shuffle, then
+Paper V couples the **exact integer order** after one shuffle to the order of a uniform permutation of the same size. The probability that the two truncated orders disagree at any cutoff from $m$ to $n$ is at most $C e^{-c\\sqrt{\\log m}}$. This applies to biased riffles and standardized words with largest atom bounded away from one, the stated major-index models, arbitrary asymmetry with at least two shelves, and interior asymmetry bounded away from both endpoints with one shelf.
 
-$$
-\frac{\log\mathrm{ord}(\rho_n)-\frac12(\log n)^2}
-{\sqrt{\frac13(\log n)^3}}
-\Rightarrow N(0,1),
-$$
-
-even though
-
-$$
-\mathrm{d}_{\mathrm{TV}}\left(
-\mathcal{L}(\rho_n),\mathrm{Unif}(S_n)
-\right)\longrightarrow1.
-$$
-
-The same cycle-index mechanism treats biased riffle shuffles under the stated nonconcentration hypothesis, major-index-biased permutations in the manuscript's parameter range, and asymmetric shelf shuffles under the stated uniformity assumptions.
-
-A later Edgeworth/optimality strengthening is retained as a working branch below rather than silently replacing this stable manuscript.
+The canonical paper includes the joint functional count/order theorem, sharp normal approximation and exact-mean Edgeworth correction. For ordinary prime-power riffles, the endpoint correction already follows by identifying the order with a random polynomial's splitting-field degree. The corrected quantitative working text preserves its earlier endpoint argument. [Proof and overlap audit](notes/shuffle-audit-2026-12-01.md).
 
 ### VI. Radial LRU extremality and move-to-front tails
 
@@ -163,18 +147,20 @@ This paper is adjacent to the permutation-cycle program but uses the same Placke
 
 Paper VIII studies one random binary feedback-shift-register permutation, with the feedback function sampled **once and reused**. It obtains uniform joint cycle factorial-moment estimates for every fixed number of cycles, allowing arbitrary ratios of their lengths when their total length is below any fixed exponent less than two thirds of the dyadic state-space size. The two-sided estimate assumes each prescribed length is at least four times the register width.
 
-The consequences include a truncated functional Erdős--Turán Gaussian law, independent Poisson limits on sets of bounded harmonic mass, a scale-invariant Poisson cycle process, a Dickman law for truncated cycle mass, and the uniform limit for the largest cycle below a cutoff. A separate quantitative full-vector Poisson theorem applies below the birthday scale. Exact short-cycle binomial laws and lower bounds for the full order and cycle count are also recorded.
+The consequences include a truncated functional Erdős--Turán Gaussian law, independent Poisson limits on sets of bounded harmonic mass, a scale-invariant Poisson cycle process, a Dickman law for truncated cycle mass, and the uniform limit for the largest cycle below a cutoff. The count vector from twice the register width through a sub-birthday cutoff admits a quantitative Poisson approximation. Separated mesoscopic cutoffs yield independent limiting Dickman-mass and largest-cycle pairs. Exact short-cycle binomial laws and lower bounds for the full order and cycle count are also recorded.
 
-**Scope:** The full one-shuffle Erdős--Turán conjecture, the exponent endpoint two thirds, and a full initial-vector Poisson approximation above the birthday range remain open. Paper VIII is an authored single-permutation cycle-statistics paper; the external OpenAI paper below studies mixing after multiple independent physical shuffles. [Scope, finite checks, and validation](papers/08-thorp-cycle-universality/README.md).
+Paper VIII answers a question implicit in Stark's short-cycle paper. For a primitive word of length $k$, the prefix of length $2k-2$ of its periodic repetition has least period $k$. For every $k$ at least three the assertion can fail at length $2k-3$. This application of the Fine–Wilf theorem is separate from the Golomb–Welch–Goldstein cycle comparison, for which the paper proves a mesoscopic count law and a one-sided bound on the full count.
+
+The full one-shuffle Erdős--Turán conjecture, the exponent endpoint two thirds, and a full initial-vector Poisson approximation above the birthday range remain open. Paper VIII is an authored single-permutation cycle-statistics paper; the external OpenAI paper below studies mixing after multiple independent physical shuffles. [Scope, finite checks, and validation](papers/08-thorp-cycle-universality/README.md).
 
 ## Working branches
 
 | Document | Status | PDF | LaTeX |
 | --- | --- | --- | --- | --- |
 | Functional Erdős--Turán Universality for Comparable-Rate Luce Permutations | Preserved historical working snapshot; [current manuscript](https://github.com/long-mathematics/luce-tsetlin-permutations/blob/main/papers/functional-erdos-turan/functional-luce-erdos-turan.tex) migrated | [Read PDF](output/pdf/functional-luce-erdos-turan.pdf) | [Source](notes/working/functional-luce-erdos-turan.tex) |
-| Erdős--Turán, Berry--Esseen, and Edgeworth Universality after One Shuffle | Working Edgeworth/optimality strengthening | [Read PDF](output/pdf/one-shuffle-edgeworth-optimality.pdf) | [Source](notes/working/one-shuffle-edgeworth-optimality.tex) |
+| Erdős--Turán, Berry--Esseen, and Edgeworth Universality after One Shuffle | Superseded quantitative draft, incorporated into Paper V | [Read PDF](output/pdf/one-shuffle-edgeworth-optimality.pdf) | [Source](notes/working/one-shuffle-edgeworth-optimality.tex) |
 
-The one-shuffle branch remains active here. The functional Luce file is retained unchanged for provenance and is not the canonical editing copy.
+Paper V is the canonical source for the one-shuffle Edgeworth result. The functional Luce file is retained unchanged for provenance and is not the canonical editing copy.
 
 ## Mesoscopic total-cycle branch: audit status
 
@@ -248,7 +234,7 @@ The repository tests are in [`tests/test_repository.py`](tests/test_repository.p
 
 ```text
 papers/                     eight local manuscripts; Luce Papers I--IV are preserved snapshots
-notes/working/              one active one-shuffle branch and one preserved Luce snapshot
+notes/working/              superseded quantitative one-shuffle draft and preserved Luce snapshot
 notes/provenance/           historical candidates and audits
 third_party/openai-thorp/   pinned external source and license
 scripts/                    build checks and finite computations

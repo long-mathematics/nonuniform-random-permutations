@@ -52,10 +52,16 @@
 \title{Erd\H{o}s--Tur\'an, Berry--Esseen, and Edgeworth\\
 Universality after One Shuffle}
 \author{Christopher D. Long}
-\date{Edgeworth and optimality working branch}
+\date{Working draft; quantitative results incorporated into Paper V}
+
 
 \begin{document}
 \maketitle
+\noindent\textit{This draft records the earlier endpoint argument. The
+canonical \href{https://github.com/long-mathematics/nonuniform-random-permutations/tree/main/papers/05-one-shuffle-universality}{Paper V}
+includes these results and a stronger total-variation theorem for the integer
+order. The functional proof below incorporates the corrected coupling argument.}
+
 
 \begin{abstract}
 We prove functional Erd\H{o}s--Tur\'an universality, a sharp
@@ -355,9 +361,23 @@ Guerder recently gave a common primitive-word theory for standardized
 permutations, including riffle and major-index models
 \cite{Guerder2026}.  The symmetric shelf shuffle was analyzed by
 Diaconis--Fulman--Holmes \cite{DiaconisFulmanHolmes2013}; Tripathi extended
-its cycle index to the asymmetric model \cite{Tripathi2026}.  The present
-results use those exact enumerative inputs but prove the functional
-Erd\H{o}s--Tur\'an laws and the arithmetic transfer independently.
+its cycle index to the asymmetric model \cite{Tripathi2026}.  Tripathi also derives fixed-cycle limits and a macroscopic
+Poisson--Dirichlet limit. We use the enumerative inputs to treat the
+joint truncated-count and order processes.
+
+For an ordinary $a$-riffle, the counts of primitive necklaces of length
+$i$ give the multiset cycle index of \cite{DiaconisMcGrathPitman1995}.
+For every integer $a\ge2$, Arratia, Barbour and Tavar\'e already compared
+the long components of this multiset with uniform long cycles in total
+variation and proved a functional Brownian limit for the count process
+\cite{ABT1993}. When $a$ is a prime power the necklace counts are exactly
+the counts of monic irreducibles in $\mathbb F_a[x]$. Unique factorization
+then identifies the riffle order with the splitting-field degree of a
+uniform monic degree-$n$ polynomial: in either model it is the LCM of
+the occupied degrees. Thus Zacharovas's polynomial Theorem~5 in
+\cite{Zacharovas2009} already gives the endpoint Edgeworth formula for
+fixed prime-power riffles, including $a=2$. Our transfer applies to
+general triangular families, including biased riffles and asymmetric shelves.
 
 The weighted additive-to-LCM argument was motivated by the comparable-rate
 Luce order problem.  No theorem from the Luce papers is used here.
@@ -848,7 +868,12 @@ by \eqref{eq:E-small-l1}.  It follows that all joint moments of order at
 most $q$ differ by $o(1)$ from those of the formal random vector with
 cumulant generating function $H_n(1,\mathbf z)$.
 
-Cumulants are universal polynomials in moments.  Hence
+For each block of size $j\le q$, the preceding argument with $j$
+derivatives bounds the actual and formal moments by $O_{q,M}((1+\log n)^j)$
+and their difference by $O_{q,M}((1+\log n)^j\rho_1^{b_n})$.
+In the moment--cumulant partition formula the block sizes sum to $q$.
+Telescoping each product therefore bounds its difference by
+$O_{q,M}((1+\log n)^q\rho_1^{b_n})$. In particular,
 \[
  \kappa(S_{n,1},\ldots,S_{n,q})
  =
@@ -1037,6 +1062,29 @@ Taking the coefficient of $u^n$ in
  \le C\rho^b.
 \]
 Division by two proves \eqref{eq:long-cycle-tv}.
+\end{proof}
+
+\begin{lemma}[Feller spacings]\label{lem:feller-spacings}
+There is a coupling of the uniform permutation counts and independent
+$Z_r\sim{\rm Pois}(1/r)$ with $\Ee|C^0_{n,r}-Z_r|\le 2/n$ for $1\le r\le n$.
+\end{lemma}
+\begin{proof}
+Use independent bits $\xi_j$ with $\Pp(\xi_j=1)=1/j$ and count the
+spacings between consecutive ones in $\xi_1,\ldots,\xi_n,1$ and in the
+infinite sequence; see \cite{ArratiaTavare1992}. In the finite string
+the length of the last spacing is uniform on $\{1,\ldots,n\}$, by
+telescoping. Conditional on this length the remaining spacings follow the
+same construction on the remaining size, as for uniform permutation
+cycles successively removed at the least remaining label. For a given
+$r\le n$ the artificial terminal spacing has length $r$ with probability
+$1/n$. A true spacing of length $r$ ending at $j>n$ has probability
+$1/[j(j-1)]$, including the two endpoints and all intervening zeros.
+Their expected number is $1/n$. These are the only changes. The infinite
+spacing counts have the stated joint law since the fixed-length uniform
+cycle counts converge to independent Poisson variables (their joint
+factorial moments of orders $a_r$ equal $\prod r^{-a_r}$ once
+$n\ge\sum ra_r$), and our comparison converges in probability on each
+fixed finite family.
 \end{proof}
 
 We import the sharp classical endpoint theorem in the following form.
@@ -1458,108 +1506,32 @@ In $D([0,1],\R^2)$,
 \end{proposition}
 
 \begin{proof}
-We first work on the intermediate window and center by exact expectations.
-Put
-\[
- \mathbf X_n^\circ(t)
- =
- \frac1{\sqrt{\ell_n}}
- \sum_{\substack{b_n<r\le U_n\\r\le n^t}}
- \begin{pmatrix}
- 1\\
- \sqrt3\,u_{n,r}
- \end{pmatrix}
- \bigl(C_{n,r}-\Ee C_{n,r}\bigr).
-\]
+Write $\ell=\log n$ and take $b=\lceil\log n\rceil$.
+Couple all counts above $b$ to the uniform permutation by
+Proposition~\ref{prop:long-cycle-tv}, and complete both vectors using
+their conditional laws. The failure probability tends to zero. For
+$r\le b$, Proposition~\ref{prop:harmonic-moments} gives expected total
+count $O(1+\log b)$ for either vector. Both additive coordinates, with
+weights $1$ and $\sqrt3\log r/\ell$, are bounded in absolute value by a
+constant per cycle before division by $\sqrt\ell$. Thus replacing the
+whole vector by the uniform one changes the two paths by $o_{\mathbb P}(1)$
+in supremum norm. By Lemma~\ref{lem:feller-spacings}, replacing the latter
+by independent $Z_r\sim{\rm Pois}(1/r)$ costs at most $O(1/\sqrt\ell)$
+in expected supremum norm.
 
-Finite-dimensional convergence follows from
-Proposition~\ref{prop:mixed-cumulant} and
-Lemma~\ref{lem:riemann}.  Indeed, the covariance matrix at times $s,t$
-converges to
-\[
- \int_0^{\min(s,t)}
- \begin{pmatrix}
- 1\\ \sqrt3u
- \end{pmatrix}
- \begin{pmatrix}
- 1&\sqrt3u
- \end{pmatrix}\dd u.
-\]
-All joint cumulants of order at least three vanish after normalization.
-
-We verify tightness.  Consider two adjacent increments over $(s,t]$ and
-$(t,u]$, and any fixed scalar projections $A_n,B_n$ of these increments
-before division by $\sqrt{\ell_n}$.  Their length supports are disjoint.
-The moment--cumulant identity gives
-\[
- \Ee(A_n^2B_n^2)
- =
- \kappa(A_n,A_n,B_n,B_n)
- +\kappa(A_n,A_n)\kappa(B_n,B_n)
- +2\kappa(A_n,B_n)^2.
-\]
-By Proposition~\ref{prop:mixed-cumulant}, the main terms in the two mixed
-cumulants vanish because the supports are disjoint.  Moreover, for a
-deterministic sequence $\eta_n\to0$, independent of $s,t,u$,
-\[
- \kappa(A_n,A_n)
- \le C\sum_{\substack{n^s<r\le n^t\\b_n<r\le U_n}}\frac1r+\eta_n,
-\]
-and similarly for $B_n$, while the absolute values of the mixed second and
-fourth cumulants are at most $\eta_n$.  Integral comparison gives
-\[
- \sum_{\substack{n^s<r\le n^t\\b_n<r\le U_n}}\frac1r
- \le \ell_n(t-s)+O(b_n^{-1}).
-\]
-After division by $\ell_n^2$ and use of
-$(t-s)(u-t)\le (u-s)^2/4$, we obtain another deterministic
-$\widetilde\eta_n\to0$ such that
-\[
- \Ee\left[
- \left|\frac{A_n}{\sqrt{\ell_n}}\right|^2
- \left|\frac{B_n}{\sqrt{\ell_n}}\right|^2
- \right]
- \le C(u-s)^2+\widetilde\eta_n
-\]
-uniformly in $0\le s\le t\le u\le1$.  Lemma~\ref{lem:tightness-criterion},
-the standard vanishing-error form of Billingsley's two-increment
-criterion, now yields tightness of each coordinate and hence of the
-bivariate process.
-
-For completeness, the maximal jump also vanishes.  By
-Proposition~\ref{prop:harmonic-moments},
-\[
- \Pp\left\{\exists r>b_n:C_{n,r}\ge2\right\}
- \le\frac12\sum_{r>b_n}\Ee(C_{n,r})_2
- =O(b_n^{-1}).
-\]
-With probability tending to one, every intermediate jump in either
-normalized coordinate is therefore $O(\ell_n^{-1/2})$.  Every subsequential
-limit is continuous.
-
-It remains to restore the omitted lengths and replace exact means by the
-classical centers.  Proposition~\ref{prop:harmonic-moments} gives
-\begin{align*}
- \Ee\sum_{r\le b_n}C_{n,r}
- +\Ee\sum_{r>U_n}C_{n,r}
- &=O(\log\log n),\\
- \Ee\sum_{r\le b_n}(\log r)C_{n,r}
- +\Ee\sum_{r>U_n}(\log r)C_{n,r}
- &=O(\ell_n\log\log n).
-\end{align*}
-Since these omitted processes are nondecreasing, the same bounds control
-their suprema in $t$.  They are negligible after the stated
-normalizations.
-
-Finally, Proposition~\ref{prop:mixed-cumulant} with $q=1$ and the bounded
-weights
-$\one_{\{r\le n^t\}}$ and
-$u_{n,r}\one_{\{r\le n^t\}}$ gives, uniformly in $t$,
-\begin{align*}
- \Ee K_n(t)&=t\ell_n+O(\log\log n),\\
- \Ee B_n(t)&=\frac12t^2\ell_n^2+O(\ell_n\log\log n).
-\end{align*}
-This completes the proof.
+The centered count path $X_n(t)=\ell^{-1/2}\sum_{r\le n^t}(Z_r-1/r)$
+has the law of $(M(H_{\lfloor n^t\rfloor})-H_{\lfloor n^t\rfloor})/\sqrt\ell$
+for a unit-rate Poisson process $M$, with $H_j=\sum_{r=1}^j1/r$.
+Since $H_{\lfloor n^t\rfloor}/\ell=t+O(1/\ell)$ uniformly, the
+functional central limit theorem for the Poisson process and continuity
+of Brownian paths give $X_n\Rightarrow W$. Integration by parts gives
+the second centered coordinate exactly as
+$\sqrt3(tX_n(t)-\int_0^t X_n(v)\,dv)$, a continuous functional at every
+continuous path in the Skorokhod topology. Its limit is
+$\sqrt3\int_0^t u\,dW(u)$. Finally,
+$\sum_{r\le n^t}(\log r)/r=\tfrac12 t^2\ell^2+O(1)$ uniformly, by
+comparing the sum to its integral on the two monotonicity intervals
+of $(\log x)/x$. The deterministic changes of centering vanish.
 \end{proof}
 
 \section{Proof of the functional order theorem}
@@ -2159,41 +2131,13 @@ factor.  Bound its total absolute coefficient mass by the product of the
 $\ell^1$ coefficient norms.
 \end{proof}
 
-\section{A tightness criterion with vanishing errors}
-
-The following standard variant of Billingsley's two-increment criterion is
-convenient for triangular arrays.
-
-\begin{lemma}\label{lem:tightness-criterion}
-Let $X_n$ be cadlag processes.  Suppose their finite-dimensional
-distributions are tight, their maximal jumps converge to zero in
-probability, and there are $C<\infty$ and $\eta_n\to0$ such that
-\[
- \Ee\left[
- |X_n(t)-X_n(s)|^2
- |X_n(u)-X_n(t)|^2
- \right]
- \le C(u-s)^2+\eta_n
-\]
-for all $0\le s\le t\le u\le1$.  Then $(X_n)$ is tight in $D[0,1]$, and
-every subsequential limit is continuous.
-\end{lemma}
-
-\begin{proof}
-Fix a mesh width $\delta>0$.  In the proof of Billingsley's
-two-increment criterion, the interval $[0,1]$ is first covered by a finite
-mesh depending only on $\delta$, and Markov's inequality is applied to
-pairs of adjacent increments.  Replacing the usual bound
-$C(u-s)^2$ by $C(u-s)^2+\eta_n$ adds at most
-$C_\delta\eta_n$ to the resulting probability estimate, where
-$C_\delta<\infty$ is independent of $n$.  This additional term vanishes
-when $n\to\infty$ with $\delta$ fixed.  The remainder of the proof of
-\cite[Theorem 13.5]{Billingsley1999} is unchanged and gives the required
-cadlag modulus after $\delta\downarrow0$.  The maximal-jump assumption
-rules out discontinuities in every subsequential limit.
-\end{proof}
-
 \begin{thebibliography}{99}
+
+\bibitem{ABT1993}
+R. Arratia, A. D. Barbour, and S. Tavar\'e,
+\emph{On random polynomials over finite fields},
+Math. Proc. Cambridge Philos. Soc. \textbf{114} (1993), 347--368.
+\href{https://doi.org/10.1017/S0305004100071620}{doi:10.1017/S0305004100071620}.
 
 \bibitem{ABT2003}
 R. Arratia, A. D. Barbour, and S. Tavar\'e,
@@ -2248,6 +2192,7 @@ P. Diaconis, M. McGrath, and J. Pitman,
 P. Erd\H{o}s and P. Tur\'an,
 \newblock On some problems of a statistical group theory. III,
 \newblock \emph{Acta Math. Acad. Sci. Hungar.} 18 (1967), 309--320.
+\href{https://doi.org/10.1007/BF02280290}{doi:10.1007/BF02280290}.
 
 \bibitem{Guerder2026}
 A. Guerder,
@@ -2274,8 +2219,9 @@ R. P. Stanley,
 \bibitem{Tripathi2026}
 R. Tripathi,
 \newblock Analysis of the asymmetric shelf shuffle,
-\newblock preprint, 2026.
-\newblock \href{https://arxiv.org/abs/2606.18047}{arXiv:2606.18047}.
+\newblock \emph{J. Theoret. Probab.} 39 (2026), no.~4, Article~85.
+\newblock \href{https://doi.org/10.1007/s10959-026-01547-9}{doi:10.1007/s10959-026-01547-9};
+\href{https://arxiv.org/abs/2606.18047}{arXiv:2606.18047}.
 
 \bibitem{Zacharovas2009}
 V. Zacharovas,

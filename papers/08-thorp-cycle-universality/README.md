@@ -1,8 +1,9 @@
 # Cycle Universality for a Single Thorp Shuffle
 
 **Author:** Christopher D. Long  
-**Revision:** expanded manuscript, version 2  
-**Manuscript date:** 9 October 2026
+**Revision:** submission candidate following the December audit
+
+**Manuscript date:** 1 December 2026
 
 [Read the paper](../../output/pdf/thorp-cycle-universality.pdf) · [LaTeX source](thorp-cycle-universality.tex)
 
@@ -12,13 +13,13 @@ The manuscript studies one physical Thorp shuffle on a dyadic state space, equiv
 
 For every fixed number of cycles, it proves uniform joint factorial-moment asymptotics at all length ratios, provided the total length is below a fixed exponent less than two thirds of the state-space size and each component in the two-sided estimate is at least four times the register width. It derives the truncated functional Erdős–Turán law, Poisson approximation on sets of bounded harmonic mass, a scale-invariant Poisson process, Dickman truncated mass, and a uniform limit for the largest cycle below the cutoff.
 
-A separate quantitative theorem approximates the entire initial cycle-count vector below the birthday scale. The appendix records exact short-cycle binomial laws and an elementary joint-independence range. Lower bounds are also given for the untruncated permutation order and total number of cycles.
+At separated moving cutoffs the Dickman-mass and maximum pairs are asymptotically independent across scales. A separate quantitative theorem approximates all counts from twice the register width through a sub-birthday cutoff. The appendix records exact short-cycle binomial laws and an elementary joint-independence range. Fine–Wilf answers Stark’s period observation with sharp length $2k-2$. The truncated count and a one-sided lower bound address the mesoscopic part of the Golomb–Welch–Goldstein comparison. Lower bounds are also given for the full order.
 
 The full one-shuffle Erdős–Turán conjecture, the exponent endpoint two thirds, unrestricted growing-order moments, and full-initial-vector Poisson approximation above the birthday scale are not asserted.
 
 ## Relationship to other material
 
-This is a Christopher D. Long manuscript, proposed as Paper VIII. It is separate from the externally authored OpenAI mixing paper in `third_party/openai-thorp/`. No independent-round mixing theorem or macroscopic Poisson–Dirichlet theorem is used as an input to its proofs. Paper V in this repository supplies related one-shuffle context, not an unproved dependency.
+This is a Christopher D. Long manuscript, maintained as Paper VIII. It is separate from the externally authored OpenAI mixing paper in `third_party/openai-thorp/`. No independent-round mixing theorem or macroscopic Poisson–Dirichlet theorem is used as an input to its proofs. Paper V in this repository supplies related one-shuffle context, not an unproved dependency.
 
 ## Build and checks
 

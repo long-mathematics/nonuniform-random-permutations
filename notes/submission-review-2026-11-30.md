@@ -10,11 +10,11 @@ The extra active subjects are not duplicate Luce extraction targets:
 
 | Source | Review status | Release status |
 | --- | --- | --- |
-| Paper V, one-shuffle universality | Inventory and theorem scope inspected; full proof and current-literature review pending | Hold |
-| One-shuffle Edgeworth working branch | Separate strengthening; not silently substituted for Paper V | Hold |
+| Paper V, one-shuffle universality | [Integrated audit](shuffle-audit-2026-12-01.md), tightness proof corrected, integer order path theorem added, prime-power overlap credited | Recommended for submission |
+| One-shuffle Edgeworth working branch | Quantitative results integrated into Paper V; earlier endpoint proof retained, functional proof corrected | Superseded, no separate submission |
 | Paper VI, radial LRU extremality | Both original proofs read; ordered-growth identity, power-family/Zipf theorem, and sharp quadratic bound added and checked; references updated | arXiv:2605.26107v1 contains the original radial results; December revision submitted as [2612.00064v1](https://hexagonmath.org/abs/2612.00064v1) (published) |
 | Paper VII, residual-mass transform order | Full proof reviewed; scaling proof repaired and joint vector theorem added; references checked and companion scope reconciled | Submitted as [2612.00065v1](https://hexagonmath.org/abs/2612.00065v1) (published) |
-| Paper VIII, single-Thorp cycle universality | Scope and provenance inspected; full proof review pending | Hold |
+| Paper VIII, single-Thorp cycle universality | [Proof and overlap audit](shuffle-audit-2026-12-01.md), separated-scale limits and sharp answer to Stark’s period observation added | Recommended for submission |
 
 The pinned third-party OpenAI Thorp mixing manuscript is not a Long-authored submission candidate and is not an input to the single-shuffle theorem. The one-physical-shuffle, independently repeated mixing, and register-feedback models must remain distinguished.
 
