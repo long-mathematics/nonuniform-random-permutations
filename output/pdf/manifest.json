@@ -52,10 +52,10 @@
     },
     {
       "source": "papers/08-thorp-cycle-universality/thorp-cycle-universality.tex",
-      "source_sha256": "974f3d6c489c6ab9727d2c66eef84a77ca5e4faacee6ce0ca9a9e2c07a2f6b94",
+      "source_sha256": "2a3c1c8c5e3b1bc74be248b37add60409f096114ef33660ee8b85499a8288712",
       "pdf": "output/pdf/thorp-cycle-universality.pdf",
-      "pdf_sha256": "8cdd1482b94dbd7920f7ffd1c7674979a8028d06a0d04ba10837ef7ddb6fd52a",
-      "pages": 22
+      "pdf_sha256": "66df07b779647baacb6f8203875d70f5763937e44edf73c5ac7b03c6b3eff98e",
+      "pages": 28
     },
     {
       "source": "notes/working/functional-luce-erdos-turan.tex",

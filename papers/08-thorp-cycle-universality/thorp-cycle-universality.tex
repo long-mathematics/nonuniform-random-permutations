@@ -17,11 +17,19 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\negl}{O(d^{-\infty})}
+\newcommand{\Hgood}{\mathcal H}
 \newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \setlist{itemsep=2pt,topsep=4pt}
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[1]
-\hypersetup{pdftitle={Cycle Universality for a Single Thorp Shuffle},pdfauthor={Christopher D. Long},pdfsubject={Mesoscopic cycle moments, Poisson limits, and a truncated functional Erdos--Turan law}}
+\hypersetup{pdftitle={Cycle Universality for a Single Thorp Shuffle},pdfauthor={Christopher D. Long},pdfsubject={Cycle moments and the full one-shuffle Erdos--Turan law}}
 \title{Cycle Universality for a Single Thorp Shuffle}
 \author{Christopher D. Long}
 \date{1 December 2026}
@@ -46,7 +54,10 @@ largest cycles converge jointly to independent copies of the corresponding
 limiting pairs. The proof combines weighted cyclic words, empirical-type
 entropy, marked switching, longest-last forced closure, and a
 middle-first bridge. The feedback function is sampled once and reused.
-The full permutation-order central limit theorem is not proved.
+Combining the two-path editing theorem of Arratia, Canfield and Hales with
+a marked switching bound gives the full Erd\H{o}s--Tur\'{a}n central limit theorem
+for the logarithm of the permutation order. The same cutoff gives a central
+limit theorem for the total cycle count.
 \end{abstract}
 
 \section{Introduction and main
@@ -71,8 +82,9 @@ Thorp introduced the shuffle in his study of nonrandom shuffling and Faro
 cycle lengths. This resolves the macroscopic part of the comparison
 proposed by Golomb, Welch, and Goldstein \cite{GWG}. Our moment theorem
 and functional count limit address its intermediate-length aspect.
-Corollary~\ref{cor:full-lower} gives a one-sided bound on the total number
-of cycles; its full limiting distribution is still open. Stark \cite{Stark} proved exact independent-binomial laws
+Section~\ref{sec:full-order} also gives the Gaussian limit for the total
+cycle count by controlling cycles above a cutoff that approaches $N$ on
+the logarithmic scale. Stark \cite{Stark} proved exact independent-binomial laws
 for sufficiently short cycles. Neither a macroscopic weak limit nor
 short-cycle independence determines the joint statistics of cycles at
 intermediate lengths. The present paper establishes uniform factorial
@@ -183,6 +195,21 @@ The proof of the functional consequence, including tightness, is given
 in Sections 8--9. The parameters \(k,\beta,\alpha\) are fixed before
 \(d\to\infty\); no uniform assertion as \(k\to\infty\) or
 \(\beta\uparrow2/3\) is made.
+
+\subsection{The full order and total count}
+\begin{theorem}[Full one-shuffle Erd\H{o}s--Tur\'{a}n law]\label{thm:main}
+For $N=2^d$, $\ell=\log N$ and one fair feedback table,
+\[
+ \frac{\log\operatorname{ord}(T_f)-\tfrac12\ell^2}{\sqrt{\ell^3/3}}
+ \ \Longrightarrow\ \mathcal N(0,1).
+\]
+The total cycle count satisfies
+$\bigl(\sum_{r=1}^N C_r-\ell\bigr)/\sqrt{\ell}\Longrightarrow\mathcal N(0,1)$.
+\end{theorem}
+The proof in Section~\ref{sec:full-order} uses
+Theorem~\ref{thm:moments} only through total length $N^{5/8}$. On a common
+event of probability tending to one, the new argument controls longer cycles
+by counting conjugate encounters between two paths.
 
 \section{Exact cycle measures and weighted
 words}\label{exact-cycle-measures-and-weighted-words}
@@ -1057,9 +1084,9 @@ uniform on \(0\le u\le\alpha\). Markov's inequality transfers (8.2) from
 
 This proves Theorem~\ref{thm:functional}, including its scalar consequence.
 
-This is a truncated theorem. The dense-tail estimate used above requires
-\(\kappa>0\) in \eqref{eq:3.5}; the argument does not establish the full
-permutation-order limit.
+The dense-tail estimate used in this truncated theorem requires
+\(\kappa>0\) in \eqref{eq:3.5}. Section~\ref{sec:full-order} uses
+a different estimate on typical feedback tables to reach the full order.
 
 
 \begin{corollary}[Lower bounds for the full permutation]\label{cor:full-lower}
@@ -1504,26 +1531,361 @@ Theorems~\ref{thm:bounded-mass} and \ref{thm:birthday} are complementary.
 The former applies beyond the birthday scale but only to sets of bounded
 harmonic mass, with no asserted rate; the latter controls every coordinate in its stated range with an explicit rate.
 
+\section{The full order and total cycle count}\label{sec:full-order}
+Set
+\[
+ b=\lfloor N\exp(-d^{1/4})\rfloor,\qquad
+ s=\lfloor d\sqrt N\rfloor,\qquad \mu=s^2/N,\qquad \delta=N^{-2/5}.
+\]
+The notation $\negl$ means $O_A(d^{-A})$ for every fixed $A>0$. Constants may depend on a fixed
+moment order. Two paths of $s$ steps typically have about $\mu$ conjugate contacts. Their
+expected number over the starting points is \emph{exactly} $\mu$ for every table. We use these
+facts to construct a single high-probability event on which the total excess above $2\mu$ is
+small. Averaging over starting points within invariant sets then controls forced closure up to
+$b$. Averaging over starting points separated along a cycle controls the number of cycles above
+$b$.
+
+\subsection{The two-path estimate}
+For fixed $f$ and states $x,y$, define
+\[
+ X_f(x,y)=\sum_{0\le i,j<s}\ind\{T_f^i x=\overline{T_f^j y}\}.
+\]
+Throughout, $U,V$ are independent uniform states independent of $f$. Conditional on $f$, every
+pair $(T_f^i U,T_f^j V)$ is independent uniform. Consequently
+\begin{equation}\tag{12.1}\label{eq:mean}
+ \E_{U,V}X_f(U,V)=\mu\qquad\text{for every } f .
+\end{equation}
+
+
+\begin{lemma}\label{lem:poisson}
+Under the joint law of $f,U,V$,
+\[
+ d_{\TV}\bigl(\mathcal L(X_f(U,V)),\Pois(\mu)\bigr)
+ \le N^{-1/2+o(1)} .
+\]
+\end{lemma}
+\begin{proof}
+Use \cite[Theorem 6(i)--(iv)]{ACH} in its journal numbering (Theorem 5 in arXiv:1903.09183),
+with $n=d$, $k=2$, $t=s$. Its hypothesis $s/\sqrt N\to\infty$ holds. Part (i) uses two
+independent uniform starts with replacement and one shared table. The two input blocks of $d+s$
+fair coins are independent. Write $m=d+s$. In the concatenated edited string the states at
+times $i,j$ start at positions $i,m+j$. Their conjugacy means equality of the $(d-1)$-windows
+starting at $i+1,m+j+1$ and inequality at $i,m+j$. Both predecessor bits are inside their
+blocks for every $0\le i,j<s$, including the boundary times. Part (iii) identifies the two
+edited paths with these cuts of a single edit on the good event, and part (ii) identifies
+precisely these leftmost-repeat locations with those of the original coins. Part (iv) bounds
+the exceptional probability by $O(d^3s^3/N^2)=O(d^6/\sqrt N)$. This couples the whole count
+under the joint law of the table and starts.
+
+In the coin strings, each indicator has probability $1/N$. Give an indicator a dependency
+neighborhood consisting of pairs whose length-$d$ windows overlap its window in at least one
+string. This has size $O(ds)$. The indicator is independent of the joint sigma-field outside
+this neighborhood, since those tests use disjoint input bits from its own. For two distinct
+pairs with the same shift between strings and overlapping windows, the later differing bit
+would have to agree, making the requirements inconsistent. With different shifts, the $2d$ bit
+constraints form a forest. Indeed, they are two matchings between bit positions in the two
+strings, and following alternating matching edges translates the index in the first string by
+the nonzero difference of the shifts at each two-edge step. A cycle is impossible. Thus their
+joint probability is $2^{-2d}$. The dependency-neighborhood Poisson bound \cite[Theorem
+1]{AGG89} gives $b_3=0$ and $b_1+b_2=O(s^2\cdot ds/N^2)$, hence total variation error
+$O(ds^3/N^2)$ for their sum. Adding the editing error proves the claim since $s\sim d\sqrt N$.
+\end{proof}
+
+Define a function of the entire feedback table by
+\[
+ D(f)=\mu^{-1}\E_{U,V}(X_f(U,V)-2\mu)_+
+     =1-\mu^{-1}\E_{U,V}\min(X_f(U,V),2\mu).
+\]
+The equality follows from \eqref{eq:mean}. For $Z\sim\Pois(\mu)$, equality of the two means and
+the bounded test $x\mapsto\min(x,2\mu)/\mu\in[0,2]$ give $\E D\le \mu^{-1}\E(Z-2\mu)_+
++2d_{\TV}(\mathcal L(X_f(U,V)),\mathcal L(Z))$. Lemma~\ref{lem:poisson} and the exponential
+upper tail of $\Pois(\mu)$ give
+\begin{equation}\tag{12.2}\label{eq:good}
+ \E D\le N^{-1/2+o(1)},\qquad
+ \Hgood_a:=\{D\le a\delta\},\qquad
+ \Prob(\Hgood_a^c)\le N^{-1/10+o(1)}
+\end{equation}
+for every fixed $a>0$. Here $\mu\sim d^2$, so the Poisson excess divided by $\mu$ is $O(e^{-c
+d^2})$. Equation \eqref{eq:mean} is essential for passing from a distributional comparison to
+this excess estimate.
+
+A one-bit change swaps the successors of two conjugate states. Among all starting states at
+most $2s$ can encounter either state in their first $s$ iterates under the original table. All
+other segments agree for both tables. At most $4s/N$ of the ordered starting pairs can change
+their capped count. It follows that
+\begin{equation}\tag{12.3}\label{eq:lip}
+ |D(f')-D(f)|\le 8s/N
+\end{equation}
+for one flip. In particular, $O_k(d)$ flips change $D$ by $o(\delta)$.
+
+
+\subsection{Two deterministic consequences}
+For any set $A$ of ordered pairs of starting states,
+\begin{equation}\tag{12.4}\label{eq:charge}
+ \frac{1}{s^2}\sum_{(x,y)\in A} X_f(x,y)
+ \le \frac{2|A|}{N}+ND(f).
+\end{equation}
+Indeed, the part up to the cap contributes at most $2\mu|A|$, and the total excess over all
+$N^2$ starting pairs is $N^2\mu D(f)$.
+
+\begin{lemma}\label{lem:contact}
+If $S$ is a union of complete cycles and $|S|=L$, then
+\begin{equation}\tag{12.5}\label{eq:internal}
+ I_f(S):=\#\{u\in S:\bar u\in S\}\le 2 L^2/N+ND(f).
+\end{equation}
+If $p_f(u)$ is the cycle length of $u$ and $R$ is a positive integer, then
+\begin{equation}\tag{12.6}\label{eq:distance}
+ \#\{(u,h): R\le h<2R,\ h<p_f(u),\ T_f^h u=\bar u\}
+ \le 2(R+2s)+ND(f).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:internal}, take $A=S\times S$. As $T_f$ permutes $S$, the left side of
+\eqref{eq:charge} equals $I_f(S)$. For \eqref{eq:distance}, take all pairs $(x,T_f^j x)$ with
+$R-s\le j<2R+s$. There are at most $N(R+2s)$ such pairs. Each contact $(u,h)$ under
+consideration gives $s^2$ summands, one for each $i,j'\in\{0,\ldots,s-1\}$, with starting
+states
+\[
+ (x,y)=(T_f^{-i}u,T_f^{-j'}\bar u),\qquad y=T_f^{h+i-j'}x .
+\]
+All lie in $A$. The tuple $(x,y,i,j')$ recovers $u$ and the unique forward distance $h<p_f(u)$
+to $\bar u$, so there is no overcount in charging contacts to summands.
+\end{proof}
+
+\subsection{Upper factorial moments on typical tables}
+For a list $\mathbf r=(r_1,\ldots,r_k)$, let $a_j$ be the multiplicity of $j$ in the list. For
+a table event $H$ write
+\[
+ Q_H(\mathbf r)=\Bigl(\prod_i r_i\Bigr)\E\!\left[\ind_H\prod_j(C_j)_{a_j}\right],
+\]
+where $(x)_a$ is the falling factorial. This is the expected number on $H$ of ordered, rooted,
+distinct cycles of the stated lengths. Write $Q$ for the unrestricted quantity. The empty list
+has unrestricted mass one.
+\begin{proposition}\label{prop:upper}
+For fixed $k$ and $a>0$, uniformly for $1\le r_i\le b$,
+\[
+ Q_{\Hgood_a}(\mathbf r)\le 1+\negl .
+\]
+\end{proposition}
+\begin{proof}
+Sort the lengths in increasing order. Write $L_j=\sum_{i\le j}r_i$, and let $j_0$ be the
+longest initial prefix index with $L_{j_0}\le N^{5/8}$, allowing the empty prefix. The
+unrestricted rooted measure of this prefix has mass at most $1+\negl$ by
+Theorem~\ref{thm:moments}, with the empty-prefix mass equal to one.
+
+
+Starting with its recorded cycles, successively sample a new uniform root, run $r_j-d$ ordinary
+steps, then force the last $d$ output bits to be the root. Retain only first return at $r_j$
+and disjointness from earlier cycles. Each remaining $r_j\ge L_j/k>N^{5/8}/k$ exceeds $4d$.
+Stop on failure. Complete the unused feedback bits fairly. Denote the successful measure by
+$\nu$ and the ordinary rooted measure of the full list by $M$. As in \eqref{eq:5.1}, the exact
+identity on completed successful configurations is
+\begin{equation}\tag{12.7}\label{eq:forced}
+ d\nu=2^{-\sum_{j>j_0}K_j}\,dM,
+\end{equation}
+where $K_j$ counts closing queries with already fixed feedback. In fact a new uniform root
+costs $2^{-d}$, while forcing saves one fair bit at each of the $d-K_j$ fresh closing queries.
+This proves \eqref{eq:forced} by multiplying the factors, with the same fair completion. Only
+the recorded values are kept between successive stages. Total mass of $\nu$ is at most the
+unrestricted prefix mass.
+
+For fixed $f$ and a fixed ordered family of unrooted cycles, average over their uniform roots.
+An already fixed closing query belongs to a context that occurs twice in the prefix union
+$S_j$. A repeated context uses both conjugate states, so the number of its possible marked
+positions, summed over repeats, is $I_f(S_j)$. Each position on cycle $j$ lands in its closing
+interval with probability $d/r_j$. On $\Hgood_a$, \eqref{eq:internal} gives
+\[
+ \E_{\rm roots} K_j\le\frac{d}{r_j}I_f(S_j)
+ \le k d\left(\frac{2L_j}{N}+\frac{aN\delta}{L_j}\right)
+ =\negl.
+\]
+Indeed $N^{5/8}<L_j\le kb$, and $N\delta/N^{5/8}=N^{-1/40}$. This bound is uniform over the
+families. Since $2^{-m}\ge1-m$ for nonnegative integers, integration of \eqref{eq:forced} gives
+$(1-\negl)Q_{\Hgood_a}(\mathbf r)\le\nu(\Omega)$. The prefix bound finishes the proof.
+\end{proof}
+
+\subsection{Lower factorial moments on the same event}
+\begin{proposition}\label{prop:lower}
+For fixed $k$, uniformly for $4d\le r_i\le b$,
+\[
+ Q_{\Hgood_1}(\mathbf r)\ge 1-\negl .
+\]
+\end{proposition}
+\begin{proof}
+First consider an ordinary path of $n\le b$ steps from an independent uniform root. The
+probability of a return by $n$ on $\Hgood_1$ is $N^{-1}\sum_{h\le n}Q_{\Hgood_1}(h)$. On
+survival, if the same context is queried at two different times then the corresponding states
+are conjugate. For a fixed separation $h$ and an initial state $y$ of the pair, suppose $T_f^h
+y=\bar y$ and $p_f(y)>h$. Flipping the feedback at their context splits off an $h$-cycle rooted
+at $\bar y$. The marked cycle recovers $y$ and the original table. At fixed $y$ the flip is an
+involution of the table space. Relabeling the mark as $\bar y$ gives an injection on marked
+tables of equal mass, and the flip takes $\Hgood_1$ into $\Hgood_2$ by \eqref{eq:lip}. For each
+time pair, uniformity of the initial state given $f$ thus bounds the probability on $\Hgood_1$
+and survival by $Q_{\Hgood_2}(h)/N$.
+
+
+For each $h$ there are at most $d$ time pairs with later query in the last $d$ steps. By
+Proposition~\ref{prop:upper} and \eqref{eq:good}, the probability of a return by $n$ or a
+reused query in those last steps is
+\begin{equation}\tag{12.8}\label{eq:reuse}
+ O(dn/N)+\Prob(\Hgood_1^c)=\negl .
+\end{equation}
+For $n\ge d$, the law of the starting and ending states is within this error in total variation
+of two independent uniform states. Generate $d$ independent comparison bits irrespective of the
+queries. At a fresh query reveal the feedback to make the output equal the comparison bit, and
+at a reused query follow the stored feedback. If every query is fresh the endpoints coincide.
+The comparison endpoint is uniform independently of the initial state. The same unconditional
+bounds hold in reverse time because coordinate reversal conjugates $T_f^{-1}$ to a Thorp
+permutation with its feedback arguments reversed.
+
+We spell out the restriction of the middle-first construction of
+Section~\ref{a-matching-lower-bound-from-several-middle-first-bridges}. In one ordinary table
+$f_0$, start independent uniform $v_i$, follow the middle $r_i-2d$ steps to $z_i$, and
+independently choose uniform $w_i$. Append the unique shift paths of $d$ steps each from $z_i$
+to $w_i$ to $v_i$. Let $G$ require distinct middle states within and between paths and fresh,
+mutually distinct contexts for all added queries. Then $\Prob(G^c)=\negl$, as follows.
+\begin{itemize}
+\item A return in a middle is covered by \eqref{eq:reuse}. Conditional on $f_0$, two different
+middles meet only if their roots differ by one of at most $r_i+r_j+1$ iterates, of probability
+at most $(r_i+r_j+1)/N$.
+\item For the first added path and its own middle, read the path forward. Its independent
+uniform seed supplies independent output bits, so up to first reuse it has the same law as the
+ordinary extension. Equation \eqref{eq:reuse} bounds a contact with its own middle or itself.
+For the other path, the backwards middle starts at $z_i=T_{f_0}^{r_i-2d}v_i$, which is uniform
+conditional on $f_0$ because $T_{f_0}$ is a permutation. Read the middle backwards to $v_i$,
+then reveal the independent seed in reverse order. This gives the same marginal bound. The
+backward query uses the same table entry as its corresponding forward edge.
+\item A contact between these two added paths depends on $(z_i,w_i,v_i)$. By the endpoint
+estimate this triple is within $\negl$ of three independent uniform words. In their
+concatenation, two different length-$(d-1)$ windows agree with probability $2/N$, even if they
+overlap. Summing $d^2$ comparisons suffices.
+\item Conditional on $f_0$, each individual added context is uniform because it uses a suffix
+and prefix of two independent uniform states. Across different indices the root-seed pairs are
+independent. Thus each added query matches a specified query on another middle or added path
+with probability $2/N$. There are $O_k(db+d^2)$ such pairs.
+\end{itemize}
+
+On $G$, overwrite the $2kd$ fresh entries to realize the added paths.
+Each listed pre-transition state is distinct: the middle states are
+simple and disjoint, and a repeated state involving an added query would
+repeat its context. Thus the result is an ordered family of disjoint
+cycles of the stated lengths.
+
+First push the unrestricted reference measure restricted only to $G$ through the overwrite map.
+Its mass at each resulting history is the ordinary rooted-cycle mass. To see the normalization,
+if the middles query $v_M$ distinct entries, the probabilities of the roots, middles and seeds
+multiply to $N^{-2k}2^{-v_M}$. In the ordinary rooted measure each of the $v_M+2kd$ distinct
+queried entries supplies one fair bit, giving exactly the same weight. The event $G$ depends
+only on the recorded middles and seeds. Thus the other unused entries are still fair at this
+stage in both constructions. Given a rooted output family the prescribed split positions
+recover the middles and seeds. This establishes the mass comparison before imposing any
+condition on the original table. By \eqref{eq:lip}, $f_0\in\Hgood_{1/2}$ implies that the
+overwritten table belongs to $\Hgood_1$ for large $d$. Thus
+\[
+ Q_{\Hgood_1}(\mathbf r)\ge \Prob(G\cap\{f_0\in\Hgood_{1/2}\})=1-\negl.\qedhere
+\]
+\end{proof}
+
+\subsection{Counting the cycles above the cutoff}
+\begin{lemma}\label{lem:tail}
+If $K_{>b}=\sum_{r>b}C_r$, then $\E[\ind_{\Hgood_1}K_{>b}]=O(1+\log(N/b))$. In particular
+$K_{>b}=O_{\Prob}(d^{1/4})$.
+\end{lemma}
+\begin{proof}
+For a cycle $S$ of length $b\le r\le N/4$, \eqref{eq:internal} gives $I_f(S)\le r/2+N\delta\le
+2r/3$ on $\Hgood_1$ for large $d$. Hence at least $r/3$ of its states have their conjugates
+outside. Weight each such state by $1/r$. Write $g^v$ for $g$ with the bit at the context of
+$v$ flipped. If $u$ lies on the source $r$-cycle and $v=\bar u$ is outside, let $g=f^u$. In $g$
+the first step from $v$ leads to $T_f u$, the orbit then follows the old $u$-cycle to $u$ after
+exactly $r$ steps, and the new period is $r+p_f(v)>r$. This holds also for $r=1$. Conversely,
+given $(g,v,h)$ with $T_g^h v=\bar v$ and $0<h<p_g(v)$, toggling at $v$ splits off an $h$-cycle
+containing $u=\bar v$. The maps are inverse on these oriented marks, including when the two old
+cycles have equal length.
+
+Consequently the expected sum of the marked source weights on $\Hgood_1$, for $b\le r\le N/4$, is exactly
+\[
+ \E_g\sum_v\sum_{\substack{b\le h\le N/4,\ h<p_g(v)\\T_g^h v=\bar v}}
+       \frac{\ind_{\Hgood_1}(g^v)}{h}.
+\]
+Each marked table atom has the same underlying table mass $2^{-N/2}$. The indicator evaluates
+the \emph{reconstructed source}. By \eqref{eq:lip} it is bounded by $\ind_{\Hgood_2}(g)$. Thus
+one third of the expected number of source cycles on $\Hgood_1$ in this range is bounded by the
+last display with this larger indicator and the upper restriction $h\le N/4$ removed.
+
+For $R=b,2b,4b,\ldots\le N$, equation \eqref{eq:distance} bounds the corresponding dyadic
+contribution pointwise on $\Hgood_2$ by
+\[
+ \frac{2(R+2s)+2N\delta}{R}=O(1)
+\]
+since $s+N\delta=o(b)$. There are $O(1+\log(N/b))$ bins, and at most four cycles longer than
+$N/4$. This proves the expectation bound. Markov's inequality and \eqref{eq:good} give the
+probability bound.
+\end{proof}
+
+\subsection{The Gaussian limit and the least common multiple}
+Let $H=\Hgood_1$. Since $\Prob(H)=1-\negl$, Propositions~\ref{prop:upper} and~\ref{prop:lower}
+show that, under $\Prob(\cdot\mid H)$, the normalized factorial moments of every fixed order
+equal $1+\negl$ uniformly for $4d\le r_i\le b$. For all positive lengths up to $b$ they are at
+most $1+\negl$.
+
+
+Put $B=\sum_{4d\le r\le b}C_r\log r$. Compare with independent $Z_r\sim\Pois(1/r)$ over the
+same range. At fixed order $m$, group the factors in $B^m$ according to which occurrences
+represent the same cycle. A group of size $j$ contributes a sum bounded by $\sum_{r\le b}(\log
+r)^j/r=O_j(\ell^{j+1})$. The factorial-moment errors are uniform, so the raw moment error is a
+polynomial in $\ell$ times $\negl$, hence $\negl$. This also holds for centered, normalized
+moments. For the Poisson sum the mean is
+\[
+ \tfrac12(\log b)^2+O((\log d)^2+1)
+ =\tfrac12\ell^2+o(\ell^{3/2}),
+\]
+the variance is asymptotic to $\ell^3/3$, and the cumulant of order $j\ge3$ after normalization
+is $O_j(\ell^{1-j/2})$. These facts follow from the same harmonic sums, or by comparison to
+their integrals. The Gaussian distribution is moment determinate. The method of moments gives
+the asserted Gaussian limit for $B$ conditional on $H$ and hence unconditionally. The expected
+log product below $4d$ conditional on $H$ is $O((\log d)^2)$, so those lengths can be restored.
+
+Write $B_b=\sum_{r\le b}C_r\log r$ and $O_b=\log\operatorname{lcm}\{r\le b:C_r>0\}$. With
+$D_m=\sum_{m\mid r,\ r\le b}C_r$ and the von Mangoldt function $\Lambda$,
+\[
+ B_b-O_b=\sum_{m\le b}\Lambda(m)(D_m-1)_+.
+\]
+The conditional one- and two-cycle upper bounds just proved give
+\[
+ \E[(D_m-1)_+\mid H]\ll
+ \min\left(\ell/m,\ell^2/m^2\right)
+\]
+by comparison with $D_m$ and $(D_m)_2/2$. The Chebyshev estimate $\sum_{m\le x}\Lambda(m)=O(x)$
+and partial summation, split at $m=\ell$, give conditional mean $O(\ell\log\ell)$ for
+$B_b-O_b$. Thus $B_b-O_b=o_{\Prob}(\ell^{3/2})$, also under the ordinary law. Finally, by
+Lemma~\ref{lem:tail},
+\[
+ 0\le \log\ord(T_f)-O_b\le \ell K_{>b}
+ =O_{\Prob}(\ell d^{1/4})=o_{\Prob}(\ell^{3/2}).
+\]
+For the total count use the same factorial-moment comparison with unit
+weight. The Poisson sum on $[4d,b]$ has mean and variance
+$\log b+O(\log d)=\ell+o(\sqrt\ell)$, and its higher standardized
+cumulants vanish. The omitted short counts have conditional expectation
+$O(\log d)$ and Lemma~\ref{lem:tail} gives
+$K_{>b}=O_{\Prob}(d^{1/4})=o_{\Prob}(\sqrt\ell)$.
+This proves both assertions of Theorem~\ref{thm:main}.
+
 \section{Scope and further directions}\label{sec:scope}
 The parameter restrictions are fixed before $d\to\infty$.
 Theorem~\ref{thm:moments} is uniform in length ratios but not in a growing
-number of cycles. The functional theorem concerns cycles of length at most
+number of cycles. Theorem~\ref{thm:functional} concerns cycles of length at most
 $N^\alpha$, for fixed $\alpha<2/3$, rather than the full order of $T_f$.
 The Poisson theorem on bounded-harmonic-mass sets does allow a growing number
 of coordinates, but it does not cover the whole initial vector when its
 harmonic mass diverges.
 
-The full one-shuffle Erd\H{o}s--Tur\'{a}n statement suggested by these
-results is
-\[
- \frac{\log\operatorname{ord}(T_f)-\tfrac12(\log N)^2}
- {\sqrt{(\log N)^3/3}}
- \Longrightarrow\mathcal N(0,1).
-\]
-It is not proved here. The present dense-tail estimate requires
-$\kappa=(2d-3h)/h>0$. Extending the moment comparison to the remaining
-length scales therefore requires an additional estimate, not just taking
-$\beta$ to the endpoint in a fixed-parameter theorem.
+Theorem~\ref{thm:main} concerns the ordinary one-table law. The
+near-linear factorial-moment comparison in Section~\ref{sec:full-order}
+is conditional on a high-probability table event. Unconditional uniform
+factorial-moment estimates at the two-thirds endpoint, and Poisson
+approximation of the entire growing vector above the birthday range
+with microscopic lengths suitably excluded, remain open.
 
 The lower and upper moment arguments are analytic and combinatorial.
 Finite integer-arithmetic checks of feedback switches, root weights,
@@ -1633,9 +1995,10 @@ lower cutoff in the harmonic moment asymptotics.
 \paragraph{Acknowledgment of AI assistance.}
 GPT and Claude were used during manuscript development. Codex assisted with
 the proof and literature audit, the separated-scale corollary, the application
-of the periodicity theorem, and manuscript revision.
+of the periodicity theorem, and manuscript revision. Codex developed and
+rechecked the full-order extension in Section~\ref{sec:full-order}.
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{99}
 \setlength{\itemsep}{0pt}
 
 \bibitem{GWG}
@@ -1708,6 +2071,12 @@ E.~O.~Thorp,
 Journal of the American Statistical Association \textbf{68} (1973),
 no.~344, 842--847.
 \href{https://doi.org/10.1080/01621459.1973.10481434}{doi:10.1080/01621459.1973.10481434}.
+
+\bibitem{AGG89}
+R.~Arratia, L.~Goldstein, and L.~Gordon,
+\emph{Two moments suffice for Poisson approximations: the Chen--Stein method},
+Annals of Probability \textbf{17} (1989), no.~1, 9--25.
+\href{https://doi.org/10.1214/aop/1176991491}{doi:10.1214/aop/1176991491}.
 
 \end{thebibliography}
 
