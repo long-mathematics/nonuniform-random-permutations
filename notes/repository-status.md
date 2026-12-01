@@ -1,6 +1,8 @@
 # Repository status and theorem dependency map
 
-Last reconciled: 11 October 2026.
+Last reconciled: 30 November 2026.
+
+The [current review](submission-review-2026-11-30.md) verifies the unchanged Luce snapshots, records existing publication checks, and audits the additional active manuscripts. Its new residual-mass vector theorem is a substantive strengthening, distinct from the historical import checks below.
 
 This note records repository organization and internal review status. It is not an independent referee report, a novelty certification, or a formal proof verification.
 

@@ -16,6 +16,8 @@ The Luce/Tsetlin sources and PDFs in this repository are preserved historical sn
 
 Within this repository, current manuscripts, preserved Luce snapshots, working branches, historical audit material, and third-party material remain separated. Compilation and finite computations are checks of the written arguments; they are not independent peer review or formal verification.
 
+The [30 November review and reconciliation](notes/submission-review-2026-11-30.md) covers the four additional active papers and the one-shuffle quantitative working branch. The preserved Luce sources exactly match the canonical repository's archive; no later source fix was found only here. The residual-mass paper now includes a joint increasing-convex order across all cache capacities. Submission readiness and existing arXiv/Hexagon records are tracked separately from historical audit status.
+
 ## Read the papers
 
 Rows I--IV below are preserved local snapshots whose canonical editing versions now live in the dedicated Luce/Tsetlin repository. Rows V--VIII remain current manuscripts in this repository.

@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output" / "pdf"
 MANIFEST = OUTPUT / "manifest.json"
 BUILD = ROOT / ".build"
+# Keep the original CI identifiers while allowing reproducible local checkouts.
+# This is a stable identifier namespace, not a required filesystem location.
+PDF_ID_NAMESPACE = "/home/runner/work/nonuniform-random-permutations/nonuniform-random-permutations/.build"
 
 README_ALLOWED_COMMANDS = {
     "Phi", "Rightarrow", "Theta", "frac", "infty", "kappa", "lambda", "le",
@@ -110,8 +113,14 @@ def build_one(source: Path, output_name: str, env: dict[str,str]):
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
+    source_code = re.sub(r"(?m)(?<!\\)%.*$", "", source.read_text())
+    trailer_seed = "D:20261009000000Z" + PDF_ID_NAMESPACE + "/" + output_name.removesuffix(".pdf") + "/" + source.stem + ".pdf"
+    # An explicit source-level choice takes precedence (notably the Thorp paper).
+    pretex = [] if re.search(r"\\pdftrailerid\b", source_code) else [
+        "-usepretex=" + r"\pdftrailerid{" + trailer_seed + "}"
+    ]
     cmd=["latexmk","-pdf","-g","-interaction=nonstopmode","-halt-on-error",
-         "-file-line-error","-latexoption=-no-shell-escape","-outdir="+str(work),source.name]
+         "-file-line-error","-latexoption=-no-shell-escape",*pretex,"-outdir="+str(work),source.name]
     result=subprocess.run(cmd,cwd=source.parent,env=env,capture_output=True,text=True,timeout=300)
     (work/"build-console.txt").write_text(result.stdout+result.stderr,encoding="utf-8")
     if result.returncode:
