@@ -31,10 +31,10 @@
     },
     {
       "source": "papers/05-one-shuffle-universality/one-shuffle-universality.tex",
-      "source_sha256": "8e4d55e05f519a431f3ae39d06169d67be09728b2ba529ef08c0259dd5bf99fb",
+      "source_sha256": "0a67207b2de954626e04b618b30bd2074b3d867c0e23ff1845bb78a47d959e78",
       "pdf": "output/pdf/one-shuffle-universality.pdf",
-      "pdf_sha256": "0227048831cfefcce729ed8b88502092f990293f857ec5510d187b49fa716597",
-      "pages": 24
+      "pdf_sha256": "26a64d31b055cf6ae244a39096cbf3feb85feb06982e59b06ffa3a85e7dccee8",
+      "pages": 25
     },
     {
       "source": "papers/06-radial-lru-extremality/radial-lru-extremality.tex",

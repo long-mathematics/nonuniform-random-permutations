@@ -10,7 +10,7 @@
 \usepackage{microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \hypersetup{
-  pdftitle={Erdos--Turan, Berry--Esseen, and Edgeworth Universality after One Shuffle},
+  pdftitle={Erdos--Turan Universality after One Shuffle},
   pdfauthor={Christopher D. Long},
   pdfsubject={Random permutations, riffle shuffles, shelf shuffles, and permutation order}
 }
@@ -75,8 +75,11 @@ length converge jointly to $(W(t),\sqrt3\int_0^t u\,dW(u))$.
 The integer coupling transfers the sharp Barbour--Tavar\'e normal bound
 and Zacharovas's first exact-mean Edgeworth term, with leading Kolmogorov
 constant $\sqrt3/(8\sqrt{2\pi})$ at scale $(\log n)^{-1/2}$.
-The prime-power ordinary-riffle endpoint also follows from Zacharovas's
-finite-field polynomial theorem. Our proof combines a long-cycle coupling
+For $L=\log n$, a deterministic sum over prime powers up to $L^2$ gives
+the same Edgeworth error. The elementary center $L^2/2-L\log L+L$
+preserves the first correction with remainder $o(L^{-1/2})$.
+The prime-power ordinary-riffle endpoint and mean also follow from
+Zacharovas's finite-field polynomial theorems. Our proof combines a long-cycle coupling
 with divisibility of intermediate lengths and a harmonic factorial-moment
 bound for the product--LCM discrepancy.
 \end{abstract}
@@ -321,9 +324,9 @@ variation and proved a functional Brownian limit for the count process
 the counts of monic irreducibles in $\mathbb F_a[x]$. Unique factorization
 then identifies the riffle order with the splitting-field degree of a
 uniform monic degree-$n$ polynomial: in either model it is the LCM of
-the occupied degrees. Thus Zacharovas's polynomial Theorem~5 in
-\cite{Zacharovas2009} already gives the endpoint Edgeworth formula for
-fixed prime-power riffles, including $a=2$. Our transfer applies to
+the occupied degrees. Thus Zacharovas's polynomial Theorems~5 and~6 in
+\cite{Zacharovas2009} already give the endpoint Edgeworth formula and
+the asymptotic mean for fixed prime-power riffles, including $a=2$. Our transfer applies to
 general triangular families, including biased riffles and asymmetric shelves.
 
 The weighted additive-to-LCM argument was motivated by the comparable-rate
@@ -688,6 +691,27 @@ In particular, the $(\log n)^{-1/2}$ convergence rate is optimal.  Both
 statements are uniform over every triangular subfamily with the same
 stability constants.
 \end{theorem}
+
+\begin{corollary}[Deterministic centers for the first Edgeworth term]
+\label{cor:det-centers}
+Under the assumptions of Theorem~\ref{thm:edgeworth}, write $L=\log n$,
+$s=\sqrt{L^3/3}$, $G(v)=v-1+e^{-v}$, and let $\Lambda$ be the von Mangoldt
+function. Set
+\[
+ b(L)=\tfrac12 L^2-\sum_{2\le m\le n}\Lambda(m)G(L/m),\qquad
+ c(L)=\tfrac12 L^2-L\log L+L .
+\]
+Uniformly for common stability constants, $\Ee Y_n=b(L)+O_{A,\rho}((\log L)^2)$.
+Both \eqref{eq:edgeworth} and \eqref{eq:kol-exact} hold with $b(L)$ in
+place of $m_n$ and their stated error. They also hold with the sum defining
+$b(L)$ truncated at $\min(n,\lfloor L^2\rfloor)$. With the elementary
+center $c(L)$ the expansion takes the unconditional form
+\[
+ \sup_x\left|\Pp\{(Y_n-c(L))/s\le x\}-\Phi(x)
+  -\frac{\sqrt3}{8\sqrt L}(1-x^2)\varphi(x)\right|
+ =o_{A,\rho}(L^{-1/2}).
+\]
+\end{corollary}
 
 The qualitative and quantitative proofs occupy the next sections.
 
@@ -1128,6 +1152,67 @@ compared with every inverse power of $\ell$. Input
 Theorem~\ref{input:Zacharovas} gives the stated expansion.
 Finally $\sup_x|(1-x^2)\varphi(x)|=\varphi(0)$, by differentiation,
 giving the leading Kolmogorov constant.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:det-centers}]
+The preceding coupling gives $|\Ee Y_n-\Ee Y_n^0|
+\le C L^2 e^{-c\sqrt L}$ for a uniform permutation $\Pi_n$, where the
+constants depend only on $A,\rho$. We compute its mean through the
+prime-power reduction underlying \cite[Theorem~4]{Zacharovas2009}.
+
+For $2\le m\le n$, let $D_m$ count cycles of $\Pi_n$ with length divisible
+by $m$, set $a_m=H_{\lfloor n/m\rfloor}/m$, and write $v_m=\Pp(D_m=0)$.
+Then $\Ee D_m=a_m$. Deleting the multiples of $m$ in the uniform cycle
+index gives the exact vacancy probability
+\[
+ v_m=[z^n]\frac{(1-z^m)^{1/m}}{1-z}
+     =\prod_{j=1}^{\lfloor n/m\rfloor}\left(1-\frac1{jm}\right).
+\]
+Indeed the coefficient sums the binomial coefficients of $(1-z)^{1/m}$
+through degree $\lfloor n/m\rfloor$, hence equals the corresponding
+coefficient of $(1-z)^{1/m-1}$. Thus
+$\Ee Y_n^0=\sum_{m\le n}\Lambda(m)(1-v_m)$ is itself an exact
+deterministic center for the uniform model. Taking logarithms in the
+product gives $\log v_m=-a_m+O(m^{-2})$ uniformly.
+Since $\sum_{m\ge2}\Lambda(m)/m^2<\infty$, the product--LCM identity
+and $\sum_{j\le n}(\log j)/j=L^2/2+O(1)$ yield
+\[
+ \Ee Y_n^0=\tfrac12 L^2-\sum_{2\le m\le n}\Lambda(m)G(a_m)+O(1).
+\]
+Here $\Ee(D_m-1)_+=a_m-1+v_m$.
+
+The harmonic-sum estimate gives $|a_m-L/m|\le C(1+\log m)/m$ and
+$0\le G'(v)\le\min(1,v)$ for $v\ge0$. Both $a_m$ and $L/m$ are
+$O(L/m)$ for large $n$. Splitting at $m=L$ bounds the error in replacing
+$a_m$ by $L/m$ by a constant times
+\[
+ \sum_{m\le L}\frac{\Lambda(m)(1+\log m)}m
+ +L\sum_{m>L}\frac{\Lambda(m)(1+\log m)}{m^2}
+ =O((\log L)^2)
+\]
+by partial summation from $\sum_{m\le x}\Lambda(m)=O(x)$.
+Since $G(v)\le v^2/2$, the tail of the deterministic sum above $L^2$
+is $O(L^2\sum_{m>L^2}\Lambda(m)/m^2)=O(1)$ by the same estimate.
+
+For the elementary center, the explicit formula
+\cite[Theorem~4]{Zacharovas2009} gives
+\[
+ \Ee Y_n^0=c(L)+
+ \sum_{\zeta(\omega)=0,\ 0<\Re\omega<1}\Gamma(-\omega)L^\omega
+ +O((\log L)^2),
+\]
+where nontrivial zeros are counted with multiplicity.
+Stirling's bound and the zero count give $\sum_\omega|\Gamma(-\omega)|<\infty$.
+The absence of zeros on $\Re\omega=1$ implies $L^{\Re\omega-1}\to0$
+for each zero. Dominated convergence makes the sum $o(L)$ without
+assuming the Riemann hypothesis.
+
+The signed Edgeworth approximant in \eqref{eq:edgeworth} has derivative
+bounded uniformly in $n$. Translating its argument from the exact mean
+to $b(L)$, or to its shortened sum, costs $O_{A,\rho}((\log L)^2/s)$,
+which is smaller than the error in \eqref{eq:edgeworth}.
+The translation to $c(L)$ costs $o_{A,\rho}(L/s)=o_{A,\rho}(L^{-1/2})$,
+as asserted.
 \end{proof}
 
 \section{The Gaussian cycle field and functional tightness}
@@ -1877,7 +1962,7 @@ $\ell^1$ coefficient norms.
 \paragraph{Acknowledgment of AI assistance.}
 GPT and Claude were used during manuscript development. Codex assisted with
 the proof and literature audit, the Feller coupling and exact integer-order
-comparison, the shelf endpoint extension, and manuscript revision.
+comparison, the shelf endpoint extension, the deterministic centering calculation, and manuscript revision.
 
 \begin{thebibliography}{99}
 

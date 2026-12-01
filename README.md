@@ -123,7 +123,7 @@ Thus the $L^{-1/2}$ Kolmogorov order is optimal. The theorem uses the exact mean
 
 Paper V couples the **exact integer order** after one shuffle to the order of a uniform permutation of the same size. The probability that the two truncated orders disagree at any cutoff from $m$ to $n$ is at most $C e^{-c\\sqrt{\\log m}}$. This applies to biased riffles and standardized words with largest atom bounded away from one, the stated major-index models, arbitrary asymmetry with at least two shelves, and interior asymmetry bounded away from both endpoints with one shelf.
 
-The canonical paper includes the joint functional count/order theorem, sharp normal approximation and exact-mean Edgeworth correction. For ordinary prime-power riffles, the endpoint correction already follows by identifying the order with a random polynomial's splitting-field degree. The corrected quantitative working text preserves its earlier endpoint argument. [Proof and overlap audit](notes/shuffle-audit-2026-12-01.md).
+With $L=\\log n$, the canonical paper gives the full first Edgeworth expansion using a deterministic prime-power sum through $L^2$. The elementary center $L^2/2-L\\log L+L$ preserves the same first correction with an unconditional remainder $o(L^{-1/2})$. The joint functional count/order theorem and exact-mean expansion hold across the same models. For ordinary prime-power riffles, the endpoint correction already follows by identifying the order with a random polynomial's splitting-field degree. The corrected quantitative working text preserves its earlier endpoint argument. [Proof and overlap audit](notes/shuffle-audit-2026-12-01.md).
 
 ### VI. Radial LRU extremality and move-to-front tails
 
