@@ -2,8 +2,8 @@
   "title": "Residual-Mass Transform Order for LRU Caching and the Coupon Collector",
   "service": "Hexagon",
   "identifier": "2612.00065v1",
-  "status": "under_review",
-  "public_release_confirmed": false,
+  "status": "published",
+  "public_release_confirmed": true,
   "received_at_utc": "2026-12-01 05:10:37",
   "submitted_repository_commit": "ba275573278b756a8011526d1625a8168b38131c",
   "source_files": [
@@ -21,6 +21,10 @@
     "server_preview": "succeeded",
     "pages": 16
   },
-  "note": "The receipt confirms submission, not publication. Update after checking the public record.",
-  "status_checked_at_utc": "2026-12-01T05:11:46Z"
+  "note": "The public Hexagon record confirms publication of this source-bound version.",
+  "status_checked_at_utc": "2026-12-01T06:42:40.604066+00:00",
+  "published_at_utc": "2026-12-01 06:16:27",
+  "public_record_url": "https://hexagonmath.org/abs/2612.00065v1",
+  "public_pdf_url": "https://hexagonmath.org/pdf/2612.00065v1",
+  "public_status_checked_at_utc": "2026-12-01T06:42:40.604066+00:00"
 }
