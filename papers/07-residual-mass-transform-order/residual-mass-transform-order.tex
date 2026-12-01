@@ -7,7 +7,7 @@
 
 \title{Residual-Mass Transform Order for LRU Caching\ and the Coupon Collector}
 \author{Christopher D. Long}
-\date{June 2026}
+\date{June 2026; revised 30 November 2026}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -43,8 +43,9 @@ equivalently the stationary LRU cache set of capacity $C$.  Put
 \]
 Thus $M_C$ is the random cached mass and $Q_C$ is the random residual miss mass.
 We prove a finite-dimensional radial transform-order theorem.  Along every nonconstant
-ray $p_\theta=u+\theta(p-u)$ from the uniform law, $M_C(p_\theta)$ is increasing in
-increasing-convex order.  Equivalently, for every decreasing convex cost $\psi$,
+ray $p_\theta=u+\theta(p-u)$ from the uniform law, the entire vector of cached
+masses is increasing in multivariate increasing-convex order.  In particular,
+$M_C(p_\theta)$ is increasing in increasing-convex order.  Equivalently, for every decreasing convex cost $\psi$,
 \[
         \theta\mapsto \E\psi(Q_C(p_\theta))
 \]
@@ -190,6 +191,11 @@ surveyed coupon-collector formulae and computational methods.  Anceaume, Busnel,
 Schulte-Geers and Sericola \cite{AnceaumeBusnelSericola2016} proved stochastic
 optimization results for generalized coupon collection, including almost-uniform
 minimization for the time to collect a fixed number of distinct coupons.
+More precisely, their Theorem~1 proves stochastic monotonicity under
+pairwise averaging, hence under majorization; radial stochastic monotonicity
+of each partial collection time is already a consequence.  The discovery
+increment and jointly sampled residual-mass orders studied here are different
+statements and are not obtained merely by subtracting ordered collection times.
 
 The present contribution is different in focus: it identifies an exact finite-$N$
 residual-hazard law common to LRU and the coupon collector, and proves a radial transform
@@ -409,8 +415,8 @@ The next elementary lemma is the analytic step that converts pathwise monotonici
 $H_C$ into increasing-convex order for $M_C$.
 
 \begin{lemma}[A scaling lemma for increasing convex costs]\label{lem:scaling}
-Let $X$ be a bounded real random variable with $\E X\ge0$.  Fix $c\in\R$ and an interval
-$I$ containing $c+aX$ for all $a\in[a_0,a_1]$, where $0\le a_0\le a_1$.  If
+Let $X$ be a bounded real random variable with $\E X\ge0$.  Fix $c\in\R$ and a compact interval
+$I$ containing $c$ and the range of $c+aX$ for all $a\in[a_0,a_1]$, where $0\le a_0\le a_1$.  If
 $\phi:I\to\R$ is increasing and convex, then
 \[
         a\mapsto \E\phi(c+aX)
@@ -419,28 +425,20 @@ is nondecreasing on $[a_0,a_1]$.
 \end{lemma}
 
 \begin{proof}
-On a compact interval, every increasing convex function admits the representation
+Put $g(a)=\E\phi(c+aX)$ for $0\le a\le a_1$.  Convexity of $I$ makes this
+well defined, and $g$ is convex.  Jensen's inequality and monotonicity of
+$\phi$ give
 \[
-        \phi(x)=\alpha+\beta x+\int (x-t)_+\,\mu(\dd t),
+ g(a)\ge\phi(c+a\E X)\ge\phi(c)=g(0).
 \]
-where $\beta\ge0$ and $\mu$ is a finite nonnegative measure.  It is therefore enough to
-check the affine function $x$ and the hinge functions $(x-t)_+$.
-
-For the affine function, monotonicity follows from $\E X\ge0$.  For a hinge, put
+For $0\le a<b\le a_1$, convexity now yields
 \[
-        F_t(a)=\E(c+aX-t)_+.
+ g(a)\le(1-a/b)g(0)+(a/b)g(b)\le g(b).
 \]
-For $a>0$, the right derivative is
-\[
-        F_t'(a+)=\E\bigl[X\,\1_{\{X>(t-c)/a\}}\bigr].
-\]
-For any threshold $b$, the quantity $\E[X\1_{\{X>b\}}]$ is nonnegative.  If $b\ge0$ this
-is immediate.  If $b<0$, then
-\[
-        \E[X\1_{\{X>b\}}]=\E X-\E[X\1_{\{X\le b\}}]\ge0,
-\]
-because $\E X\ge0$ and $X\1_{\{X\le b\}}\le0$.  Thus $F_t$ is nondecreasing.  The case
-$a=0$ follows by right continuity.
+All expectations are finite because the argument ranges over a compact
+interval on which the finite increasing function $\phi$ is bounded.
+This proof also covers atomic $X$ and nonsmooth costs without differentiating
+at a hinge.
 \end{proof}
 
 \section{The transform-order theorem}
@@ -528,8 +526,66 @@ decreasing costs considered below.
 
 \begin{proof}
 Put $\phi(m)=\psi(1-m)$.  If $\psi$ is decreasing and convex, then $\phi$ is increasing
-and convex.  Since $Q_C=1-M_C$, Theorem \ref{thm:icx} gives the claim.
+and convex.  For the fixed positive vector $p$, all residual masses along
+the ray are bounded below by $(N-C)\min(1/N,\min_i p_i)>0$.  Thus only a
+compact subinterval of $m<1$ is used; extend $\phi$ increasingly and convexly
+to $[0,1]$, if necessary.  Since $Q_C=1-M_C$, Theorem \ref{thm:icx} gives the claim.
 \end{proof}
+
+\subsection{Joint order across all cache capacities}
+
+The same coupling gives a vector strengthening of the scalar theorem.
+Here increasing means nondecreasing in each coordinate, and convex means
+jointly convex, rather than merely convex in each coordinate separately.
+
+\begin{theorem}[Joint radial increasing-convex order]\label{thm:joint-icx}
+Let $p_\theta$ be as in Theorem \ref{thm:icx}, and form every prefix from the
+same size-biased permutation.  For every finite increasing convex function
+$\Phi:[0,1]^{N-1}\to\R$, the map
+\[
+ \theta\longmapsto\E\Phi\bigl(M_1(p_\theta),\ldots,M_{N-1}(p_\theta)\bigr)
+\]
+is nondecreasing.  If $\Phi$ is strictly increasing in every coordinate,
+the increase is strict on every nontrivial interval.
+In particular, for $t_1,\ldots,t_{N-1}\ge0$ not all zero,
+\[
+ \theta\longmapsto
+ \E\exp\!\left(-\sum_{C=1}^{N-1}t_CQ_C(p_\theta)\right)
+\]
+is strictly increasing.
+\end{theorem}
+
+\begin{proof}
+Write $c=(1/N,\ldots,(N-1)/N)$ and
+$H(\theta)=(H_1(\theta),\ldots,H_{N-1}(\theta))$ for the prefix $h$-masses.
+The one-way crossing argument holds simultaneously for every capacity, so
+$H(\theta_2)\ge H(\theta_1)$ coordinatewise whenever $\theta_2>\theta_1$.
+Moreover, $\E H(0)=0$ coordinatewise, hence $\E H(\theta_1)\ge0$.
+Monotonicity first gives
+\[
+ \E\Phi(c+\theta_2H(\theta_2))
+ \ge\E\Phi(c+\theta_2H(\theta_1)).
+\]
+For the fixed random vector $X=H(\theta_1)$, put $g(a)=\E\Phi(c+aX)$.
+Every coordinate of $c+aX$, for $0\le a\le1$, is the mass under $p_a$
+of a fixed-size subset, and therefore lies in $[0,1]$.
+The function $g$ is convex and Jensen's inequality gives
+\[
+ g(a)\ge\Phi(c+a\E X)\ge\Phi(c)=g(0).
+\]
+The final convexity inequality in Lemma \ref{lem:scaling} shows that $g$ is
+nondecreasing.  Applying it at $\theta_1,\theta_2$ completes the comparison.
+The positive-probability boundary-crossing event in the proof of
+Theorem \ref{thm:icx} makes the first comparison strict for a strictly
+increasing $\Phi$.  For the final assertion take
+$\Phi(m)=\exp(\sum_C t_Cm_C)$ and use a crossing at a capacity with $t_C>0$;
+the constant factor $\exp(-\sum_Ct_C)$ does not affect strictness.
+\end{proof}
+
+This is an order of the jointly sampled residual-mass vector.  It does not
+assert usual stochastic order of that vector or of the vector of coupon
+discovery increments.  Products of one-coordinate survival probabilities
+need not be jointly convex functions of the cached masses.
 
 \section{Consequences for LRU}
 
@@ -817,13 +873,14 @@ and algebraic certificate.
 The results suggest several natural extensions.
 
 \begin{enumerate}[label=(\arabic*)]
-\item \textbf{Joint residual-mass order.}  The present theorem controls each fixed
-$Q_C$ separately.  A stronger theorem would order the vector
-\[
-        (Q_0,Q_1,\ldots,Q_{N-1})
-\]
-or the vector of coupon-collector increments.  Such a result could imply stochastic
-monotonicity of full partial collection times $T_j$, not merely their one-step increments.
+\item \textbf{Joint discovery increments.}  Theorem \ref{thm:joint-icx}
+orders the full cached-mass vector in multivariate increasing-convex order
+and supplies a joint Laplace-transform order for residual masses.  A
+corresponding order of the vector of coupon-collector increments remains
+open here; marginal stochastic order of the increments alone does not
+give stochastic monotonicity of their sum, the partial collection time $T_j$.
+The latter marginal order is already known by the separate majorization
+argument of \cite[Theorem~1]{AnceaumeBusnelSericola2016}.
 
 \item \textbf{Other ranking paths.}  The crossing argument applies whenever scores have
 the form $G_i+\eta_i(t)$ and the pairwise differences $\eta_i(t)-\eta_j(t)$ move

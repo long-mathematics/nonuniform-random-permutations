@@ -45,10 +45,10 @@
     },
     {
       "source": "papers/07-residual-mass-transform-order/residual-mass-transform-order.tex",
-      "source_sha256": "676bb6e1fb1c0774a50e7e2781ca0f6e5e70da8b868e00f4f673e5c7eb4a1a7b",
+      "source_sha256": "038c52670418df51fc2702092f08713f45fa92b402e553b0d2add3c60034c384",
       "pdf": "output/pdf/residual-mass-transform-order.pdf",
-      "pdf_sha256": "00781c873af81ade2d45887f76683baad1985da38f95fe190ba372e8d169ef54",
-      "pages": 14
+      "pdf_sha256": "2e20aa4814bef70b6f1c54c671716302cf81080635457a03142c7dc95a1d6d6d",
+      "pages": 15
     },
     {
       "source": "papers/08-thorp-cycle-universality/thorp-cycle-universality.tex",
