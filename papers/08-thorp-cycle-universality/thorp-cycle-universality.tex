@@ -24,7 +24,7 @@
 \hypersetup{pdftitle={Cycle Universality for a Single Thorp Shuffle},pdfauthor={Christopher D. Long},pdfsubject={Mesoscopic cycle moments, Poisson limits, and a truncated functional Erdos--Turan law}}
 \title{Cycle Universality for a Single Thorp Shuffle}
 \author{Christopher D. Long}
-\date{9 October 2026}
+\date{1 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -40,8 +40,10 @@ $[0,\alpha]$, $\alpha<2/3$. They also give Poisson approximation on sets
 of bounded harmonic mass, a scale-invariant Poisson cycle process, and
 Dickman and uniform limits for truncated cycle mass and the largest cycle
 below a cutoff. A separate argument gives a quantitative Poisson
-approximation for the entire initial cycle-count vector below the
-birthday scale. The proof combines weighted cyclic words, empirical-type
+approximation for all lengths from $2d$ through a sub-birthday cutoff.
+At finitely many separated mesoscopic scales the Dickman masses and the
+largest cycles converge jointly to independent copies of the corresponding
+limiting pairs. The proof combines weighted cyclic words, empirical-type
 entropy, marked switching, longest-last forced closure, and a
 middle-first bridge. The feedback function is sampled once and reused.
 The full permutation-order central limit theorem is not proved.
@@ -66,7 +68,11 @@ independent table at every iterate.
 Thorp introduced the shuffle in his study of nonrandom shuffling and Faro
 \cite{Thorp}. For this feedback model, Arratia, Canfield, and Hales
 \cite{ACH} proved the Poisson--Dirichlet limit for the ranked macroscopic
-cycle lengths. Stark \cite{Stark} proved exact independent-binomial laws
+cycle lengths. This resolves the macroscopic part of the comparison
+proposed by Golomb, Welch, and Goldstein \cite{GWG}. Our moment theorem
+and functional count limit address its intermediate-length aspect.
+Corollary~\ref{cor:full-lower} gives a one-sided bound on the total number
+of cycles; its full limiting distribution is still open. Stark \cite{Stark} proved exact independent-binomial laws
 for sufficiently short cycles. Neither a macroscopic weak limit nor
 short-cycle independence determines the joint statistics of cycles at
 intermediate lengths. The present paper establishes uniform factorial
@@ -85,8 +91,9 @@ law, complementing the classical permutation-order theorem \cite{ET} and
 one-shuffle universality results for riffle and shelf models \cite{Long}.
 They also give Poisson approximation on sets of bounded harmonic mass,
 a scale-invariant Poisson cycle process, and a Dickman law for the mass in
-truncated cycles. A separate quantitative estimate treats the full initial
-cycle-count vector below the birthday scale. The proof uses weighted
+truncated cycles. A separate quantitative estimate treats every length from $2d$ through
+a sub-birthday cutoff. Recent work on mixing studies products of independently
+sampled physical shuffles \cite{Jiang,OpenAI}; here every iterate uses the same $f$. The proof uses weighted
 cyclic words, empirical-type entropy, marked feedback switches, and forced
 closures. It uses neither an independent-round mixing theorem nor the
 macroscopic Poisson--Dirichlet limit.
@@ -1214,7 +1221,8 @@ classical \cite{Arratia,BM}. We give the short transfer proof to specify the
 normalization and the Thorp application.
 
 \begin{corollary}[Truncated cycle mass]\label{cor:dickman}
-Fix $0<\alpha<2/3$, put $b=\lfloor N^\alpha\rfloor$, and define
+Let $b=b_d$ be an integer with $b/d\to\infty$ and $b\le N^\alpha$
+for some fixed $0<\alpha<2/3$. Define
 \[
  T_d(b)=\frac1b\sum_{r\le b}rC_r.
 \]
@@ -1260,14 +1268,39 @@ $(xb,b]$. Its limiting probability, by Theorem~\ref{thm:bounded-mass}, is
 $\exp(-\int_x^1dt/t)=x$.
 \end{proof}
 
+\begin{corollary}[Independence across separated scales]\label{cor:separated-scales}
+Let $h$ be fixed and let the integer cutoffs $b_1,\ldots,b_h$ depend on $d$,
+with $b_1/d\to\infty$, $b_j/b_{j+1}\to0$ for $j<h$, and
+$b_h\le N^\alpha$ for fixed $\alpha<2/3$.
+Then the pairs $(T_d(b_j),R_d(b_j)/b_j)$ converge jointly to independent
+copies of
+\[
+ \left(\int_{(0,1]}x\,\Xi(dx),\ \sup\{x\le1:\Xi(\{x\})>0\}\right),
+ \qquad \Xi\sim\operatorname{PPP}(dx/x).
+\]
+Independence here is between scales; within each pair the two statistics
+use the same point process.
+\end{corollary}
+\begin{proof}
+For fixed $0<\varepsilon<1$, the integer windows
+$(\varepsilon b_j,b_j]$ are eventually disjoint with bounded total
+harmonic mass. Apply Theorem~\ref{thm:bounded-mass} to their union.
+The independent Poisson reference factors over the windows; harmonic
+Riemann sums give independent copies of the restricted process.
+The mass integral and largest point (zero for an empty window) are
+almost surely continuous at the limit, which has no boundary atoms.
+Restoring the omitted mass costs $O(h\varepsilon)$ in expectation by
+\eqref{eq:1.1}; restoring the largest point changes each scaled maximum
+by at most $\varepsilon$. Let $\varepsilon\downarrow0$.
+\end{proof}
+
 The harmonic mass of the entire range $[4d,N^\alpha]$ diverges. Consequently
 Theorem~\ref{thm:bounded-mass} does not yield full-vector total-variation
 approximation on that range. The next section obtains an explicit estimate
 for an initial range below the birthday scale by a separate argument.
 
 \section{Quantitative approximation below the birthday scale}\label{sec:birthday}
-This section gives an explicit error for the complete initial cycle-count
-vector. Its proof uses context-simple necklace indicators, not a growing-order
+This section gives an explicit error for the vector of all lengths $2d$ through $b$. Its proof uses context-simple necklace indicators, not a growing-order
 version of Theorem~\ref{thm:moments}.
 
 \begin{theorem}[Quantitative initial-range approximation]\label{thm:birthday}
@@ -1469,9 +1502,7 @@ This proves Theorem~\ref{thm:birthday}.
 
 Theorems~\ref{thm:bounded-mass} and \ref{thm:birthday} are complementary.
 The former applies beyond the birthday scale but only to sets of bounded
-harmonic mass, with no asserted rate; the latter controls the complete
-initial vector and gives an explicit rate. Neither asserts a Poisson
-approximation for that complete vector above the birthday scale.
+harmonic mass, with no asserted rate; the latter controls every coordinate in its stated range with an explicit rate.
 
 \section{Scope and further directions}\label{sec:scope}
 The parameter restrictions are fixed before $d\to\infty$.
@@ -1543,6 +1574,20 @@ one. On valid words its maximum is \(2^m\le L^{L/(2d)}\le L^{2k}\) when
 every length is below \(4d\). The union bound over \(\binom L2\) pairs
 gives \eqref{eq:6.1}.
 
+\paragraph{A period question of Stark.}
+After Lemma~2 in \cite[p.~419]{Stark}, Stark asks implicitly whether a
+primitive word $A$ of length $k\ge2$, followed by its prefix of length
+$k-2$, must have least period $k$. The answer is affirmative, with a
+sharp uniform length. Indeed, if the resulting word of length $2k-2$
+had a period $p<k$, the $k$-periodic extension of $A$ would agree with
+a $p$-periodic extension on at least $k+p-\gcd(k,p)$ positions.
+The two-circle comparison above (the Fine--Wilf theorem \cite{FineWilf})
+forces the common period $\gcd(k,p)$, contrary to primitivity.
+For every $k\ge3$ the primitive word $A=0^{k-2}10$ has a repeated prefix
+of length $2k-3$ with period $k-1$: the $k-2$ comparisons at displacement
+$k-1$ are all between zeros. Thus removing one further symbol can change
+the least period.
+
 \subsection{Exact short-cycle laws}
 Let
 \[
@@ -1560,6 +1605,8 @@ For $1\le r\le d-1$,
 \]
 For $d\ge2$, the variables
 $C_1,\ldots,C_{\lfloor(d+1)/2\rfloor}$ are mutually independent.
+More generally the counts on any set $S\subseteq\{1,\dots,d-1\}$ are
+mutually independent if $r+s-\gcd(r,s)\le d-1$ for all distinct $r,s\in S$.
 \end{proposition}
 \begin{proof}
 A primitive necklace of length $r\le d-1$ has $r$ distinct contexts and
@@ -1573,7 +1620,7 @@ Put $b=\lfloor(d+1)/2\rfloor$. For different lengths $r,s\le b$,
 \]
 The two-circle comparison above shows that a common context would identify
 the periodic extensions, contradicting their distinct minimal periods.
-Thus every primitive-necklace indicator involved in these lengths depends
+The same argument applies to every such set $S$. Thus each primitive-necklace indicator involved depends
 on a disjoint set of feedback bits. This proves joint independence.
 \end{proof}
 
@@ -1583,7 +1630,33 @@ In particular $C_1\sim\operatorname{Binomial}(2,1/2)$, so a Poisson
 approximation to all fixed small lengths cannot hold. This explains the
 lower cutoff in the harmonic moment asymptotics.
 
-\begin{thebibliography}{9}
+\paragraph{Acknowledgment of AI assistance.}
+GPT and Claude were used during manuscript development. Codex assisted with
+the proof and literature audit, the separated-scale corollary, the application
+of the periodicity theorem, and manuscript revision.
+
+\begin{thebibliography}{12}
+\setlength{\itemsep}{0pt}
+
+\bibitem{GWG}
+S.~W.~Golomb, L.~R.~Welch, and R.~M.~Goldstein,
+\emph{Cycles from nonlinear feedback shift registers},
+Progress Report No.~20-389, Jet Propulsion Laboratory,
+California Institute of Technology, Pasadena, 1959.
+
+\bibitem{FineWilf}
+N.~J.~Fine and H.~S.~Wilf,
+\emph{Uniqueness theorems for periodic functions},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{16} (1965), 109--114.
+\href{https://doi.org/10.1090/S0002-9939-1965-0174934-9}{doi:10.1090/S0002-9939-1965-0174934-9}.
+
+\bibitem{Jiang}
+Y.~Jiang, \emph{A subquadratic upper bound for the mixing time of the
+Thorp shuffle} (2026), \href{https://arxiv.org/abs/2610.18884}{arXiv:2610.18884}.
+
+\bibitem{OpenAI}
+OpenAI, \emph{Optimal-order mixing of the Thorp shuffle} (2026),
+\href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Optimal-order-mixing-of-the-Thorp-shuffle-September-26-2026}{author's manuscript}.
 
 \bibitem{Arratia}
 R.~Arratia,
@@ -1613,10 +1686,9 @@ Electronic Journal of Probability \textbf{25} (2020), paper no.~79, 1--20.
 
 \bibitem{ET}
 P.~Erd\H{o}s and P.~Tur\'{a}n,
-\emph{On some problems of a statistical group-theory. I},
-Zeitschrift f\"ur Wahrscheinlichkeitstheorie und Verwandte Gebiete
-\textbf{4} (1965), 175--186.
-\href{https://doi.org/10.1007/BF00536750}{doi:10.1007/BF00536750}.
+\emph{On some problems of a statistical group-theory. III},
+Acta Math. Acad. Sci. Hungar. \textbf{18} (1967), 309--320.
+\href{https://doi.org/10.1007/BF02280290}{doi:10.1007/BF02280290}.
 
 \bibitem{Long}
 C.~D.~Long,

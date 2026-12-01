@@ -31,10 +31,10 @@
     },
     {
       "source": "papers/05-one-shuffle-universality/one-shuffle-universality.tex",
-      "source_sha256": "1f998398d731224425635c9b363cbe0f02329d63042bc480673ac996a3b8f08f",
+      "source_sha256": "8e4d55e05f519a431f3ae39d06169d67be09728b2ba529ef08c0259dd5bf99fb",
       "pdf": "output/pdf/one-shuffle-universality.pdf",
-      "pdf_sha256": "ebcc4fe2bd72b074ac4fc0ee47c9a0ac9c4174cc7af3c71c2e5d016348291736",
-      "pages": 21
+      "pdf_sha256": "0227048831cfefcce729ed8b88502092f990293f857ec5510d187b49fa716597",
+      "pages": 24
     },
     {
       "source": "papers/06-radial-lru-extremality/radial-lru-extremality.tex",
@@ -52,10 +52,10 @@
     },
     {
       "source": "papers/08-thorp-cycle-universality/thorp-cycle-universality.tex",
-      "source_sha256": "4f26231b0cd5a46703c7ba360890729711205f32848dfb4b46f3f2215710bed2",
+      "source_sha256": "974f3d6c489c6ab9727d2c66eef84a77ca5e4faacee6ce0ca9a9e2c07a2f6b94",
       "pdf": "output/pdf/thorp-cycle-universality.pdf",
-      "pdf_sha256": "564e683d9b30f55394a1147b44dd000d90fd0ea83f782928713f4b58ad711750",
-      "pages": 21
+      "pdf_sha256": "8cdd1482b94dbd7920f7ffd1c7674979a8028d06a0d04ba10837ef7ddb6fd52a",
+      "pages": 22
     },
     {
       "source": "notes/working/functional-luce-erdos-turan.tex",
@@ -66,9 +66,9 @@
     },
     {
       "source": "notes/working/one-shuffle-edgeworth-optimality.tex",
-      "source_sha256": "767cad359a467ca58b9a6346bb85ed987a1edd7c7dabf88f4d34022670c83fd9",
+      "source_sha256": "6a5e19f571fd24269d29070a67524c85d47df3797554ce1b76e8f1ec6248bc0a",
       "pdf": "output/pdf/one-shuffle-edgeworth-optimality.pdf",
-      "pdf_sha256": "bf273e80438a58f13f31e4f63e5317e29831e5633f7990bc119acd8db6037bdb",
+      "pdf_sha256": "dfc57f63068624df38a70152e00c1b2313c691304ebba582e01d00769f4ee996",
       "pages": 27
     },
     {
