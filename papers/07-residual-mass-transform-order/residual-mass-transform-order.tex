@@ -7,7 +7,7 @@
 
 \title{Residual-Mass Transform Order for LRU Caching\ and the Coupon Collector}
 \author{Christopher D. Long}
-\date{June 2026; revised 30 November 2026}
+\date{June 2026; revised 1 December 2026}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -160,14 +160,14 @@ special costs in a larger ordered family.
 
 \subsection*{Relation to earlier LRU radial extremality}
 
-A previous paper \cite{LongLRU2026} proved that the exact stationary LRU hit rate
+The May arXiv version of \cite{LongLRU2026} proved that the exact stationary LRU hit rate
 $\Hit_C(p)=\E M_C(p)$ is strictly increasing along every nonconstant ray from uniform.
 That result used the exponential-age representation of LRU and produced an explicit
 positive pair-square radial derivative formula.  It also established the radial
 restriction of the Fill--Holst conjecture for move-to-front search-cost tails and
 explained why full Schur-convexity fails.
 
-The present theorem strictly extends the conclusion of \cite{LongLRU2026}: the hit-rate
+The present theorem strictly extends that radial conclusion: the hit-rate
 monotonicity is the linear case $\phi(x)=x$ of increasing-convex order for $M_C$.
 However, the earlier positive-kernel proof still has independent value.  It gives an
 explicit local derivative certificate and computable pair kernels; it also isolates the
@@ -177,6 +177,12 @@ shorter and stronger global order theorem, while the pair-kernel proof remains u
 sensitivity analysis, local certificates, and transfer to models where a common-Gumbel
 ranking representation is unavailable.
 
+The December revision of the companion paper \cite{LongLRURevision2026}
+uses its occupancy-Jacobian identity to prove mean-hit and search-cost-tail
+monotonicity along normalized power families, including finite Zipf
+catalogues.  That extension concerns different paths; the radial
+transform order proved here does not subsume it.
+
 \subsection*{Related work}
 
 Flajolet, Gardy and Thimonier \cite{FlajoletGardyThimonier1992} gave a unified analytic
@@ -184,7 +190,7 @@ framework for the birthday paradox, coupon collectors, caching algorithms and
 self-organizing search under general nonuniform distributions.  Exact and asymptotic LRU
 analysis under the IRM goes back at least to King, Fagin and Fagin--Price
 \cite{King1971,Fagin1977,FaginPrice1978}, with later asymptotic work on move-to-front
-and LRU fault probabilities by Jelenkovic \cite{Jelenkovic1999}.  Che, Tung and Wang
+and LRU fault probabilities by Jelenkovi\'c \cite{Jelenkovic1999}.  Che, Tung and Wang
 \cite{CheTungWang2002} introduced the characteristic-time approximation that is now a
 standard engineering approximation for LRU.  Boneh and Hofri \cite{BonehHofri1997}
 surveyed coupon-collector formulae and computational methods.  Anceaume, Busnel,
@@ -861,10 +867,12 @@ It also clarifies exactly why ray directions from uniform are special.
 
 \item The occupancy-Jacobian proof in \cite{LongLRU2026} explains why full
 Schur-convexity fails while radial monotonicity survives: the sign-indefinite local terms
-collapse to positive squares only in the radial direction.
+collapse to positive squares along radial directions.  The December revision
+\cite{LongLRURevision2026} gives a more general identity that also controls
+paths with ordered logarithmic growth.
 \end{enumerate}
 
-Thus the new theorem subsumes the expectation-level conclusion of \cite{LongLRU2026} and
+Thus the new theorem subsumes the radial expectation-level conclusion of \cite{LongLRU2026} and
 extends it to transform order, but the earlier proof remains valuable as a local analytic
 and algebraic certificate.
 
@@ -885,8 +893,11 @@ argument of \cite[Theorem~1]{AnceaumeBusnelSericola2016}.
 \item \textbf{Other ranking paths.}  The crossing argument applies whenever scores have
 the form $G_i+\eta_i(t)$ and the pairwise differences $\eta_i(t)-\eta_j(t)$ move
 monotonically according to a fixed item score.  This includes softmax-temperature paths
-$p_i(\beta)\propto e^{\beta v_i}$, and suggests a broader monotone-comparative-static
-theory for Plackett--Luce rankings.
+$p_i(\beta)\propto e^{\beta v_i}$.  Mean-hit monotonicity along these
+paths for $\beta\ge0$ follows from the companion's ordered-growth identity
+\cite{LongLRURevision2026}.  A corresponding residual-mass transform order
+would require an additional argument: the affine mass decomposition used
+in our scaling lemma is specific to radial paths.
 
 \item \textbf{Other caching policies.}  The argument is special to LRU/MTF because the
 stationary order is Plackett--Luce.  Policies with different stationary cache laws, such
@@ -914,6 +925,7 @@ of the same size-biased residual mass.
 E. Anceaume, Y. Busnel and B. Sericola,
 New results on a generalized coupon collector problem using Markov chains,
 \emph{Journal of Applied Probability} \textbf{52} (2015), no. 2, 405--418.
+\href{https://doi.org/10.1239/jap/1437658606}{doi:10.1239/jap/1437658606}.
 
 \bibitem{AnceaumeBusnelSericola2016}
 E. Anceaume, Y. Busnel, E. Schulte-Geers and B. Sericola,
@@ -962,19 +974,26 @@ On a conjecture of Fill and Holst involving the move-to-front rule and cache fau
 \emph{Probability in the Engineering and Informational Sciences} \textbf{13} (1999), no. 3, 377--385.
 
 \bibitem{Jelenkovic1999}
-P. R. Jelenkovic,
+P. R. Jelenkovi\'c,
 Asymptotic approximation of the move-to-front search cost distribution and least-recently-used caching fault probabilities,
 \emph{The Annals of Applied Probability} \textbf{9} (1999), no. 2, 430--464.
 
 \bibitem{King1971}
 W. F. King III,
 Analysis of demand paging algorithms,
-\emph{Proceedings of IFIP Congress}, 1971, 485--490.
+in \emph{Information Processing 71: Proceedings of IFIP Congress 71},
+Ljubljana, Yugoslavia, North-Holland, Amsterdam, 1972, pp.~485--490.
 
 \bibitem{LongLRU2026}
 C. D. Long,
 Radial extremality for LRU caching and the Fill--Holst conjecture,
-arXiv:2605.26107, 2026.
+\href{https://arxiv.org/abs/2605.26107v1}{arXiv:2605.26107v1}, 25 May 2026.
+
+\bibitem{LongLRURevision2026}
+C. D. Long,
+Radial extremality for LRU caching and the Fill--Holst conjecture,
+repository revision of 1 December 2026, Section~9.
+\href{https://github.com/long-mathematics/nonuniform-random-permutations/blob/058c24cce1d03ce3dd22dd88b32e6951ce260e30/papers/06-radial-lru-extremality/radial-lru-extremality.tex}{Source at commit 058c24c}.
 
 \bibitem{MarshallOlkinArnold2011}
 A. W. Marshall, I. Olkin and B. C. Arnold,
@@ -985,6 +1004,7 @@ A. W. Marshall, I. Olkin and B. C. Arnold,
 S. Vanichpun and A. M. Makowski,
 Comparing strength of locality of reference: popularity, majorization, and some folk theorems,
 \emph{Proceedings of IEEE INFOCOM 2004}, vol. 2, 838--849.
+\href{https://doi.org/10.1109/INFCOM.2004.1356972}{doi:10.1109/INFCOM.2004.1356972}.
 
 \end{thebibliography}
 

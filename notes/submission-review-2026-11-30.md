@@ -13,7 +13,7 @@ The extra active subjects are not duplicate Luce extraction targets:
 | Paper V, one-shuffle universality | Inventory and theorem scope inspected; full proof and current-literature review pending | Hold |
 | One-shuffle Edgeworth working branch | Separate strengthening; not silently substituted for Paper V | Hold |
 | Paper VI, radial LRU extremality | Both original proofs read; ordered-growth identity, power-family/Zipf theorem, and sharp quadratic bound added and checked; references updated | arXiv:2605.26107v1 contains the original radial results; revised source is a Hexagon candidate |
-| Paper VII, residual-mass transform order | Full source read; scaling proof repaired and joint vector theorem added; bibliography and final checks pending | Candidate after remaining checks |
+| Paper VII, residual-mass transform order | Full proof reviewed; scaling proof repaired and joint vector theorem added; references checked and companion scope reconciled | Candidate after final build and preview checks |
 | Paper VIII, single-Thorp cycle universality | Scope and provenance inspected; full proof review pending | Hold |
 
 The pinned third-party OpenAI Thorp mixing manuscript is not a Long-authored submission candidate and is not an input to the single-shuffle theorem. The one-physical-shuffle, independently repeated mixing, and register-feedback models must remain distinguished.
@@ -42,6 +42,8 @@ The authenticated Hexagon account's complete nine-entry submission list was insp
 
 Before deposit, check again for a matching existing record or in-flight submission. Distinguish a new Hexagon deposit of an arXiv paper from a replacement version of an existing Hexagon record. Contributor declarations and licensing are not inferred from the review.
 
+The repeat check on 1 December inspected the complete eleven-entry authenticated account list and public author/subject results. It found no prior deposit of either the radial LRU or residual-mass paper. The new mesoscopic submission and regular-profile private draft were identified as this audit's own records. Six Luce papers have since been submitted and are recorded in the canonical repository; their pending status does not concern Papers VI or VII here.
+
 Hexagon's [official policy](https://hexagonmath.org/about), checked at the author's request, explicitly permits the same work to be posted to Hexagon and arXiv. Existing arXiv publication is therefore not a submission hold. Use the arXiv identifier field and verify authority to grant the selected license; [arXiv's licensing guidance](https://info.arxiv.org/help/license/index.html) says ordinary posting leaves copyright with its holder.
 
 ## Reference and build corrections
@@ -52,6 +54,8 @@ The original build embedded the physical output directory in PDF trailer identif
 
 ## Chronology and release judgment
 
+The 1 December residual-mass revision pins the original radial comparison to arXiv v1 and separately cites the companion's new ordered-growth theorem at commit `058c24cce1d03ce3dd22dd88b32e6951ce260e30`. It removes the claim that positive derivative terms occur only along radial directions. The new power-family mean-hit result is not claimed as a consequence of the radial residual transform theorem. King's proceedings year is corrected to 1972, and verified DOI/version links are added for the 2015 coupon-collector and 2004 locality papers. All sixteen bibliography entries, including the two distinct companion versions, have been checked against publisher, author, or pinned repository sources.
+
 The author reports development months before the newly found related literature. Preserve that history while distinguishing author-reported development, manuscript dates, Git timestamps, and verified public postings. The May arXiv LRU posting is direct public chronology evidence. The residual-mass source is dated June 2026; that manuscript date alone is not proof of a June public deposit.
 
 Overlap does not automatically prevent release. Assess independent methodology, exact hypotheses, quantitative conclusions, and useful extensions. Conversely, compilation, finite numerical checks, or a historical favorable audit do not make an incomplete argument ready for submission.
@@ -59,3 +63,5 @@ Overlap does not automatically prevent release. Assess independent methodology, 
 ## Validation of this batch
 
 All 14 repository tests and all 11 deterministic PDF checks pass in the matching Ubuntu 24.04 environment. The only changed PDF is the revised residual-mass manuscript; all fifteen pages were visually inspected, with enlarged inspection of the scaling lemma and joint theorem. The other ten PDFs retain their original bytes. The exact residual-mass enumeration passes 476 order comparisons over six profiles and both boundary counterexamples. The existing Thorp checks also pass (156 exact moment identities and reproduction of the frozen audit suites). These finite computations supplement the proofs; they do not establish the general theorems. Current source/PDF hashes are in `output/pdf/manifest.json`; remote CI remains to be checked for the committed PR head.
+
+For the subsequent LRU extension, the fourteen tests and eleven deterministic PDF checks also pass; all fifteen LRU pages were visually inspected, including enlarged inspection of the new bound, identity, and power-family result. The 64 exact derivative checks pass. The final companion-reference revision passes the same fourteen tests and eleven deterministic checks; all sixteen pages were visually inspected. The full finite verification target also passes, including the 476 residual comparisons and existing Thorp suites.
