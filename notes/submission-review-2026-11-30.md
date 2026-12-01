@@ -1,0 +1,53 @@
+# Audit and repository reconciliation, 30 November 2026
+
+This ongoing internal review covers the four active papers and the one active quantitative working branch in this repository, alongside the sixteen active manuscripts in the [canonical Luce/Tsetlin repository](https://github.com/long-mathematics/luce-tsetlin-permutations). It is not independent refereeing, formal verification, or a completed novelty audit. No submission is made or recorded merely because a paper compiles.
+
+## Reconciliation with the Luce/Tsetlin repository
+
+The starting revision here is `87de88f`; the Luce/Tsetlin starting revision is `24be08fabda1ceb6c8d27ac70afe611644c7ec63`. Comparing this repository with the migration baseline `6178a99a8f2ee7b6416edd026e7780b9b8fa9fa0` shows only README and status-note changes. All five local Luce sources (Papers I–IV and the functional working snapshot) remain byte-for-byte identical to that baseline and to their frozen copies under `archive/6178a99/` in the canonical repository. There are no post-migration manuscript fixes here to transfer back. The historical sources remain unchanged.
+
+The extra active subjects are not duplicate Luce extraction targets:
+
+| Source | Review status | Release status |
+| --- | --- | --- |
+| Paper V, one-shuffle universality | Inventory and theorem scope inspected; full proof and current-literature review pending | Hold |
+| One-shuffle Edgeworth working branch | Separate strengthening; not silently substituted for Paper V | Hold |
+| Paper VI, radial LRU extremality | Existing arXiv record verified; fresh proof review pending | arXiv:2605.26107v1; no matching Hexagon deposit found |
+| Paper VII, residual-mass transform order | Full source read; scaling proof repaired and joint vector theorem added; bibliography and final checks pending | Candidate after remaining checks |
+| Paper VIII, single-Thorp cycle universality | Scope and provenance inspected; full proof review pending | Hold |
+
+The pinned third-party OpenAI Thorp mixing manuscript is not a Long-authored submission candidate and is not an input to the single-shuffle theorem. The one-physical-shuffle, independently repeated mixing, and register-feedback models must remain distinguished.
+
+## Residual-mass transform-order proof review
+
+The exponential/Gumbel representation, size-biased prefix law, LRU no-miss identities, geometric/exponential discovery increments, one-way crossings, strict positive-probability boundary crossings, scalar increasing-convex order, cost consequences, and limiting-scope counterexamples were read in full. No fatal gap was found in the scalar result.
+
+The old hinge proof of the scaling lemma omitted the positive atom at the threshold from its right derivative and asserted an unnecessarily restrictive finite curvature-measure representation. It is replaced by convexity and Jensen: for `g(a)=E phi(c+aX)`, `E X>=0` implies `g(a)>=g(0)`, so convexity makes `g` nondecreasing for `a>=0`. The lemma now explicitly includes `c` in its interval. The residual-cost corollary explains the positive lower bound on residual mass before applying costs singular at zero.
+
+The same proof works for a vector: all prefix h-masses are coordinatewise nondecreasing under one common Gumbel coupling and have nonnegative means. The new `thm:joint-icx` proves multivariate increasing-convex order for `(M_1,...,M_{N-1})` and strict joint Laplace-transform monotonicity for `(Q_1,...,Q_{N-1})`. Joint convexity, rather than separate coordinate convexity, is essential. It does not prove usual stochastic order of the residual vector or joint discovery increments; products of marginal survival functions are not generally jointly convex. The open-question section is revised accordingly.
+
+## Existing publication check
+
+The official [arXiv record](https://arxiv.org/abs/2605.26107) identifies Christopher D. Long's radial LRU paper, first submitted 25 May 2026, with v1 the only version displayed. The [author search](https://arxiv.org/search/math?query=Long%2C+C+D&searchtype=author) returned seventeen records; only this title matches the present collection. The search also returns a different author's older paper, so name initials alone are not an identity match. The sibling coupon-collector manuscripts are related work, not versions of the residual-mass paper.
+
+The authenticated Hexagon account's complete nine-entry submission list was inspected read-only on 1 December UTC (30 November local). None matches the sixteen Luce manuscripts or the five active documents here. This includes both published and pending entries; no private submission was created during the check. Public keyword searches are supplementary and are not treated as proof of absence under every title or contributor.
+
+Before deposit, check again for a matching existing record or in-flight submission. Distinguish a new Hexagon deposit of an arXiv paper from a replacement version of an existing Hexagon record. Contributor declarations and licensing are not inferred from the review.
+
+Hexagon's [official policy](https://hexagonmath.org/about), checked at the author's request, explicitly permits the same work to be posted to Hexagon and arXiv. Existing arXiv publication is therefore not a submission hold. Use the arXiv identifier field and verify authority to grant the selected license; [arXiv's licensing guidance](https://info.arxiv.org/help/license/index.html) says ordinary posting leaves copyright with its holder.
+
+## Reference and build corrections
+
+Anceaume–Busnel–Schulte-Geers–Sericola's [Theorem 1](https://arxiv.org/pdf/1504.03878) gives stochastic monotonicity of partial collection times under pairwise averaging, not just uniform minimization. The residual-mass introduction and future-directions paragraph now acknowledge that full marginal result. Their theorem does not give ordered differences of collection times by subtraction. Hildebrand's [publisher record](https://doi.org/10.1017/S0269964899133084) confirms the 1999 counterexample to full Fill–Holst Schur-concavity. These are distinct from the radial conclusions.
+
+The original build embedded the physical output directory in PDF trailer identifiers. This caused unchanged manuscripts to fail byte checks in other checkouts. The canonical Luce repository already fixes this with a stable CI identifier namespace. That fix is now reconciled here, preserving source-level trailer choices and the original CI snapshot identifiers. An actual two-directory TeX regression check covers both generated and source-owned identifiers. No frozen manuscript source or historical PDF is intentionally changed by this repair.
+
+## Chronology and release judgment
+
+The author reports development months before the newly found related literature. Preserve that history while distinguishing author-reported development, manuscript dates, Git timestamps, and verified public postings. The May arXiv LRU posting is direct public chronology evidence. The residual-mass source is dated June 2026; that manuscript date alone is not proof of a June public deposit.
+
+Overlap does not automatically prevent release. Assess independent methodology, exact hypotheses, quantitative conclusions, and useful extensions. Conversely, compilation, finite numerical checks, or a historical favorable audit do not make an incomplete argument ready for submission.
+
+## Validation of this batch
+
+All 14 repository tests and all 11 deterministic PDF checks pass in the matching Ubuntu 24.04 environment. The only changed PDF is the revised residual-mass manuscript; all fifteen pages were visually inspected, with enlarged inspection of the scaling lemma and joint theorem. The other ten PDFs retain their original bytes. The exact residual-mass enumeration passes 476 order comparisons over six profiles and both boundary counterexamples. The existing Thorp checks also pass (156 exact moment identities and reproduction of the frozen audit suites). These finite computations supplement the proofs; they do not establish the general theorems. Current source/PDF hashes are in `output/pdf/manifest.json`; remote CI remains to be checked for the committed PR head.
