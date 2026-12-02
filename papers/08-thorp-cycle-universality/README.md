@@ -1,7 +1,7 @@
 # Cycle Universality for a Single Thorp Shuffle
 
 **Author:** Christopher D. Long  
-**Revision:** post-v1 repository revision for review
+**Revision:** Hexagon 2612.00084v2, under review. [Version 2 receipt](../../submissions/thorp-cycle-universality-2612.00084v2.json).
 
 **Manuscript date:** 1 December 2026
 
