@@ -3,9 +3,9 @@
   "service": "Hexagon",
   "identifier": "2612.00084v2",
   "revision_of": "2612.00084v1",
-  "status": "under_review",
+  "status": "published",
   "status_at_submission": "processing",
-  "public_release_confirmed": false,
+  "public_release_confirmed": true,
   "received_at_utc": "2026-12-02 00:15:43",
   "submitted_repository_commit": "37ff97036300e2e6c55db9826fc1c46a7d786223",
   "source_files": [
@@ -22,7 +22,14 @@
     "server_preview": "succeeded",
     "pages": 28,
     "server_preview_pdf_sha256": "7a1e215d2a9f85992006b071a3a096d8ec91edeb7933556581a492b8f598ab09",
-    "preview_text_and_render_match_local_build": true
+    "preview_text_and_render_match_local_build": true,
+    "public_tex_matches_submitted_source": true,
+    "public_pdf_sha256": "8e670f75ad1653be762c1daad1471b11a787c62195fa0b740fc9699adaf2ba46",
+    "public_pdf_text_matches_except_version_stamp": true
   },
-  "status_checked_at_utc": "2026-12-02T00:16:18+00:00"
+  "status_checked_at_utc": "2026-12-02T01:29:10+00:00",
+  "published_status_updated_at_utc": "2026-12-02 01:16:27",
+  "public_record_url": "https://hexagonmath.org/abs/2612.00084v2",
+  "public_pdf_url": "https://hexagonmath.org/pdf/2612.00084v2",
+  "public_source_url": "https://hexagonmath.org/src/2612.00084v2"
 }
