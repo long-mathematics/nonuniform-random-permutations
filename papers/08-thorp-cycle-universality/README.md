@@ -1,7 +1,7 @@
 # Cycle Universality for a Single Thorp Shuffle
 
 **Author:** Christopher D. Long  
-**Revision:** Hexagon 2612.00084v2, under review. [Version 2 receipt](../../submissions/thorp-cycle-universality-2612.00084v2.json).
+**Revision:** Published as [Hexagon 2612.00084v2](https://hexagonmath.org/abs/2612.00084v2). [Version 2 receipt](../../submissions/thorp-cycle-universality-2612.00084v2.json).
 
 **Manuscript date:** 1 December 2026
 
@@ -15,7 +15,7 @@ For every fixed number of cycles, it proves uniform joint factorial-moment asymp
 
 At separated moving cutoffs the Dickman-mass and maximum pairs are asymptotically independent across scales. A separate quantitative theorem approximates all counts from twice the register width through a sub-birthday cutoff. The appendix records exact short-cycle binomial laws and an elementary joint-independence range. Fine–Wilf answers Stark’s period observation with sharp length $2k-2$. The truncated count and a one-sided lower bound address the mesoscopic part of the Golomb–Welch–Goldstein comparison. Lower bounds are also given for the full order.
 
-Section 12 of the repository revision proves the full scalar Erdős–Turán law and the Gaussian limit for the total cycle count. Its near-linear moment comparison is conditional on a common high-probability table event. Unconditional uniform factorial moments at the two-thirds endpoint, unrestricted growing-order moments, and full-initial-vector Poisson approximation above the birthday scale remain open. [Published Hexagon v1](https://hexagonmath.org/2612.00084v1) · [Post-v1 proof audit](../../notes/thorp-full-order-audit.md).
+Section 12 of the published revision proves the full scalar Erdős–Turán law and the Gaussian limit for the total cycle count. Its near-linear moment comparison is conditional on a common high-probability table event. Unconditional uniform factorial moments at the two-thirds endpoint, unrestricted growing-order moments, and full-initial-vector Poisson approximation above the birthday scale remain open. [Published Hexagon v1](https://hexagonmath.org/2612.00084v1) · [Post-v1 proof audit](../../notes/thorp-full-order-audit.md).
 
 ## Relationship to other material
 
