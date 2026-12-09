@@ -187,6 +187,6 @@ if __name__=='__main__':
       'limitations':['No finite computation tests the large-d entropy tail.',
       'Marked expectation bounds use exhaustive d=3,4 only.',
       'Dimensions 5 and 6 are seeded samples testing deterministic inequalities.']}
-    path=Path('/mnt/data/thorp_multiscale_cycle_audit_results.json')
+    path=Path(__file__).with_name('thorp_multiscale_cycle_audit_results.json')
     path.write_text(json.dumps(output,indent=2)+'\n')
     print(json.dumps(output,indent=2))
