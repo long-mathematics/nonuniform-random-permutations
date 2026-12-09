@@ -1,0 +1,10 @@
+{
+  "status": "all assertions passed",
+  "dimensions": [2,3,4,5],
+  "exhaustive_feedback_environments": 65812,
+  "context_flips": 1050696,
+  "oriented_split_atoms": 1050696,
+  "oriented_join_atoms": 1050696,
+  "unchanged_spectator_cycles": 2299204,
+  "scope": "Exact split/join lengths, actual feedback flip, and preservation of all spectator cycles; not an asymptotic test."
+}

@@ -1,0 +1,156 @@
+{
+  "arithmetic": "Python integers; no floating entropy, no type hashing",
+  "scope": "Finite ingredient checks only; not an asymptotic theorem certificate",
+  "identity": [
+    {
+      "dimension": 3,
+      "lengths": 8,
+      "feedback_functions": 16
+    },
+    {
+      "dimension": 4,
+      "lengths": 16,
+      "feedback_functions": 256
+    }
+  ],
+  "types": {
+    "max_length": 12,
+    "max_block_length": 6,
+    "exact_type_classes_checked": 2661,
+    "word_block_length_configurations": 49026
+  },
+  "single": [
+    {
+      "d": 3,
+      "r": 6,
+      "valid_rooted_words": 18,
+      "entropy_deficit_checks": 54,
+      "exact_graded_penalty_checks": 18
+    },
+    {
+      "d": 3,
+      "r": 8,
+      "valid_rooted_words": 16,
+      "entropy_deficit_checks": 48,
+      "exact_graded_penalty_checks": 16
+    },
+    {
+      "d": 4,
+      "r": 8,
+      "valid_rooted_words": 96,
+      "entropy_deficit_checks": 384,
+      "exact_graded_penalty_checks": 96
+    },
+    {
+      "d": 4,
+      "r": 10,
+      "valid_rooted_words": 170,
+      "entropy_deficit_checks": 680,
+      "exact_graded_penalty_checks": 170
+    },
+    {
+      "d": 4,
+      "r": 12,
+      "valid_rooted_words": 156,
+      "entropy_deficit_checks": 624,
+      "exact_graded_penalty_checks": 156
+    },
+    {
+      "d": 5,
+      "r": 10,
+      "valid_rooted_words": 570,
+      "entropy_deficit_checks": 2850,
+      "exact_graded_penalty_checks": 570
+    },
+    {
+      "d": 5,
+      "r": 12,
+      "valid_rooted_words": 1356,
+      "entropy_deficit_checks": 6780,
+      "exact_graded_penalty_checks": 1356
+    },
+    {
+      "d": 6,
+      "r": 12,
+      "valid_rooted_words": 2604,
+      "entropy_deficit_checks": 15624,
+      "exact_graded_penalty_checks": 2604
+    }
+  ],
+  "pairs": [
+    {
+      "d": 4,
+      "r": 8,
+      "s": 8,
+      "first_simple_necklaces": 2,
+      "second_simple_necklaces": 2,
+      "valid_disjoint_ordered_necklace_pairs": 0,
+      "pairs_with_shared_contexts": 0,
+      "exact_concavity_checks": 0,
+      "exact_mixture_deficit_checks": 0,
+      "exact_pair_penalty_checks": 0
+    },
+    {
+      "d": 5,
+      "r": 10,
+      "s": 10,
+      "first_simple_necklaces": 17,
+      "second_simple_necklaces": 17,
+      "valid_disjoint_ordered_necklace_pairs": 8,
+      "pairs_with_shared_contexts": 8,
+      "exact_concavity_checks": 40,
+      "exact_mixture_deficit_checks": 40,
+      "exact_pair_penalty_checks": 8
+    },
+    {
+      "d": 5,
+      "r": 10,
+      "s": 11,
+      "first_simple_necklaces": 17,
+      "second_simple_necklaces": 14,
+      "valid_disjoint_ordered_necklace_pairs": 8,
+      "pairs_with_shared_contexts": 8,
+      "exact_concavity_checks": 40,
+      "exact_mixture_deficit_checks": 40,
+      "exact_pair_penalty_checks": 8
+    },
+    {
+      "d": 5,
+      "r": 10,
+      "s": 12,
+      "first_simple_necklaces": 17,
+      "second_simple_necklaces": 13,
+      "valid_disjoint_ordered_necklace_pairs": 2,
+      "pairs_with_shared_contexts": 2,
+      "exact_concavity_checks": 10,
+      "exact_mixture_deficit_checks": 10,
+      "exact_pair_penalty_checks": 2
+    },
+    {
+      "d": 6,
+      "r": 12,
+      "s": 12,
+      "first_simple_necklaces": 113,
+      "second_simple_necklaces": 113,
+      "valid_disjoint_ordered_necklace_pairs": 2290,
+      "pairs_with_shared_contexts": 1972,
+      "exact_concavity_checks": 13740,
+      "exact_mixture_deficit_checks": 13740,
+      "exact_pair_penalty_checks": 1972
+    },
+    {
+      "d": 6,
+      "r": 12,
+      "s": 13,
+      "first_simple_necklaces": 113,
+      "second_simple_necklaces": 154,
+      "valid_disjoint_ordered_necklace_pairs": 2532,
+      "pairs_with_shared_contexts": 2188,
+      "exact_concavity_checks": 15192,
+      "exact_mixture_deficit_checks": 15192,
+      "exact_pair_penalty_checks": 2188
+    }
+  ],
+  "elapsed_seconds": 1.773536331999992,
+  "all_passed": true
+}

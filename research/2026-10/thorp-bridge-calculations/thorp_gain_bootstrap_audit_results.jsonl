@@ -1,0 +1,16 @@
+{"kind":"single","d":3,"r":7,"seed_words":128,"valid_roots":28,"cycles":4,"nonzero_convexity_cases":4,"sparse_thresholds":4,"stopped_collision_checked":true,"passed":true}
+{"kind":"single","d":3,"r":8,"seed_words":256,"valid_roots":16,"cycles":2,"nonzero_convexity_cases":2,"sparse_thresholds":5,"stopped_collision_checked":true,"passed":true}
+{"kind":"single","d":4,"r":9,"seed_words":512,"valid_roots":126,"cycles":14,"nonzero_convexity_cases":14,"sparse_thresholds":5,"stopped_collision_checked":true,"passed":true}
+{"kind":"single","d":4,"r":10,"seed_words":1024,"valid_roots":170,"cycles":17,"nonzero_convexity_cases":17,"sparse_thresholds":6,"stopped_collision_checked":true,"passed":true}
+{"kind":"single","d":4,"r":12,"seed_words":4096,"valid_roots":156,"cycles":13,"nonzero_convexity_cases":13,"sparse_thresholds":7,"stopped_collision_checked":true,"passed":true}
+{"kind":"single","d":4,"r":14,"seed_words":16384,"valid_roots":280,"cycles":20,"nonzero_convexity_cases":20,"sparse_thresholds":8,"stopped_collision_checked":true,"passed":true}
+{"kind":"single","d":5,"r":11,"seed_words":2048,"valid_roots":858,"cycles":78,"nonzero_convexity_cases":64,"sparse_thresholds":6,"stopped_collision_checked":true,"passed":true}
+{"kind":"single","d":5,"r":12,"seed_words":4096,"valid_roots":1356,"cycles":113,"nonzero_convexity_cases":100,"sparse_thresholds":7,"stopped_collision_checked":true,"passed":true}
+{"kind":"single","d":5,"r":14,"seed_words":16384,"valid_roots":2912,"cycles":208,"nonzero_convexity_cases":188,"sparse_thresholds":8,"stopped_collision_checked":true,"passed":true}
+{"kind":"single","d":5,"r":16,"seed_words":65536,"valid_roots":6496,"cycles":406,"nonzero_convexity_cases":390,"sparse_thresholds":9,"stopped_collision_checked":true,"passed":true}
+{"kind":"single","d":5,"r":18,"seed_words":262144,"valid_roots":12654,"cycles":703,"nonzero_convexity_cases":703,"sparse_thresholds":10,"stopped_collision_checked":true,"passed":true}
+{"kind":"single","d":6,"r":13,"seed_words":8192,"valid_roots":4524,"cycles":348,"nonzero_convexity_cases":194,"sparse_thresholds":7,"stopped_collision_checked":false,"passed":true}
+{"kind":"single","d":6,"r":14,"seed_words":16384,"valid_roots":8036,"cycles":574,"nonzero_convexity_cases":366,"sparse_thresholds":8,"stopped_collision_checked":false,"passed":true}
+{"kind":"single","d":6,"r":16,"seed_words":65536,"valid_roots":24448,"cycles":1528,"nonzero_convexity_cases":1122,"sparse_thresholds":9,"stopped_collision_checked":false,"passed":true}
+{"kind":"single","d":6,"r":18,"seed_words":262144,"valid_roots":72000,"cycles":4000,"nonzero_convexity_cases":3297,"sparse_thresholds":10,"stopped_collision_checked":false,"passed":true}
+{"kind":"pair","d":5,"feedback_environments":65536,"ordered_families":11588,"root_pairs":1894702,"passed":true}

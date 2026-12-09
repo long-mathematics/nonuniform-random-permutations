@@ -1,0 +1,20 @@
+{
+  "status": "all assertions passed",
+  "checks": {
+    "conditional_bridge_context_uniformity": 384,
+    "exact_good_weight_checks": 852,
+    "good": 852,
+    "good_k2": 233,
+    "good_k3": 265,
+    "good_k4": 354,
+    "trials": 13500,
+    "trials_k2": 5000,
+    "trials_k3": 5500,
+    "trials_k4": 3000
+  },
+  "limitations": [
+    "Good-history identities only; no asymptotic constants are checked.",
+    "The reference histories are seeded random samples.",
+    "Conditional bridge marginal checks are exhaustive at d=3."
+  ]
+}
