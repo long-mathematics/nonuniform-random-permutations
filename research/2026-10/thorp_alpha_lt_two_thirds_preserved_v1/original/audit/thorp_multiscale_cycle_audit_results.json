@@ -1,0 +1,38 @@
+{
+  "status": "all assertions passed",
+  "checks": {
+    "convexity_checks_k1": 219,
+    "convexity_checks_k2": 2518,
+    "convexity_checks_k3": 3853,
+    "convexity_checks_k4": 3408,
+    "entropy_and_mixture_checks_k1": 875,
+    "entropy_and_mixture_checks_k2": 13696,
+    "entropy_and_mixture_checks_k3": 20760,
+    "entropy_and_mixture_checks_k4": 18402,
+    "entropy_with_short_components": 32085,
+    "families_k1": 221,
+    "families_k2": 2549,
+    "families_k3": 3858,
+    "families_k4": 3408,
+    "feedback_environments_exhaustive": 272,
+    "feedback_environments_sampled": 512,
+    "marked_aggregate_bounds_k1": 22,
+    "marked_aggregate_bounds_k2": 111,
+    "marked_aggregate_bounds_k3": 293,
+    "marked_aggregate_bounds_k4": 447,
+    "partial_forcing_and_open_collision_bounds_k1": 12,
+    "partial_forcing_and_open_collision_bounds_k2": 39,
+    "partial_forcing_and_open_collision_bounds_k3": 64,
+    "partial_forcing_and_open_collision_bounds_k4": 60,
+    "root_identities_k1": 2502,
+    "root_identities_k2": 59509,
+    "root_identities_k3": 95767,
+    "root_identities_k4": 85973,
+    "short_word_type_classes": 262
+  },
+  "limitations": [
+    "No finite computation tests the large-d entropy tail.",
+    "Marked expectation bounds use exhaustive d=3,4 only.",
+    "Dimensions 5 and 6 are seeded samples testing deterministic inequalities."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "exact_cases": [
+    {
+      "d": 3,
+      "lengths": [
+        6
+      ],
+      "dense": "3/8",
+      "all": "3/8",
+      "repeated": "3/8"
+    },
+    {
+      "d": 4,
+      "lengths": [
+        8
+      ],
+      "dense": "13/32",
+      "all": "15/32",
+      "repeated": "13/32"
+    },
+    {
+      "d": 3,
+      "lengths": [
+        3,
+        3
+      ],
+      "cross_dense": "9/32",
+      "all": "9/32",
+      "repeated": "9/32",
+      "cross_simple": "9/32"
+    },
+    {
+      "d": 3,
+      "lengths": [
+        3,
+        5
+      ]
+    },
+    {
+      "d": 4,
+      "lengths": [
+        4,
+        6
+      ],
+      "cross_dense": "0",
+      "all": "15/64",
+      "repeated": "15/64",
+      "cross_simple": "0"
+    },
+    {
+      "d": 4,
+      "lengths": [
+        8,
+        8
+      ],
+      "cross_dense": "0",
+      "all": "39/512",
+      "repeated": "39/512",
+      "cross_simple": "0"
+    }
+  ],
+  "protected_cut_cases": [
+    {
+      "d": 18,
+      "lengths": [
+        180
+      ],
+      "tested": 160,
+      "good": 34,
+      "good_with_edit": 0,
+      "good_with_repeat": 0,
+      "good_with_cross_repeat": 0
+    },
+    {
+      "d": 20,
+      "lengths": [
+        400
+      ],
+      "tested": 180,
+      "good": 53,
+      "good_with_edit": 0,
+      "good_with_repeat": 6,
+      "good_with_cross_repeat": 0
+    },
+    {
+      "d": 24,
+      "lengths": [
+        1500
+      ],
+      "tested": 180,
+      "good": 108,
+      "good_with_edit": 4,
+      "good_with_repeat": 5,
+      "good_with_cross_repeat": 0
+    },
+    {
+      "d": 24,
+      "lengths": [
+        700,
+        1100
+      ],
+      "tested": 200,
+      "good": 33,
+      "good_with_edit": 2,
+      "good_with_repeat": 3,
+      "good_with_cross_repeat": 2
+    },
+    {
+      "d": 26,
+      "lengths": [
+        1400,
+        2100
+      ],
+      "tested": 180,
+      "good": 61,
+      "good_with_edit": 0,
+      "good_with_repeat": 6,
+      "good_with_cross_repeat": 1
+    },
+    {
+      "d": 28,
+      "lengths": [
+        3000,
+        4500
+      ],
+      "tested": 120,
+      "good": 65,
+      "good_with_edit": 2,
+      "good_with_repeat": 5,
+      "good_with_cross_repeat": 4
+    }
+  ],
+  "totals": {
+    "tested": 1020,
+    "good": 354,
+    "good_with_edit": 8,
+    "good_with_repeat": 25,
+    "good_with_cross_repeat": 7
+  },
+  "scope": "Exact finite change-of-measure checks and deterministic protected-cut implication tests; not an asymptotic simulation proof."
+}

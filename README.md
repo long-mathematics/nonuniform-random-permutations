@@ -252,3 +252,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Mathematical changes should be separated
 ## License
 
 Repository-authored code and documentation are available under the [MIT License](LICENSE). Individual manuscript copyright remains with the author. The pinned OpenAI Thorp source is redistributed under its [Apache-2.0 license](third_party/openai-thorp/LICENSE).
+
+[October 2026 research sources and verification code](research/2026-10/README.md).

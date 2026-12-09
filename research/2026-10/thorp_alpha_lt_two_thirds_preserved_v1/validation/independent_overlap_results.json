@@ -1,0 +1,6 @@
+{
+  "status": "all assertions passed",
+  "same_circle_rank_cases": 174720,
+  "different_circle_rank_cases": 97600,
+  "scope": "Exact ranks, including overlaps, wraparound, equal lengths, and periods shorter than the window."
+}
