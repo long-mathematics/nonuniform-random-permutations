@@ -8,3 +8,5 @@ Recovered research sources and associated verification programs. Each entry link
 - [Sparse boards and conditioned cycle lengths](boards-and-conditioned-cycles/) preserves October derivations and an independent finite enumerator.
 
 - [Original v2 Thorp cycle-universality distribution](thorp-cycle-universality-v2/) and release-specific checks.
+
+- [Low-degree Fourier contraction from selected-card marginals](selected-card-spectrum/) and exact sign cancellation.
