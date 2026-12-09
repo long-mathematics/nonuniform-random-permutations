@@ -95,5 +95,5 @@ if __name__=='__main__':
        'limitations':['Good-history identities only; no asymptotic constants are checked.',
        'The reference histories are seeded random samples.',
        'Conditional bridge marginal checks are exhaustive at d=3.']}
-    Path('/mnt/data/thorp_multibridge_audit_results.json').write_text(json.dumps(result,indent=2)+'\n')
+    Path(__file__).with_name('thorp_multibridge_audit_results.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))
