@@ -6,3 +6,5 @@ Recovered research sources and associated verification programs. Each entry link
 - [Thorp alpha < 2/3: reviewed and preserved release](thorp_alpha_lt_two_thirds_preserved_v1/) — replayed `verify_manifest.py`.
 - [thorp multiscale audit bundle](thorp_multiscale_audit_bundle/).
 - [Sparse boards and conditioned cycle lengths](boards-and-conditioned-cycles/) preserves October derivations and an independent finite enumerator.
+
+- [Original v2 Thorp cycle-universality distribution](thorp-cycle-universality-v2/) and release-specific checks.
