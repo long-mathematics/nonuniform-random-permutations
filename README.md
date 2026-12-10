@@ -186,7 +186,7 @@ The optimal-order Thorp mixing theorem below is an **external OpenAI result**, n
 For $n=2^d$, its main theorem states
 
 $$
-\left‖q_d^{*(1600d)}-U_{2^d}\right‖_{\mathrm{TV}}\longrightarrow0,
+\left\\|q_d^{*(1600d)}-U_{2^d}\right\\|_{\mathrm{TV}}\longrightarrow0,
 \qquad
 t_{\mathrm{mix}}(d)=\Theta(d).
 $$

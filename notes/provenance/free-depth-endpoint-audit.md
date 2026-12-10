@@ -172,14 +172,7 @@ root bound gives
 
 - The environment failure probability is now recorded explicitly:
 
-  ```math
-  \mathbb P(\mathcal G_n^c)
-    \le C\left[
-      h^{-1}\log(1/\delta)e^{-cM}
-      +n^2h^{-1}e^{-chM}
-      +n^{-2}
-    \right].
-  ```
+  $$\mathbb P(\mathcal G_n^c) \le C\left[ h^{-1}\log(1/\delta)e^{-cM} +n^2h^{-1}e^{-chM} +n^{-2} \right].$$
 
 - The prefix-depletion probability is now recorded explicitly as
   $`O_q(\delta^{1/2}\log(1/\delta))`$.

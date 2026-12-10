@@ -25,7 +25,7 @@ For any sequence of boards with $|A_n|/n\to\alpha$, every subsequential weak lim
 
 $$
 \boxed{
-X_\infty\ \overset d=\
+X_\infty\ \overset d=\space
 Z+\sum_{i\ge1}B_i,
 }
 $$
