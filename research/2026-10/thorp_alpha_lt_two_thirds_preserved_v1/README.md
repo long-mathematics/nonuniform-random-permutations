@@ -35,12 +35,17 @@ claim at alpha=2/3.
 
 ## Verify and rerun
 
-Run from the archive root:
+The Markdown in this checkout uses GitHub math formatting. The SHA-256 manifest records the exact bytes of the [preserved release](https://github.com/long-mathematics/nonuniform-random-permutations/tree/af865c4037b9f9c20ddc9fd37357957e4908fe95/research/2026-10/thorp_alpha_lt_two_thirds_preserved_v1). The Git snapshot contains 29 of the 30 listed files. The original release also listed `validation/latex_build.log`. With that log present, `python3 verify_manifest.py` checks all 30 files.
+
+To verify all 29 tracked files from a Git checkout containing that commit, run these commands from this directory.
 
 ```sh
-python3 verify_manifest.py
-python3 reproduce.py
+snapshot=$(mktemp -d)
+git archive af865c4037b9f9c20ddc9fd37357957e4908fe95:research/2026-10/thorp_alpha_lt_two_thirds_preserved_v1 | tar -x -C "$snapshot"
+(cd "$snapshot" && grep -v '  validation/latex_build\.log$' SHA256SUMS | sha256sum -c -)
 ```
+
+To repeat the computations from this directory, run `python3 reproduce.py`.
 
 Python 3.10+ and a C++17 compiler (`g++`) suffice for the computations. The
 scripts use only the Python/C++ standard libraries. The reproduction driver
