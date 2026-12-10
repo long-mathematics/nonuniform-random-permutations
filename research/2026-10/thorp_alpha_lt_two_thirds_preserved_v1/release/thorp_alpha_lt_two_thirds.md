@@ -66,11 +66,11 @@ p_\beta=\frac{2}{2-3\beta},\qquad
 
 * for all positive $r_i$ with $L\le N^\beta$,
 
-  $$Q_d(\mathbf r)\le1+C_{k,\beta}P_{k,\beta}(d)\frac LN; \tag{1.1}$$
+  $`\displaystyle Q_d(\mathbf r)\le1+C_{k,\beta}P_{k,\beta}(d)\frac LN; \qquad\text{(1.1)}`$
 
 * if also every $r_i\ge4d$, then
 
-  $$1-C_k\frac{dL}{N}\le Q_d(\mathbf r) \le1+C_{k,\beta}P_{k,\beta}(d)\frac LN. \tag{1.2}$$
+  $`\displaystyle 1-C_k\frac{dL}{N}\le Q_d(\mathbf r) \le1+C_{k,\beta}P_{k,\beta}(d)\frac LN. \qquad\text{(1.2)}`$
 
 Constants are independent of all ratios $r_i/r_j$. In particular,
 
