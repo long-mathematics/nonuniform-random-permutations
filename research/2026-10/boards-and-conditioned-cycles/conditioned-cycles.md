@@ -20,14 +20,14 @@ Let $\left[{n\atop k}\right]$ denote an unsigned Stirling number of the first ki
 
 The exact distribution is
 
-$$
+```math
 \boxed{
 \Pr(C_j=c_j,\ 1\le j\le n\mid K_n=k)
 =
 \frac{n!}{\left[{n\atop k}\right]}
 \prod_{j=1}^n\frac1{j^{c_j}c_j!},
 }
-$$
+```
 
 subject to
 
@@ -39,7 +39,7 @@ This follows immediately from the exponential formula for permutations and answe
 
 A more useful identity concerns factorial moments. For nonnegative integers $a_1,\ldots,a_b$, put $a=\sum_j a_j$ and $s=\sum_jja_j$. Then
 
-$$
+```math
 \boxed{
 \mathbb E\left[
 \prod_{j=1}^b(C_j)_{a_j}\mid K_n=k
@@ -49,7 +49,7 @@ $$
 \frac{\Pr(K_{n-s}=k-a)}
 {\Pr(K_n=k)}.
 }
-$$
+```
 
 This identity reduces asymptotic questions to ratios of Stirling-number probabilities.
 
@@ -63,25 +63,25 @@ $$
 
 The resulting asymptotic law is:
 
-$$
+```math
 \boxed{
 (C_1,\ldots,C_b)\mid K_n=k_n
 \xrightarrow{\mathcal D}
-\bigotimes_{j=1}^b\operatorname{Pois}(\theta/j)
+\bigotimes_{j=1}^b\mathop{\mathrm{Pois}}\nolimits(\theta/j)
 }
-$$
+```
 
 for every fixed $b$.
 
 Moreover, if $L_1^{(n)}\ge L_2^{(n)}\ge\cdots$ are the ordered cycle lengths, then
 
-$$
+```math
 \boxed{
 \left(\frac{L_i^{(n)}}n\right)_{i\ge1}
 \ \Big|\ K_n=k_n
-\xrightarrow{\mathcal D}\operatorname{PD}(\theta).
+\xrightarrow{\mathcal D}\mathop{\mathrm{PD}}\nolimits(\theta).
 }
-$$
+```
 
 The small-cycle and normalized macroscopic-cycle limits are jointly independent.
 
@@ -113,7 +113,7 @@ $$
 }
 $$
 
-which characterize $\operatorname{PD}(\theta)$. The boundary is handled by truncation and the standard moment bounds.
+which characterize $`\mathop{\mathrm{PD}}\nolimits(\theta)`$. The boundary is handled by truncation and the standard moment bounds.
 
 These deductions are consistent with the established Ewens and Poisson–Dirichlet framework. Related exact-cycle-conditioning techniques also appear in the September 2026 preprint [Spectral extremes under exact cycle conditioning](https://arxiv.org/abs/2609.13331), which studies a more specialized permutation-matrix statistic.
 
@@ -133,25 +133,25 @@ $$
 
 For specified $c_1,\ldots,c_M$, with $s=\sum_{j\le M}jc_j$, their joint probability is
 
-$$
+```math
 \Pr(C_1=c_1,\ldots,C_M=c_M)
 =
 h_{n-s}^{>M}
 \prod_{j=1}^M\frac1{j^{c_j}c_j!}.
-$$
+```
 
 Restricting to $\sum c_j=k$ and normalizing gives the exact law conditional on $K_M=k$.
 
 When $M$ is small relative to $n$, the familiar independent-Poisson approximation suggests a particularly simple description:
 
-$$
+```math
 \boxed{
 (C_1,\ldots,C_M)\mid K_M=k
-\ \approx\
-\operatorname{Multinomial}
+\ \approx\space
+\mathop{\mathrm{Multinomial}}\nolimits
 \left(k;\frac1{H_M},\frac1{2H_M},\ldots,\frac1{MH_M}\right).
 }
-$$
+```
 
 For fixed $M,k$, this approximation becomes exact asymptotically. It also holds in growing windows under the usual quantitative short-cycle Poisson approximations and a condition ensuring that the error remains small after conditioning; for example, a sufficient conservative regime is $M\sqrt{\log M}=o(n)$ with $k=H_M+O(\sqrt{H_M})$.
 

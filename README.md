@@ -60,7 +60,7 @@ The stationary distribution of the Tsetlin library is the Luce distribution, equ
 For uniformly positive continuous profiles it proves joint Poisson limits for every fixed cycle-count vector and an exponentially small correction to the uniform trace law:
 
 $$
-\lambda_r=\frac1r+O_f\left(\frac{q^r}{r}\right),\qquad 0<q<1.
+\lambda_r=\frac1r+O_f\left(\frac{q^r}{r}\right),\qquad 0 < q < 1.
 $$
 
 Under uniformly comparable positive weights, the ranked macroscopic cycle lengths converge to $\mathrm{PD}(1)$ and the size-biased deletion order converges to $\mathrm{GEM}(1)$.
@@ -186,7 +186,7 @@ The optimal-order Thorp mixing theorem below is an **external OpenAI result**, n
 For $n=2^d$, its main theorem states
 
 $$
-\left\|q_d^{*(1600d)}-U_{2^d}\right\|_{\mathrm{TV}}\longrightarrow0,
+\left‖q_d^{*(1600d)}-U_{2^d}\right‖_{\mathrm{TV}}\longrightarrow0,
 \qquad
 t_{\mathrm{mix}}(d)=\Theta(d).
 $$

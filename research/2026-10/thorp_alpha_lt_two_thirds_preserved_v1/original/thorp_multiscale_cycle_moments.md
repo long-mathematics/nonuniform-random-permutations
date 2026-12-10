@@ -22,11 +22,11 @@ large-d entropy estimates or an external independent review.
 
 Throughout,
 
-\[
- N=2^d,\qquad
+```math
+N=2^d,\qquad
  T_f(x_1,\ldots,x_d)
  =(x_2,\ldots,x_d,x_1\oplus f(x_2,\ldots,x_d)),
-\]
+```
 
 and the feedback values are independent fair bits chosen once. Write C_r for
 the number of r-cycles. Entropies and the explicitly indicated log_2 are in
@@ -34,42 +34,42 @@ bits; logarithms in order statistics are natural.
 
 ## 1. Statement
 
-For a list of positive lengths \(\mathbf r=(r_1,\ldots,r_k)\), put
+For a list of positive lengths $`\mathbf r=(r_1,\ldots,r_k)`$, put
 
-\[
- L=\sum_{i=1}^k r_i,\qquad
+```math
+L=\sum_{i=1}^k r_i,\qquad
  a_m=\#\{i:r_i=m\},\qquad
  Q_d(\mathbf r)=\left(\prod_{i=1}^k r_i\right)
  \mathbb E\prod_{m\ge1}(C_m)_{a_m},\qquad Q_d(\varnothing)=1.
-\]
+```
 
 Fix k and 0<beta<2/3. Set
 
-\[
- p_\beta=\frac{2}{2-3\beta},\qquad
+```math
+p_\beta=\frac{2}{2-3\beta},\qquad
  P_{k,\beta}(d)=d^{4k+1}+d(d\log_2d)^{kp_\beta}.
-\]
+```
 
 **Theorem.** For all sufficiently large d, depending on k and beta:
 
 * for all positive r_i with L<=N^beta,
-  \[
+  ```math
   Q_d(\mathbf r)\le1+C_{k,\beta}P_{k,\beta}(d)\frac LN;
   \tag{1.1}
-  \]
+  ```
 * if also every r_i>=4d, then
-  \[
+  ```math
   1-C_k\frac{dL}{N}\le Q_d(\mathbf r)
   \le1+C_{k,\beta}P_{k,\beta}(d)\frac LN.
   \tag{1.2}
-  \]
+  ```
 
 Constants are independent of all ratios r_i/r_j. In particular,
 
-\[
- rs\,\mathbb E[C_r(C_s-\mathbf1_{\{r=s\}})]
+```math
+rs\,\mathbb E[C_r(C_s-\mathbf1_{\{r=s\}})]
  =1+O_\beta\!\left(P_{2,\beta}(d)\frac{r+s}{N}\right)
-\]
+```
 
 uniformly for r,s>=4d and r+s<=N^beta. Equal lengths are covered by the falling
 factorial, so the cycles are required to be distinct.
@@ -83,9 +83,9 @@ Choose k independent uniform roots, with replacement, independently of f. Let
 E_r be the event that their cycles are distinct and have the prescribed lengths.
 Then the finite measure
 
-\[
- \mu_{\mathbf r}=N^k\mathbb P_0(\,\cdot\,,E_{\mathbf r})
-\]
+```math
+\mu_{\mathbf r}=N^k\mathbb P_0(\,\cdot\,,E_{\mathbf r})
+```
 
 has total mass Q_d(r). An unrooted ordered cycle family has the same weight at
 every choice of roots on its cycles.
@@ -98,11 +98,11 @@ preceding bits differ and the two following bits differ, so the feedback
 requirements are consistent. If m=L-v, with v distinct contexts, the family
 occurs with probability 2^{-v}. Therefore
 
-\[
- Q_d^{(m)}(\mathbf r)
+```math
+Q_d^{(m)}(\mathbf r)
  =2^{m-L}\#\{\text{valid rooted word families with m repeated contexts}\}.
  \tag{2.1}
-\]
+```
 
 This identity counts all repeats, internal or between cycles. No
 context-simplicity condition is imposed.
@@ -114,10 +114,10 @@ context-simplicity condition is imposed.
 For a cyclic binary word of length n, let H_h be the entropy of its empirical
 h-block distribution and delta_h=H_h-H_{h-1}. A fixed h-type contains at most
 
-\[
- n\,2^{n\delta_h}
+```math
+n\,2^{n\delta_h}
  \tag{3.1}
-\]
+```
 
 rooted words. For h<=n, use the empirical order-(h-1) Markov chain: every word
 of the type has probability at least n^{-1}2^{-n delta_h}, since its initial
@@ -130,118 +130,118 @@ necklace, so at most n rooted words have the type. Also delta_h=0 once h-1>=n.
 
 Writing M=2^h, the number of empirical types is at most
 
-\[
- {n+M-1\choose M-1}\le[e(1+n/M)]^M.
+```math
+{n+M-1\choose M-1}\le[e(1+n/M)]^M.
  \tag{3.2}
-\]
+```
 
 ### 3.2 Mixture entropy
 
 For a valid family, sample a position uniformly among its L positions and
 read the resulting stationary binary process. All d-blocks are distinct, so
 
-\[
- H_d=\log_2L,\qquad H_d-H_{d-1}=\frac{2m}{L}.
-\]
+```math
+H_d=\log_2L,\qquad H_d-H_{d-1}=\frac{2m}{L}.
+```
 
 Stationary conditional entropies decrease with block length. Thus
 
-\[
- \delta_h\le\frac{H_h}{h}
+```math
+\delta_h\le\frac{H_h}{h}
  \le\frac{\log_2L-2m(d-h)/L}{h}.
  \tag{3.3}
-\]
+```
 
 Let J identify the component circle and let X,Y be the preceding h-1 bits and
 the final bit. Then
 
-\[
- L\delta_h^{\rm mix}-\sum_i r_i\delta_h(w_i)
+```math
+L\delta_h^{\rm mix}-\sum_i r_i\delta_h(w_i)
  =L I(Y;J\mid X)\ge0.
  \tag{3.4}
-\]
+```
 
 This remains valid for any number of component circles and arbitrary lengths.
 Applying (3.1)--(3.4), and bounding the rooted prefactor by L^k, yields
 
-\[
- \log_2Q_d^{(m)}(\mathbf r)
+```math
+\log_2Q_d^{(m)}(\mathbf r)
  \le \frac{Lt}{h}
  +kM\log_2[e(1+L/M)]+k\log_2L-\kappa m,
  \tag{3.5}
-\]
+```
 
 where
 
-\[
- t=\log_2L-h,\qquad \kappa=\frac{2d-3h}{h}.
-\]
+```math
+t=\log_2L-h,\qquad \kappa=\frac{2d-3h}{h}.
+```
 
 ### 3.3 The sparse threshold
 
 Suppose d^4<=L<=N^beta, and put q=log_2 d and
 
-\[
- h=\lfloor\log_2L-\log_2d-\log_2q\rfloor.
-\]
+```math
+h=\lfloor\log_2L-\log_2d-\log_2q\rfloor.
+```
 
 For sufficiently large d, h>=2, h<=beta d,
 
-\[
- \kappa\ge(2-3\beta)/\beta>0,
+```math
+\kappa\ge(2-3\beta)/\beta>0,
  \qquad kM\log_2[e(1+L/M)]\le 2kL/d.
-\]
+```
 
 Let
 
-\[
- F=Lt/h+2kL/d+k\log_2L,\qquad
+```math
+F=Lt/h+2kL/d+k\log_2L,\qquad
  m_0=\left\lceil\frac{F+L/d}{\kappa}\right\rceil.
-\]
+```
 
 Summing (3.5) gives
 
-\[
- D_{\mathbf r}:=\sum_{m\ge m_0}Q_d^{(m)}(\mathbf r)
+```math
+D_{\mathbf r}:=\sum_{m\ge m_0}Q_d^{(m)}(\mathbf r)
  \le C_\beta2^{-L/d}.
  \tag{3.6}
-\]
+```
 
 Furthermore,
 
-\[
- \frac{2dm_0}{L}
+```math
+\frac{2dm_0}{L}
  \le p_\beta(\log_2d+\log_2\log_2d)+O_{k,\beta}(1).
  \tag{3.7}
-\]
+```
 
 When r=max r_i, L/r<=k. Hence the closing penalty at the longest cycle's scale
 satisfies
 
-\[
- 2^{2dm_0/r}\le C_{k,\beta}(d\log_2d)^{kp_\beta}.
+```math
+2^{2dm_0/r}\le C_{k,\beta}(d\log_2d)^{kp_\beta}.
  \tag{3.8}
-\]
+```
 
 For L<d^4 no dense decomposition is necessary. Stationarity also gives
 
-\[
- m\le\frac{L\log_2L}{2d},
-\]
+```math
+m\le\frac{L\log_2L}{2d},
+```
 
 so, for any m_new<=m,
 
-\[
- 2^{2dm_{\rm new}/r}\le L^{L/r}\le L^k\le d^{4k}.
+```math
+2^{2dm_{\rm new}/r}\le L^{L/r}\le L^k\le d^{4k}.
  \tag{3.9}
-\]
+```
 
 In either case the needed sparse penalty is bounded by
 
-\[
- H_{k,\beta}(d)=C_{k,\beta}\left[d^{4k}+(d\log_2d)^{kp_\beta}\right].
+```math
+H_{k,\beta}(d)=C_{k,\beta}\left[d^{4k}+(d\log_2d)^{kp_\beta}\right].
  \tag{3.10}
-\]
+```
 
 It depends on k, not on the ratios between the component lengths.
 
@@ -269,11 +269,11 @@ bit preserves all earlier marked cycles and splits off an h-cycle.
 The resulting marked configurations are a subset of those counted by
 Q_d(a,h). Stationarity of the new uniform root then gives
 
-\[
- \mathbb E_{\mu_a,X}J_{\rm int}
+```math
+\mathbb E_{\mu_a,X}J_{\rm int}
  \le\frac1N\sum_{h=1}^{n-1}(n-h)Q_d(a,h).
  \tag{4.1}
-\]
+```
 
 This is not a conditional-uniformity assertion about f under mu_a. It follows
 from the feedback-flip bijection while keeping the previously selected cycles
@@ -286,20 +286,20 @@ For fixed f and fixed earlier cycles, every iterate of X is uniform because
 T_f is a permutation. The earlier cycles use at most P contexts. Each context
 has exactly two possible preceding states, so
 
-\[
- \mathbb E_{\mu_a,X}J_{\rm cross}
+```math
+\mathbb E_{\mu_a,X}J_{\rm cross}
  \le\frac{2nP}{N}Q_d(a).
  \tag{4.2}
-\]
+```
 
 Consequently the ordinary open-repeat statistic J satisfies
 
-\[
- \mathbb E J\le
+```math
+\mathbb E J\le
  \frac1N\sum_{h=1}^{n-1}(n-h)Q_d(a,h)
  +\frac{2nP}{N}Q_d(a).
  \tag{4.3}
-\]
+```
 
 The first term involves the same number of cycles but strictly smaller total
 length. The second involves one fewer cycle. This is the induction structure.
@@ -315,10 +315,10 @@ cycles. Complete unqueried feedback values fairly.
 Denote this finite successful measure by nu_{a;r}. Its mass is at most Q_d(a),
 not necessarily at most one. On successful histories,
 
-\[
- d\nu_{a;r}=2^{-K}d\mu_{a,r},
+```math
+d\nu_{a;r}=2^{-K}d\mu_{a,r},
  \tag{5.1}
-\]
+```
 
 where K counts closing queries already known either from earlier cycles or
 from the current open path.
@@ -328,46 +328,46 @@ cycle: internal repeats plus contexts it shares with earlier cycles. Earlier
 cycles' internal repeats are not counted in m_new. If J counts reused queries
 in the last cycle's open part (with earlier contexts known at time zero), then
 
-\[
- J+K=m_{\rm new}.
+```math
+J+K=m_{\rm new}.
  \tag{5.2}
-\]
+```
 
 Average only the root of the last cycle. A shared context belongs to its
 closing part with probability d/r; an internal repeated context contributes
 with probability at most 2d/r. Thus
 
-\[
- \mathbb E_{\rm root}K\le2dm_{\rm new}/r,
+```math
+\mathbb E_{\rm root}K\le2dm_{\rm new}/r,
  \quad \mathbb E_{\rm root}J\ge a_rm_{\rm new},
  \quad a_r=1-2d/r.
-\]
+```
 
 The function j -> j 2^{j-m_new} is increasing and convex for j>=0. Therefore
 
-\[
- \mathbb E_{\rm root}[J2^{-K}]
+```math
+\mathbb E_{\rm root}[J2^{-K}]
  \ge a_rm_{\rm new}2^{-2dm_{\rm new}/r}.
  \tag{5.3}
-\]
+```
 
 On the sparse class, (3.8) or (3.9) bounds the inverse factor by H_{k,beta}.
 The forced open part has exactly the ordinary mu_a-plus-uniform-root law;
 success only restricts it. Integrating (5.3), and using 1-2^{-K}<=K, gives
 
-\[
+```math
 \begin{split}
 0\le Q_d(a,r)-\nu_{a;r}(\Omega)
-&\le\frac{2d}{r}\int_{\rm sparse}m_{\rm new}\,d\mu_{a,r}+D_{a,r}\\
+&\le\frac{2d}{r}\int_{\rm sparse}m_{\rm new}\,d\mu_{a,r}+D_{a,r}\\[0pt]
 &\le\frac{2dH_{k,\beta}}{r-2d}\mathbb E J+D_{a,r}.
 \end{split}
 \tag{5.4}
-\]
+```
 
 Take r>=4d and n=r-d. Combining (4.3), (5.4), and
 nu_{a;r}(Omega)<=Q_d(a), yields the key finite recurrence
 
-\[
+```math
 \boxed{
 Q_d(a,r)\le Q_d(a)
 +\frac{2dH_{k,\beta}}{r-2d}
@@ -377,7 +377,7 @@ Q_d(a,r)\le Q_d(a)
  \right]+D_{a,r}.
 }
 \tag{5.5}
-\]
+```
 
 D=0 for total length below d^4; otherwise it is bounded by (3.6).
 
@@ -395,9 +395,9 @@ the weighted integrand is exactly one.
 
 For two distinct positions,
 
-\[
- \mathbb P(B\text{ and their }(d-1)\text{-contexts agree})\le2^{-(d-1)}.
-\]
+```math
+\mathbb P(B\text{ and their }(d-1)\text{-contexts agree})\le2^{-(d-1)}.
+```
 
 For positions on the same circle of length n and displacement a, the equality
 constraints have rank min(d-1,n-gcd(n,a)); if this rank is less than d-1,
@@ -408,11 +408,11 @@ bound even for wrapped contexts.
 
 A union bound, together with m<=L log_2 L/(2d), implies
 
-\[
- Q_d(\mathbf r)\le1+\frac{L^{2k+2}}N,
+```math
+Q_d(\mathbf r)\le1+\frac{L^{2k+2}}N,
  \qquad \max_i r_i<4d,\quad L<4kd.
  \tag{6.1}
-\]
+```
 
 ### 6.2 Crude bound
 
@@ -421,10 +421,10 @@ fixed k. The target crude bound is Q_d(r)<=2^k. The base (6.1) holds for large d
 When r=max r_i>=4d, all same-k moments in (5.5) have total length P+h<L.
 The lower-order moment is bounded by 2^{k-1}. Therefore
 
-\[
- Q_d(a,r)\le2^{k-1}
+```math
+Q_d(a,r)\le2^{k-1}
  +C_k dH_{k,\beta}(d)\frac LN+D_{a,r}.
-\]
+```
 
 The extra terms tend to zero uniformly for L<=N^beta, since H is polynomial
 and beta<1. Thus they fit within the fixed gap from 2^{k-1} to 2^k.
@@ -435,9 +435,9 @@ components. In particular, Q_d(h)<=2 for all h<=N^beta.
 
 Substitute the crude bounds back into (5.5):
 
-\[
- Q_d(a,r)\le Q_d(a)+C_{k,\beta}dH_{k,\beta}(d)\frac LN+D_{a,r}.
-\]
+```math
+Q_d(a,r)\le Q_d(a)+C_{k,\beta}dH_{k,\beta}(d)\frac LN+D_{a,r}.
+```
 
 Repeatedly remove a longest component. There are at most k steps. The base
 (6.1) costs at most a polynomial times 1/N, absorbed by P_{k,beta} L/N.
@@ -452,22 +452,22 @@ For an ordinary trajectory of n>=d steps from a uniform root, let R_{n,d}
 mean that some query in its final d steps repeats an earlier context. The
 stopped conjugate-switch identity and a union bound over time separations give
 
-\[
- \mathbb P(R_{n,d})\le\frac{d+1}{N}\sum_{h\le n}Q_d(h)
+```math
+\mathbb P(R_{n,d})\le\frac{d+1}{N}\sum_{h\le n}Q_d(h)
  \le\frac{2(d+1)n}{N}.
  \tag{7.1}
-\]
+```
 
 The event of a prior return costs (sum_{h<=n}Q_d(h))/N; on survival a repeated
 context is a conjugate encounter, and each separation appears at most d times
 in the terminal query block. Coupling the last d fresh outputs to fair bits
 also gives
 
-\[
- d_{\rm TV}(\mathcal L(X_0,X_n),U_N\otimes U_N)
+```math
+d_{\rm TV}(\mathcal L(X_0,X_n),U_N\otimes U_N)
  \le\frac{2(d+1)n}{N}.
  \tag{7.2}
-\]
+```
 
 Coordinate reversal conjugates the inverse Thorp permutation to the same model
 with its feedback arguments reversed, so these estimates hold backwards too.
@@ -478,9 +478,9 @@ Assume all r_i>=4d and put t_i=r_i-2d. In a common ordinary feedback environment
 choose independent uniform roots v_i and run middle paths of t_i steps to z_i.
 Independently choose uniform w_i. Add the two unique d-step shift paths
 
-\[
- z_i\longrightarrow w_i\longrightarrow v_i.
-\]
+```math
+z_i\longrightarrow w_i\longrightarrow v_i.
+```
 
 Let G require all middle states to be distinct, within and between paths, and
 all 2kd added query contexts to be mutually distinct and absent from every
@@ -495,18 +495,18 @@ Internal failure of a middle path costs at most 2t_i/N.
 For different middle paths of lengths t_i,t_j, conditional on any fixed f,
 an intersection entails
 
-\[
- v_j=T_f^{a-b}v_i,
+```math
+v_j=T_f^{a-b}v_i,
  \qquad 0\le a\le t_i,\quad0\le b\le t_j.
-\]
+```
 
 There are at most t_i+t_j+1 distinct offsets. Thus
 
-\[
- \mathbb P(\text{middle }i\text{ meets middle }j\mid f)
+```math
+\mathbb P(\text{middle }i\text{ meets middle }j\mid f)
  \le(t_i+t_j+1)/N.
  \tag{7.3}
-\]
+```
 
 There is no t_i t_j/N loss here.
 
@@ -534,10 +534,10 @@ pairs, costing O(k^2d^2/N), absorbed into O_k(dL/N).
 All estimates are unconditional union bounds; the failure events are not
 assumed independent. Together,
 
-\[
- \mathbb P_{\rm ref}(G)\ge1-C_k dL/N.
+```math
+\mathbb P_{\rm ref}(G)\ge1-C_k dL/N.
  \tag{7.4}
-\]
+```
 
 ### 7.3 Exact good-history weight
 
@@ -550,9 +550,9 @@ probability N^{-k}, giving the same weight N^{-2k}2^{-v_M}.
 Thus the scaled ordinary cycle measure equals the reference measure on G,
 including the same uniform completion of unused feedback values. Therefore
 
-\[
- Q_d(\mathbf r)\ge\mathbb P_{\rm ref}(G)\ge1-C_kdL/N.
-\]
+```math
+Q_d(\mathbf r)\ge\mathbb P_{\rm ref}(G)\ge1-C_kdL/N.
+```
 
 This proves the lower half of (1.2). It needs neither conditional independence
 of endpoints given all other traces nor a joint-collision moment theorem.
@@ -564,13 +564,13 @@ and ell=log N. For every fixed moment order m and all sufficiently large d,
 all lists of at most m lengths bounded by b have total length <=N^beta.
 For lengths in [4d,b], Theorem (1.2) gives
 
-\[
- \max_{1\le j\le m}\ \sup_{4d\le r_1,\ldots,r_j\le b}
+```math
+\max_{1\le j\le m}\ \sup_{4d\le r_1,\ldots,r_j\le b}
  |Q_d(r_1,\ldots,r_j)-1|
  \le \varepsilon_{d,m},\qquad
  \varepsilon_{d,m}=d^{O_{m,\beta}(1)}N^{\alpha-1}.
  \tag{8.1}
-\]
+```
 
 This is smaller than every negative power of d for fixed m.
 
@@ -581,9 +581,9 @@ groups that refer to the same cycle. Each block contributes one harmonic
 summation. For logarithmic weights, a block of multiplicity a contributes at
 most
 
-\[
- \sum_{r\le b}(\log r)^a/r=O_a(\ell^{a+1}).
-\]
+```math
+\sum_{r\le b}(\log r)^a/r=O_a(\ell^{a+1}).
+```
 
 Consequently the error in a fixed raw m-th moment of the logarithmic product
 is O_m(epsilon_{d,m} ell^{2m}). Centering and Gaussian normalization multiply
@@ -618,22 +618,22 @@ quantity.
 
 Therefore, with
 
-\[
- K_d(u)=\sum_{r\le N^u}C_r,\qquad
+```math
+K_d(u)=\sum_{r\le N^u}C_r,\qquad
  B_d(u)=\sum_{r\le N^u}C_r\log r,
-\]
+```
 
 we obtain convergence in D([0,alpha],R^2), with continuous limiting paths:
 
-\[
- \left(
+```math
+\left(
  \frac{K_d(u)-u\ell}{\sqrt\ell},\quad
  \frac{B_d(u)-\tfrac12u^2\ell^2}{\sqrt{\ell^3/3}}
  \right)
  \Longrightarrow
  \left(W(u),\sqrt3\int_0^u t\,dW(t)\right).
  \tag{8.2}
-\]
+```
 
 No process-level Poisson total-variation approximation is asserted here. Fixed
 orders, with superpolynomially small errors for each order, are sufficient for
@@ -643,48 +643,48 @@ this moment-and-tightness argument.
 
 For all r,s<=b, the all-positive-length upper theorem gives, for large d,
 
-\[
- \mathbb EC_r\le2/r,\qquad
+```math
+\mathbb EC_r\le2/r,\qquad
  \mathbb E[C_r(C_s-\mathbf1_{r=s})]\le2/(rs).
-\]
+```
 
 Let D_m=sum_{m|r,r<=b} C_r. The exact arithmetic identity is
 
-\[
- B_d(\alpha)-\log\operatorname{lcm}\{r\le b:C_r>0\}
+```math
+B_d(\alpha)-\log\mathop{\mathrm{lcm}}\nolimits\{r\le b:C_r>0\}
  =\sum_{m\le b}\Lambda(m)(D_m-1)_+.
-\]
+```
 
 The preceding harmonic bounds imply
 
-\[
- \mathbb E(D_m-1)_+
+```math
+\mathbb E(D_m-1)_+
  \le\min\left\{\frac{2H_{\lfloor b/m\rfloor}}m,
  \frac{H_{\lfloor b/m\rfloor}^2}{m^2}\right\}.
-\]
+```
 
 Split at m=log b and use Lambda(m)<=log m. The expected discrepancy is
 
-\[
- O\big(\log b\,(\log\log b)^2\big)=o(\ell^{3/2}).
-\]
+```math
+O\big(\log b\,(\log\log b)^2\big)=o(\ell^{3/2}).
+```
 
 The discrepancy is nondecreasing with the cutoff, so the bound is uniform
 on 0<=u<=alpha. Markov's inequality transfers (8.2) from B_d(u) to
 
-\[
- O_d(u)=\log\operatorname{lcm}\{r\le N^u:C_r>0\}.
-\]
+```math
+O_d(u)=\log\mathop{\mathrm{lcm}}\nolimits\{r\le N^u:C_r>0\}.
+```
 
 In particular, with b=floor(N^alpha),
 
-\[
- \boxed{
- \frac{\log\operatorname{lcm}\{r\le b:C_r>0\}
+```math
+\boxed{
+ \frac{\log\mathop{\mathrm{lcm}}\nolimits\{r\le b:C_r>0\}
        -\tfrac12(\log b)^2}{\sqrt{(\log b)^3/3}}
  \Longrightarrow\mathcal N(0,1),\qquad 0<\alpha<2/3.
  }
-\]
+```
 
 This is a truncated theorem. No estimate above uses or proves a dense-tail
 bound at exponent 2/3 or beyond it, where the coefficient kappa in (3.5)

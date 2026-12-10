@@ -8,10 +8,10 @@ For $N=2^d$, let $T_f(x,u)=(u,x\oplus f(u))$, where the feedback values are inde
 
 **Refined theorem.** There is an absolute constant $C$ such that, for all sufficiently large $d$ and $2d\le b\le\sqrt N$,
 
-$$
-d_{\mathrm{TV}}\!\left(\mathcal L((C_r)_{2d\le r\le b}),\bigotimes_{r=2d}^b\operatorname{Poisson}(1/r)\right)
+```math
+d_{\mathrm{TV}}\!\left(\mathcal L((C_r)_{2d\le r\le b}),\bigotimes_{r=2d}^b\mathop{\mathrm{Poisson}}\nolimits(1/r)\right)
 \le C d^4(\log_2d)^4\frac{b^2}{N}.
-$$
+```
 
 Thus the approximation tends to zero when $b=o(\sqrt N/[d^2(\log_2d)^2])$. In particular, it applies to $b=N^\alpha$ for every fixed $0<\alpha<1/2$.
 
@@ -19,15 +19,17 @@ The structural idea is the sparse/dense split in the uploaded note. The refineme
 
 ## 1. Exact weighted-word and closing identities
 
-For one rooted cyclic word of length $r$, or a distinguished ordered pair of lengths $r,s$, put $L=r$ or $L=r+s$. Let $A_d$ mean that all cyclic length-$d$ windows across the family are distinct. A context is a length-$(d-1)$ window. On $A_d$ a context occurs at most twice. Write $m=L-v$ for the number of repeated contexts, where $v$ is the number of distinct contexts.
+For one rooted cyclic word of length $r$, or a distinguished ordered pair of lengths $r,s$, put $L=r$ or $L=r+s$. Let $A_d$ mean that all cyclic length-$`d`$ windows across the family are distinct. A context is a length-$`(d-1)`$ window. On $A_d$ a context occurs at most twice. Write $m=L-v$ for the number of repeated contexts, where $v$ is the number of distinct contexts.
 
 If a context is repeated, distinctness of the preceding $d$-windows forces the preceding bits to differ. Distinctness of the succeeding $d$-windows forces the following bits to differ too. Hence the repeated prescriptions of the feedback bit agree. A valid family therefore occurs with probability $2^{-v}$.
 
 Let $Q^{(m)}$ be its total normalized rooted-word weight. Then
 
-$$Q^{(m)}=2^{m-L}\#\{\text{valid rooted families with parameter }m\}.$$
+```math
+Q^{(m)}=2^{m-L}\#\{\text{valid rooted families with parameter }m\}.
+```
 
-For one cycle, $Q_d(r)=\sum_mQ^{(m)}=r\mathbb EC_r$. For a pair restricted to individually context-simple cycles, the sum over $m\ge1$ is $rs\,\mathbb EX_{r,s}$, where $X_{r,s}$ counts ordered distinct context-simple cycles sharing a context.
+For one cycle, $Q_d(r)=\sum_mQ^{(m)}=r\mathbb EC_r$. For a pair restricted to individually context-simple cycles, the sum over $m\ge1$ is $`rs\,\mathbb EX_{r,s}`$, where $X_{r,s}$ counts ordered distinct context-simple cycles sharing a context.
 
 In the forced experiment, explore $r-d$ open steps and prescribe the final $d$ output bits to equal the starting state. Sample unqueried feedback bits fairly during open steps; during closure assign fresh values to enforce the prescribed output. Never change an already queried value. Incompatible closures, premature closures, and intersections are rejected. For a pair explore the shorter cycle first.
 
@@ -37,7 +39,9 @@ $$N^{-k}2^{-(v-(kd-V))}=2^{-v-V},\qquad k=1\text{ or }2.$$
 
 Thus, writing $a(F)=\mathbb E_{\mathrm{roots}}2^{-V}$ for a fixed unrooted family,
 
-$$\mathbb P_*(E_m)=\sum_{F\in E_m}\operatorname{weight}(F)\,a(F).$$
+```math
+\mathbb P_*(E_m)=\sum_{F\in E_m}\mathop{\mathrm{weight}}\nolimits(F)\,a(F).
+```
 
 For one cycle $\mathbb E_{\mathrm{roots}}V\le2dm/r$. For a context-simple pair $r\le s$, the first cycle has no known closing queries and $\mathbb E_{\mathrm{roots}}V=dm/s\le2dm/L$. Jensen's inequality therefore gives
 
@@ -55,11 +59,13 @@ The assumptions $r,s\ge2d$ guarantee the needed collision probabilities. On one 
 
 ## 2. The type-counting and mixture steps
 
-For a cyclic word $w$ of length $n$, let $H_h(w)$ be the empirical length-$h$ block entropy and $\delta_h(w)=H_h(w)-H_{h-1}(w)$.
+For a cyclic word $w$ of length $n$, let $H_h(w)$ be the empirical length-$`h`$ block entropy and $\delta_h(w)=H_h(w)-H_{h-1}(w)$.
 
 For a prescribed $h$-type, its empirical transition probabilities give every word in the type probability at least $n^{-1}2^{-n\delta_h}$ under the associated Markov law: the initial block has mass at least $1/n$, and removing wraparound transition factors can only increase the product. Therefore
 
-$$\#\{\text{rooted words of a fixed }h\text{-type}\}\le n2^{n\delta_h}.\tag{4}$$
+```math
+\#\{\text{rooted words of a fixed }h\text{-type}\}\le n2^{n\delta_h}.\tag{4}
+```
 
 For a valid one-cycle word, $H_d=\log_2L$ and $\delta_d=2m/L$. For a valid pair use the mixture obtained by choosing uniformly among all $L=r+s$ positions. The same equalities hold.
 
@@ -70,7 +76,9 @@ $$\delta_h^{\rm mix}-\frac rL\delta_h(w_1)-\frac sL\delta_h(w_2)
 
 Thus pairs in a fixed pair of types number at most
 
-$$rs\,2^{r\delta_h(w_1)+s\delta_h(w_2)}\le rs\,2^{L\delta_h^{\rm mix}}.$$
+```math
+rs\,2^{r\delta_h(w_1)+s\delta_h(w_2)}\le rs\,2^{L\delta_h^{\rm mix}}.
+```
 
 This proves the concavity step for unequal lengths, without a computational hypothesis.
 
@@ -84,11 +92,15 @@ These establish the substantive entropy lemmas in the uploaded note.
 
 Set $M=2^h$. A cyclic $h$-type consists of $M$ nonnegative integer counts summing to $n$. Ignoring the additional cyclic consistency constraints only enlarges their number, so
 
-$$\#\{h\text{-types of length }n\}\le\binom{n+M-1}{M-1}\le\left[e\left(1+\frac nM\right)\right]^M.\tag{7}$$
+```math
+\#\{h\text{-types of length }n\}\le\binom{n+M-1}{M-1}\le\left[e\left(1+\frac nM\right)\right]^M.\tag{7}
+```
 
 For one or two words, each of length at most $L$, the logarithm of the number of type choices is at most
 
-$$S=2M\log_2\!\left[e\left(1+\frac LM\right)\right].$$
+```math
+S=2M\log_2\!\left[e\left(1+\frac LM\right)\right].
+```
 
 Combining (4), (6), (7), and the rooted prefactor at most $L^2$ gives
 
@@ -107,8 +119,10 @@ $$2\le h\le d/2,\qquad\kappa\ge1,$$
 
 and
 
-$$q+\log_2q\le t<q+\log_2q+1,\qquad
-\frac{L}{2dq}<M\le\frac{L}{dq}.$$
+```math
+q+\log_2q\le t\lt q+\log_2q+1,\qquad
+\frac{L}{2dq}\lt M\le\frac{L}{dq}.
+```
 
 As $\log_2[e(1+2dq)]\le2q$ for sufficiently large $d$, we have
 
@@ -177,8 +191,10 @@ The sum of the differences in Poisson means is $O(b^2/N)$. Dense-tail remainders
 
 For each fixed $0<\alpha<1/2$ and $b=\lfloor N^\alpha\rfloor$, the logarithmic order contributed by cycles of length at most $b$ has the classical normalization at scale $b$:
 
-$$\frac{\log\operatorname{lcm}\{r\le b:C_r>0\}-\tfrac12(\log b)^2}
-{\sqrt{(\log b)^3/3}}\Longrightarrow N(0,1).$$
+```math
+\frac{\log\mathop{\mathrm{lcm}}\nolimits\{r\le b:C_r>0\}-\tfrac12(\log b)^2}
+{\sqrt{(\log b)^3/3}}\Longrightarrow N(0,1).
+```
 
 The functional count/order theorem holds on every fixed interval $[0,\alpha]$, $\alpha<1/2$, by the same independent-Poisson coupling and product-to-LCM transfer as in the preceding notes.
 
@@ -188,8 +204,10 @@ $$b_d=\left\lfloor\frac{\sqrt N}{d^2(\log_2d)^3}\right\rfloor.$$
 
 The approximation error is $O((\log_2d)^{-2})$. At this cutoff the scalar limit can also be written
 
-$$\frac{\log\operatorname{lcm}\{r\le b_d:C_r>0\}-\tfrac18(\log N)^2}
-{\sqrt{(\log N)^3/24}}\Longrightarrow N(0,1).$$
+```math
+\frac{\log\mathop{\mathrm{lcm}}\nolimits\{r\le b_d:C_r>0\}-\tfrac18(\log N)^2}
+{\sqrt{(\log N)^3/24}}\Longrightarrow N(0,1).
+```
 
 The centering change is $O((\log N)\log d)$, negligible relative to $(\log N)^{3/2}$.
 

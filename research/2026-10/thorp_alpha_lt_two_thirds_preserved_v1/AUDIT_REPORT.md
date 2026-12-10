@@ -23,26 +23,26 @@ Let N=2^d, let the feedback table be chosen once with independent fair entries,
 and let C_r count r-cycles of the resulting physical Thorp permutation. For
 fixed k and 0<beta<2/3, put
 
-\[
- Q_d(r_1,\ldots,r_k)=\left(\prod_i r_i\right)
+```math
+Q_d(r_1,\ldots,r_k)=\left(\prod_i r_i\right)
  \mathbb E\prod_m(C_m)_{a_m},\qquad L=\sum_i r_i,
-\]
-\[
- p_\beta=\frac{2}{2-3\beta},\qquad
+```
+```math
+p_\beta=\frac{2}{2-3\beta},\qquad
  P_{k,\beta}(d)=d^{4k+1}+d(d\log_2d)^{kp_\beta}.
-\]
+```
 
 For sufficiently large d, all positive lengths with L<=N^beta satisfy
 
-\[
- Q_d(\mathbf r)\le1+C_{k,\beta}P_{k,\beta}(d)L/N.
-\]
+```math
+Q_d(\mathbf r)\le1+C_{k,\beta}P_{k,\beta}(d)L/N.
+```
 
 When every r_i>=4d, the matching lower estimate is
 
-\[
- Q_d(\mathbf r)\ge1-C_kdL/N.
-\]
+```math
+Q_d(\mathbf r)\ge1-C_kdL/N.
+```
 
 There is no comparability condition on the lengths. Repeated lengths use
 falling factorials and therefore designate distinct cycles. Constants and the
