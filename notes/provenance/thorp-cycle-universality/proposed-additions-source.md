@@ -18,12 +18,12 @@ Place this definition before the density identity. In particular, an internal re
 
 Let A_sp be the sparse class, let mu=mu_{a,r}, nu=nu_{a;r}, and H=H_{k,beta}. The missing chain is
 
-$$
+```math
 \frac{a_r}{H}\int_{A_{\rm sp}}m_{\rm new}\,d\mu
 \le \int_{A_{\rm sp}}J2^{-K}\,d\mu
 =\int_{A_{\rm sp}}J\,d\nu
 \le \mathbb E_{\mu_{\mathbf a},X}J.
-$$
+```
 
 The sparse class and m_new are invariant under re-rooting the last cycle. The first inequality follows by integrating the root-averaged inequality (5.3). The last inequality uses the ordinary law of the open part and restricts to successful histories; no claim of ordinary law after forced closure is needed.
 
@@ -47,10 +47,10 @@ $$\lambda_d=\sum_{r\in I_d}\frac1r\le\Lambda<\infty.$$
 
 Then
 
-$$
- d_{\rm TV}\!\left(\mathcal L((C_r)_{r\in I_d}),
+```math
+d_{\rm TV}\!\left(\mathcal L((C_r)_{r\in I_d}),
  \bigotimes_{r\in I_d}{\rm Poisson}(1/r)\right)\longrightarrow0.
-$$
+```
 
 The number of coordinates |I_d| may tend to infinity. This is a qualitative result, with no rate claimed uniformly as the harmonic mass grows. In particular, it applies to a fixed finite union of multiplicative length windows, including windows above the birthday scale.
 
@@ -58,23 +58,25 @@ The number of coordinates |I_d| may tend to infinity. This is a qualitative resu
 
 Here is a useful general lemma proving the corollary. Let X=(X_i) on a finite set I be a vector of nonnegative integers, let Y_i be independent Poisson variables of means lambda_i, and let lambda=sum lambda_i. Define the ordered factorial moment measures
 
-$$
- \mu_j(i_1,\ldots,i_j)=\mathbb E\prod_{i\in I}(X_i)_{a_i},
+```math
+\mu_j(i_1,\ldots,i_j)=\mathbb E\prod_{i\in I}(X_i)_{a_i},
  \qquad a_i=\#\{v:i_v=i\},
-$$
+```
 
 and let pi_j(i_1,...,i_j)=prod_v lambda_{i_v}. Thus mu_0=pi_0=1. Write ||.||_1 for the total absolute mass of a signed measure. For every integer p>=1,
 
-$$
- d_{\rm TV}(\mathcal L(X),\mathcal L(Y))
+```math
+d_{\rm TV}(\mathcal L(X),\mathcal L(Y))
  \le
  \sum_{j=1}^{p-1}\frac{2^j}{j!}\|\mu_j-\pi_j\|_1
  +\frac{2^p}{p!}\left(\mu_p(I^p)+\lambda^p\right). \tag{A1}
-$$
+```
 
 **Proof.** Put M=sum X_i. For a test function F on configurations with 0<=F<=1, decompose its expectation according to M=q. For q<p, use the symmetric test
 
-$$F_q(i_1,\ldots,i_q)=F\!\left(\sum_{v=1}^q\delta_{i_v}\right).$$
+```math
+F_q(i_1,\ldots,i_q)=F\!\left(\sum_{v=1}^q\delta_{i_v}\right).
+```
 
 On each ordered q-tuple of distinct occurrences, approximate the event that no unselected occurrences remain by
 
@@ -98,11 +100,11 @@ $$
 
 For the factorial moment measures of the cycle vector,
 
-$$
- \|\mu_j-\pi_j\|_1\le\varepsilon_{d,j}\lambda_d^j,
+```math
+\|\mu_j-\pi_j\|_1\le\varepsilon_{d,j}\lambda_d^j,
  \qquad
  \mu_j(I_d^j)\le(1+\varepsilon_{d,j})\lambda_d^j.
-$$
+```
 
 Consequently (A1) gives
 
@@ -122,7 +124,9 @@ The scalar finite-binomial remainder used above was checked in 15,680 integer ca
 
 Suppose a_d/d tends to infinity and a_d<=N^alpha for a fixed alpha<2/3. Define
 
-$$\Xi_d=\sum_{r=1}^N C_r\,\delta_{r/a_d}.$$
+```math
+\Xi_d=\sum_{r=1}^N C_r\,\delta_{r/a_d}.
+```
 
 Then, vaguely in distribution as locally finite counting measures on (0,infinity),
 
@@ -136,7 +140,9 @@ The independent discrete Poisson intensity measures converge vaguely to dx/x; th
 
 For example, if b=floor(N^alpha), then
 
-$$\sum_{b<r\le2b}C_r\Longrightarrow{\rm Poisson}(\log2).$$
+```math
+\sum_{b\lt r\le2b}C_r\Longrightarrow{\rm Poisson}(\log2).
+```
 
 For a fixed number of disjoint multiplicative windows, even on widely separated scales, the limiting counts are independent, with means equal to the logarithms of their endpoint ratios.
 
@@ -154,10 +160,10 @@ $$T_d(b)\Longrightarrow D,$$
 
 where D is the standard Dickman variable specified unambiguously by
 
-$$
- \mathbb E e^{-tD}
+```math
+\mathbb E e^{-tD}
  =\exp\!\left\{\int_0^1\frac{e^{-tx}-1}{x}\,dx\right\},\qquad t\ge0.
-$$
+```
 
 Equivalently D=sum_{x in Xi cap (0,1]} x for the Poisson process in Corollary B. The limit has mean 1 and variance 1/2.
 
@@ -174,7 +180,9 @@ The limiting process has expected omitted mass epsilon. Let epsilon decrease to 
 
 Let
 
-$$R_d(b)=\max(\{r\le b:C_r>0\}\cup\{0\}).$$
+```math
+R_d(b)=\max(\{r\le b:C_r>0\}\cup\{0\}).
+```
 
 Then
 
@@ -182,11 +190,11 @@ $$R_d(b)/b\Longrightarrow{\rm Uniform}(0,1).$$
 
 Indeed, for 0<x<1,
 
-$$
- \mathbb P\{R_d(b)/b\le x\}
- =\mathbb P\!\left\{\sum_{xb<r\le b}C_r=0\right\}
+```math
+\mathbb P\{R_d(b)/b\le x\}
+ =\mathbb P\!\left\{\sum_{xb\lt r\le b}C_r=0\right\}
  \longrightarrow \exp[-\log(1/x)]=x.
-$$
+```
 
 This is the largest cycle below the prescribed cutoff, not the largest cycle of the entire permutation.
 
@@ -196,14 +204,14 @@ The Poisson-to-Dickman relation is classical. What is derived here is its applic
 
 The separate note `thorp_entropy_audit_and_refinement.md` contains an additional theorem not stated in reviewed version 1:
 
-$$
- d_{\rm TV}\!\left(
+```math
+d_{\rm TV}\!\left(
  \mathcal L((C_r)_{2d\le r\le b}),
  \bigotimes_{r=2d}^b{\rm Poisson}(1/r)
  \right)
  \le C d^4(\log_2d)^4 b^2/N,
  \qquad 2d\le b\le\sqrt N.
-$$
+```
 
 This is worth including as a distinct quantitative theorem. It controls the complete vector on a range whose harmonic mass diverges, and gives a rate. It is not obtained merely by optimizing the fixed-p argument in Section 2, whose constants are not uniform as p increases. Its proof must be imported explicitly: context-simple necklace indicators, shared-context dependency neighborhoods, one- and two-cycle repeat estimates, and the Arratia–Goldstein–Gordon point-process approximation theorem.
 
@@ -235,26 +243,28 @@ Credit Stark's published independent-binomial theorem, whose stated range is r<=
 
 Although the full Gaussian conjecture is not proved, monotonicity yields statements about the untruncated permutation. For every epsilon>0,
 
-$$
- \mathbb P\!\left\{
- \log\operatorname{ord}(T_f)
+```math
+\mathbb P\!\left\{
+ \log\mathop{\mathrm{ord}}\nolimits(T_f)
  \ge(2/9-\epsilon)(\log N)^2
  \right\}\longrightarrow1,
-$$
+```
 
 and
 
-$$
- \mathbb P\!\left\{
+```math
+\mathbb P\!\left\{
  \sum_{r=1}^N C_r\ge(2/3-\epsilon)\log N
  \right\}\longrightarrow1.
-$$
+```
 
 **Proof.** For each fixed alpha<2/3, the functional theorem implies that the normalized truncated logarithmic order tends in probability to alpha^2/2 and the normalized truncated count tends to alpha. Full order and full count dominate their truncated versions. For the given epsilon, choose a fixed alpha sufficiently close to 2/3. No estimate uniform as alpha approaches 2/3 is required.
 
 The one-cycle theorem also gives the local root-length statement
 
-$$N\mathbb P\{L_f(X)=r\}=r\mathbb EC_r=1+o(1)$$
+```math
+N\mathbb P\{L_f(X)=r\}=r\mathbb EC_r=1+o(1)
+```
 
 uniformly in the theorem's range for an independent uniform root X. This is a direct restatement of the first-moment estimate, rather than a separate principal theorem.
 
@@ -262,18 +272,20 @@ uniformly in the theorem's range for an independent uniform root X. This is a di
 
 The argument in Section 8 already proves, for bounded piecewise-continuous g on [0,alpha],
 
-$$
- \frac1{\sqrt\ell}\sum_{4d\le r\le N^\alpha}
+```math
+\frac1{\sqrt\ell}\sum_{4d\le r\le N^\alpha}
  g\!\left(\frac{\log r}{\ell}\right)(C_r-1/r)
  \Longrightarrow
  \mathcal N\!\left(0,\int_0^\alpha g(t)^2dt\right),\qquad\ell=\log N.
-$$
+```
 
 A fixed finite family of test functions has the corresponding joint Gaussian limit with covariance int g_i g_j. This is best presented as one short general corollary or as the organizing formulation of the Gaussian section, rather than a separate major theorem.
 
 The product-to-LCM estimate can be sharpened to
 
-$$\mathbb E(B_b-O_b)=O(\log b\,\log\log b).$$
+```math
+\mathbb E(B_b-O_b)=O(\log b\,\log\log b).
+```
 
 Put t=log b and use the existing bound by min(O(t/m),O(t^2/m^2)). Chebyshev's bound psi(x)=sum_{m<=x}Lambda(m)=O(x) and partial summation give
 
